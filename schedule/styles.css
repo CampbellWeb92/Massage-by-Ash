@@ -1289,3 +1289,34 @@ input:focus,textarea:focus{
 #manualBookingStatus{margin:0;min-height:20px;overflow-wrap:anywhere}
 #manualBookingForm button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:700px){#manualBookingPanel{scroll-margin-top:220px}.manual-booking-shortcut{min-height:46px;touch-action:manipulation}#bookingDate{min-height:44px;font-size:16px}}
+
+/* Compact, full-width admin navigation, using the existing green and gold palette. */
+.admin-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.admin-shortcuts button{min-height:44px}
+.dashboard-tabs.dashboard-nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;position:sticky!important;top:0!important;z-index:46;margin:0 0 16px!important;padding:6px!important;gap:5px!important;width:100%;box-shadow:0 5px 14px rgba(0,0,0,.09);background:#f4f6f4}
+.dashboard-nav .dashboard-tab{position:relative;min-height:52px!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;font-size:.76rem;line-height:1.15;gap:3px!important;border-radius:10px;padding:7px 3px!important;text-align:center}
+.dashboard-nav .tab-icon{font-size:1rem;line-height:1}
+.dashboard-nav .count-badge{position:absolute;top:3px;right:4px;font-size:10px;line-height:1;padding:3px 5px}
+.dashboard-nav .dashboard-tab.active{background:var(--green-deep);color:white;}
+#adminGrid.single-panel{grid-template-columns:minmax(0,1fr)!important}
+#adminDateContext[hidden],#adminCalendarPanel[hidden],#showMoreBookings[hidden]{display:none!important}
+.settings-links,.schedule-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.settings-links button,.schedule-quick-links button{min-height:44px;margin:0}
+.notification-card{display:grid;gap:10px;margin-top:14px;padding:16px;border:1px solid var(--border);border-radius:14px;background:#f4f6f4}
+.notification-card p{margin:0}
+.notification-card button:disabled{opacity:.55;cursor:not-allowed}
+.appointment-actions .delete-booking-button{background:#fff5f4;border-color:#bd7773;color:#a12622}
+.appointment-actions .delete-booking-button:disabled{opacity:.55}
+#allBookingsList{margin-bottom:12px}
+@media(max-width:700px){
+ .dashboard-tabs.dashboard-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;top:0!important}
+ .dashboard-nav .dashboard-tab{font-size:12px!important;min-height:47px!important}
+ .admin-tab-panel{scroll-margin-top:125px!important}
+ #manualBookingPanel{scroll-margin-top:125px!important}
+ .settings-links,.schedule-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-shortcuts button{min-width:0;white-space:normal;font-size:13px}
+ .appointment-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+}
+
+.dashboard-feedback:empty{display:none}
+.dashboard-feedback:not(:empty){margin:0 0 .75rem;padding:.65rem .85rem;border:1px solid rgba(199,159,71,.3);border-radius:.65rem;background:#f4f6f4;font-size:.82rem;text-align:left}

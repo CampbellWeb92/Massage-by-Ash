@@ -1,28 +1,30 @@
-MASSAGE BY ASH - PENDING BOOKING ALERTS
-=======================================
+MASSAGE BY ASH — BOOKING ALERTS & BACKGROUND WEB PUSH
+===================================================
 
-WHAT WAS ADDED
-- Live Supabase alert when a NEW appointment is inserted with status "pending".
-- Branded in-app popup with View Booking and Dismiss buttons.
-- Custom notification.wav booking chime.
-- Optional browser/device notification when permission is granted.
-- Vibration on supported mobile devices.
-- Notification click opens/focuses the app and takes you to Pending Website Requests.
-- Alert settings are remembered on each device/browser.
-- PWA cache upgraded to v9.
+The app now uses the existing Supabase send-booking-push Edge Function,
+push_subscriptions table and pending-booking trigger for remote Web Push.
+No database reset, new VAPID key, or new SQL is required for this project.
 
-HOW TO TURN ALERTS ON
-1. Open the Schedule App over HTTPS (GitHub Pages/custom domain is suitable).
-2. Sign in as the administrator.
-3. Open Settings.
-4. Under Pending Booking Alerts, press "Enable Booking Alerts".
-5. Allow notifications if your browser asks.
-6. Press "Test Alert" to check the popup, chime, and device notification.
-7. Use "Mute Sound" / "Unmute Sound" whenever needed.
+ENABLE ON YOUR PHONE
+1. Deploy the complete updated website ZIP to your existing HTTPS host.
+2. Open (or reopen) the Schedule app, sign in, and open Notifications from
+   More or the dashboard shortcut.
+3. Tap Enable Background Push, then Allow when asked.
+4. Wait for "Background push registered".
+5. Tap Test Background Push and check the phone notification tray. This
+   contacts the Supabase function — it is not the local popup test.
+6. You can now close the app or sign out. Registration is kept on that
+   device until Disable Background Push is selected or permission is revoked.
 
-IMPORTANT
-- No new Supabase SQL is required for this alert update.
-- The alert listens to the existing appointments table and only alerts for NEW pending rows.
-- These Realtime alerts work while the Schedule App/PWA is open/running and signed in.
-- This update does NOT add a remote Web Push server that can wake a completely closed app.
-  True closed-app push would require a push subscription + server/Edge Function integration.
+NOTIFICATIONS
+- Pending website bookings trigger an actual background push.
+- In-app alerts and sound have separate controls while the app is open.
+- The phone controls background sound, vibration, and notification delivery.
+- Tapping a notification opens the schedule app, requesting sign-in if needed.
+- To protect client privacy, notifications use generic text on the lock screen.
+- The server accepting a test is not proof of handset receipt: confirm receipt
+  on the phone before relying on the alerts.
+- If no push arrives, check browser/system notification permission, internet,
+  browser updates, battery/background restrictions, and reconnect this device.
+- On iOS/iPadOS, install the app to the Home Screen and use the installed app.
+- Register each device separately. Disable push before sharing a device.

@@ -1,10 +1,10 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261223manual";
+const CACHE_NAME = "massage-by-ash-schedule-20261223pushnav";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=20261223manual",
-  "./app.js?v=20261223manual",
-  "./supabase-config.js",
+  "./styles.css?v=20261223pushnav",
+  "./app.js?v=20261223pushnav",
+  "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261223",
   "./images/app-icon-192.png",
   "./notification.wav",
@@ -44,20 +44,49 @@ self.addEventListener("fetch", event => {
 });
 
 
+// The page checks that the installed worker really supports background Web Push.
+self.addEventListener("message", event => {
+  if (event.data?.type === "MBA_PUSH_CAPABILITY") {
+    event.ports[0]?.postMessage({ backgroundPush: true });
+  }
+});
+
+// Runs independently of any open or signed-in app window.
+self.addEventListener("push", event => {
+  let payload = {};
+  try { payload = event.data?.json() || {}; } catch (_) {}
+  const isTest = !payload.appointmentId && /test/i.test(String(payload.title || ""));
+  const appointmentId = payload.appointmentId ? String(payload.appointmentId) : null;
+  const title = isTest ? "Massage by Ash — Background Push Test" : "Massage by Ash — New Booking";
+  // Keep client details off the lock screen. Open the signed-in app to see them.
+  const body = isTest ? "Your device received a real background Web Push notification." :
+    "A new appointment request has arrived. Open the Schedule app for details.";
+  const icon = new URL("images/app-icon-192.png", self.registration.scope).href;
+  event.waitUntil(self.registration.showNotification(title, {
+    body, icon, badge: icon,
+    tag: appointmentId ? "mba-booking-" + appointmentId : (isTest ? "mba-background-test" : "mba-new-booking"),
+    renotify: false,
+    data: { appointmentId }
+  }));
+});
+
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   const appointmentId = event.notification.data?.appointmentId || null;
-  const targetUrl = event.notification.data?.url || "./?pending=1";
+  const scope = new URL(self.registration.scope);
+  const target = new URL("./?pending=1", scope);
+  if (appointmentId) target.searchParams.set("appointment", appointmentId);
   event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then(async clientList => {
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async clientList => {
       for (const client of clientList) {
-        if ("focus" in client) {
+        const url = new URL(client.url);
+        if (url.origin === scope.origin && url.pathname.startsWith(scope.pathname) && "focus" in client) {
           await client.focus();
           client.postMessage({ type: "OPEN_PENDING_BOOKINGS", appointmentId });
           return;
         }
       }
-      if (clients.openWindow) return clients.openWindow(targetUrl);
+      if (self.clients.openWindow) return self.clients.openWindow(target.href);
     })
   );
 });

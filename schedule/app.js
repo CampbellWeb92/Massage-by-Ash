@@ -24,11 +24,18 @@ let deferredInstallPrompt = null;
 
 // Pending booking alert preferences are stored per device/browser.
 let bookingAlertsEnabled = localStorage.getItem('mba_booking_alerts_enabled') === 'true';
+let backgroundPushRegistered = false;
+let backgroundPushBusy = false;
+let backgroundPushStatusText = 'Checking this device…';
+let backgroundPushHasSubscription = false;
+let bookingListLimit = 20;
+const deletingBookings = new Set();
 let bookingAlertSoundEnabled = localStorage.getItem('mba_booking_alert_sound') !== 'false';
 let bookingAlertAudio = null;
 let currentAlertAppointmentId = null;
 let bookingAlertDismissTimer = null;
 let pendingAlertOpenRequested = new URLSearchParams(location.search).get('pending') === '1';
+let pendingAlertAppointmentId = new URLSearchParams(location.search).get('appointment');
 const alertedPendingIds = new Set();
 
 const $ = id => document.getElementById(id);
@@ -265,10 +272,10 @@ $('loginForm')?.addEventListener('submit',async e=>{
   const user=await currentUser();
   if(!await isAuthorizedAdmin(user)){await db.auth.signOut();$('loginError').textContent='This account is not authorised for the schedule.';return;}
   $('loginPassword').value=''; closeModal('loginModal');
-  if(pendingAlertOpenRequested){pendingAlertOpenRequested=false;await openAdmin();activateBookingsTab();}
+  if(pendingAlertOpenRequested){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
   else openAdmin();
 });
-$('logoutBtn')?.addEventListener('click',async()=>{resetClients();await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
+$('logoutBtn')?.addEventListener('click',async()=>{resetClients();$('bookingSearch').value='';$('bookingStatusFilter').value='all';bookingListLimit=20;await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
 
 async function loadAppointments() {
   const generation=++appointmentsLoadGeneration;
@@ -330,11 +337,11 @@ function updateAlertSettingsUI() {
   if (bookingAlertsEnabled) {
     title.textContent='Booking alerts are enabled';
     text.textContent=`In-app pending-booking popups are on. ${bookingAlertSoundEnabled?'Chime is on.':'Chime is muted.'} ${notificationPermissionText()}`;
-    if(enable) enable.textContent='Alerts Enabled';
+    if(enable) enable.textContent='In-app Alerts Enabled';
   } else {
     title.textContent='Booking alerts are off';
     text.textContent=`Enable alerts on this device to receive pending-booking popups. ${notificationPermissionText()}`;
-    if(enable) enable.textContent='Enable Booking Alerts';
+    if(enable) enable.textContent='Enable In-app Alerts';
   }
   if(sound) sound.textContent=bookingAlertSoundEnabled?'Mute Sound':'Unmute Sound';
 }
@@ -347,8 +354,150 @@ async function enableBookingAlerts() {
   // This click is a user gesture, so use it to unlock the chime for browsers with autoplay protection.
   await playBookingAlertSound();
   updateAlertSettingsUI();
-  message('Booking alerts enabled on this device. Use Test Alert to check the popup and sound.');
+  message('In-app alerts enabled. Use Test Popup & Sound to check them. For closed-app notifications, enable Background Push.');
 }
+function pushSupported(){
+  return window.isSecureContext && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
+}
+function pushKeyBytes(value){
+  const pad='='.repeat((4-value.length%4)%4);
+  return Uint8Array.from(atob((value+pad).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+}
+function samePushKey(subscription,key){
+  const current=subscription?.options?.applicationServerKey;
+  if(!current)return false;
+  const a=new Uint8Array(current),b=pushKeyBytes(key);
+  return a.length===b.length&&a.every((v,i)=>v===b[i]);
+}
+function pushMessage(text,error=false){
+  const el=$('backgroundPushMessage');if(el){el.textContent=text;el.classList.toggle('error',error);}
+}
+function paintPushStatus(){
+  const title=$('backgroundPushTitle'), status=$('backgroundPushStatus');
+  if(!title||!status)return;
+  title.textContent=backgroundPushRegistered?'Background push registered':'Background push not registered';
+  status.textContent=backgroundPushStatusText;
+  $('enableBackgroundPushBtn').disabled=backgroundPushBusy||!pushSupported()||Notification.permission==='denied';
+  $('enableBackgroundPushBtn').textContent=backgroundPushRegistered?'Reconnect Background Push':'Enable Background Push';
+  $('testBackgroundPushBtn').disabled=backgroundPushBusy||!backgroundPushRegistered;
+  $('disableBackgroundPushBtn').disabled=backgroundPushBusy||!backgroundPushHasSubscription;
+}
+function pushWorkerHasHandler(worker){
+  if(!worker||worker.state!=='activated')return Promise.resolve(false);
+  return new Promise(resolve=>{
+    const channel=new MessageChannel();
+    const timeout=setTimeout(()=>{channel.port1.close();resolve(false);},800);
+    channel.port1.onmessage=e=>{clearTimeout(timeout);channel.port1.close();resolve(e.data?.backgroundPush===true);};
+    try{worker.postMessage({type:'MBA_PUSH_CAPABILITY'},[channel.port2]);}
+    catch(_){clearTimeout(timeout);channel.port1.close();resolve(false);}
+  });
+}
+async function getPushWorker(){
+  const registration=await navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'});
+  const scope=new URL('./',window.location.href).href;
+  if(registration.scope!==scope)throw Error('Wrong service worker scope. Open the Schedule app directly.');
+  try{await registration.update();}catch(_){}
+  const deadline=Date.now()+15000;
+  while(Date.now()<deadline){
+    if(await pushWorkerHasHandler(registration.active))return registration;
+    await new Promise(resolve=>setTimeout(resolve,300));
+  }
+  throw Error('The new app version is not active yet. Close and reopen the app, then try again.');
+}
+async function refreshBackgroundPushStatus(){
+  if(backgroundPushBusy)return;
+  backgroundPushRegistered=false;
+  backgroundPushHasSubscription=false;
+  if(!pushSupported()){
+    backgroundPushStatusText='Background Web Push requires HTTPS and a supported browser. On iOS, install the app on the Home Screen.';
+    paintPushStatus();return;
+  }
+  if(Notification.permission!=='granted'){
+    backgroundPushStatusText=Notification.permission==='denied'?'Notifications are blocked. Allow them in your browser or phone settings.':'Tap Enable Background Push and allow device notifications.';
+    paintPushStatus();return;
+  }
+  try{
+    const registration=await navigator.serviceWorker.getRegistration(new URL('./',window.location.href).href);
+    const subscription=await registration?.pushManager?.getSubscription();
+    backgroundPushHasSubscription=!!subscription;
+    const user=await currentUser();
+    if(!subscription||!user){
+      backgroundPushStatusText='This device is not registered for background alerts. Tap Enable Background Push.';
+    }else if(!samePushKey(subscription,window.VAPID_PUBLIC_KEY||'')){
+      backgroundPushStatusText='This device has an older push subscription. Tap Enable Background Push to reconnect.';
+    }else if(!await pushWorkerHasHandler(registration.active)){
+      backgroundPushStatusText='The app update must activate first. Tap Enable Background Push to reconnect.';
+    }else{
+      const {data,error}=await db.from('push_subscriptions').select('enabled').eq('user_id',user.id).eq('endpoint',subscription.endpoint).maybeSingle();
+      backgroundPushRegistered=!error&&data?.enabled===true;
+      backgroundPushStatusText=backgroundPushRegistered?'This device is registered for background alerts, including after signing out. Use Test Background Push to verify delivery.':error?'Could not verify registration. Reconnect and try again.':'This browser is subscribed, but the server has no active registration. Reconnect.';
+    }
+  }catch(_){backgroundPushStatusText='Could not check registration. Reconnect while online.';}
+  paintPushStatus();
+}
+async function enableBackgroundPush(){
+  if(backgroundPushBusy)return;
+  if(!pushSupported()){pushMessage('Use a supported browser over HTTPS or an installed Home Screen app.',true);return;}
+  backgroundPushBusy=true;paintPushStatus();
+  try{
+    // Request permission directly in the tap handler, before network requests.
+    const permission=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+    if(permission!=='granted')throw Error('Notification permission was not granted. Check your phone or browser settings.');
+    const key=window.VAPID_PUBLIC_KEY||'';
+    if(!key||pushKeyBytes(key).length!==65)throw Error('The public Web Push key is missing or invalid.');
+    const user=await currentUser();
+    if(!user||!await isAuthorizedAdmin(user))throw Error('Sign in as an authorised administrator first.');
+    pushMessage('Registering this device…');
+    const registration=await getPushWorker();
+    let subscription=await registration.pushManager.getSubscription();
+    if(subscription&&!samePushKey(subscription,key)){
+      await db.from('push_subscriptions').delete().eq('user_id',user.id).eq('endpoint',subscription.endpoint);
+      await subscription.unsubscribe();subscription=null;
+    }
+    if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKeyBytes(key)});
+    backgroundPushHasSubscription=true;
+    const details=subscription.toJSON();
+    if(!details.endpoint||!details.keys?.p256dh||!details.keys?.auth)throw Error('The browser returned an incomplete push subscription.');
+    const {data,error}=await db.from('push_subscriptions').upsert({user_id:user.id,endpoint:details.endpoint,p256dh:details.keys.p256dh,auth:details.keys.auth,user_agent:navigator.userAgent||'',device_label:'Schedule app',enabled:true,updated_at:new Date().toISOString()},{onConflict:'endpoint'}).select('enabled').maybeSingle();
+    if(error||!data?.enabled)throw Error('The server could not register this device. Check administrator access and reconnect.');
+    backgroundPushRegistered=true;
+    backgroundPushStatusText='Registered for background notifications. You can sign out or close the app without disabling push.';
+    bookingAlertsEnabled=true;localStorage.setItem('mba_booking_alerts_enabled','true');updateAlertSettingsUI();
+    pushMessage('Registration saved. Tap Test Background Push and check your notification tray.');
+  }catch(e){backgroundPushRegistered=false;backgroundPushStatusText='Background push is not verified yet.';pushMessage(e.message||'Could not register this device.',true);}
+  finally{backgroundPushBusy=false;paintPushStatus();}
+}
+async function testBackgroundPush(){
+  if(backgroundPushBusy||!backgroundPushRegistered)return;
+  backgroundPushBusy=true;paintPushStatus();pushMessage('Sending a real Web Push test from Supabase…');
+  try{
+    const {data,error}=await db.functions.invoke('send-booking-push',{body:{type:'TEST_PUSH'}});
+    if(error)throw Error('The server could not send the test. Check your connection and sign-in.');
+    const sent=Number(data?.sent)||0;
+    if(sent>0)pushMessage('Push service accepted the test for '+sent+' device'+(sent===1?'':'s')+'. Check your notification tray to confirm receipt.');
+    else {backgroundPushRegistered=false;backgroundPushStatusText='No push delivery was accepted. Reconnect this device.';pushMessage('No device accepted the test. Tap Enable Background Push again.',true);}
+  }catch(e){pushMessage(e.message||'Background push test failed.',true);}
+  finally{backgroundPushBusy=false;paintPushStatus();await refreshBackgroundPushStatus();}
+}
+async function disableBackgroundPush(){
+  if(backgroundPushBusy)return;
+  backgroundPushBusy=true;paintPushStatus();
+  try{
+    const reg=await navigator.serviceWorker.getRegistration(new URL('./',window.location.href).href);
+    const sub=await reg?.pushManager?.getSubscription();
+    if(sub){
+      const user=await currentUser();
+      if(user)await db.from('push_subscriptions').delete().eq('user_id',user.id).eq('endpoint',sub.endpoint);
+      const removed=await sub.unsubscribe();
+      if(!removed&&await reg.pushManager.getSubscription())throw Error('The browser could not remove this subscription.');
+    }
+    backgroundPushRegistered=false;backgroundPushHasSubscription=false;backgroundPushStatusText='Background push is disabled on this device.';pushMessage('Background push disabled. In-app alerts are unchanged.');
+  }catch(e){pushMessage(e.message||'Could not disable push. Use your browser notification settings.',true);}
+  finally{backgroundPushBusy=false;paintPushStatus();}
+}
+$('enableBackgroundPushBtn')?.addEventListener('click',enableBackgroundPush);
+$('testBackgroundPushBtn')?.addEventListener('click',testBackgroundPush);
+$('disableBackgroundPushBtn')?.addEventListener('click',disableBackgroundPush);
 function dismissBookingAlert() {
   if(bookingAlertDismissTimer) clearTimeout(bookingAlertDismissTimer);
   bookingAlertDismissTimer=null;
@@ -360,7 +509,7 @@ async function showDeviceBookingNotification(appointment, isTest=false) {
   const title=isTest?'Test Booking Alert':'New Pending Booking';
   const body=isTest
     ? 'Your Massage by Ash booking alerts are working.'
-    : `${appointment.client_name||'Client'} · ${prettyDate(appointment.day)} at ${formatSlot(start)}${appointment.service?` · ${appointment.service}`:''}`;
+    : 'A new appointment request is waiting. Open the Schedule app for details.';
   const options={
     body,
     icon:'./images/logo-app.png',
@@ -397,17 +546,14 @@ async function showPendingBookingAlert(appointment,{test=false}={}) {
   bookingAlertDismissTimer=setTimeout(dismissBookingAlert,test?9000:20000);
   await playBookingAlertSound();
   if(navigator.vibrate && !test) navigator.vibrate([160,70,160]);
-  await showDeviceBookingNotification(appointment,test);
+  if(!test&&!backgroundPushRegistered)await showDeviceBookingNotification(appointment,false);
 }
-function activateBookingsTab() {
-  qsa('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab==='bookings'));
-  qsa('[data-admin-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.adminPanel!=='bookings'));
-  renderBookingsPanels();
-}
+function activateBookingsTab(){activateAdminTab('bookings',{scroll:false});}
 async function openPendingBookings(appointmentId=null) {
   const user=await currentUser();
   if(!user || !await isAuthorizedAdmin(user)) {
     pendingAlertOpenRequested=true;
+    pendingAlertAppointmentId=appointmentId||pendingAlertAppointmentId;
     openModal('loginModal');
     return;
   }
@@ -467,7 +613,7 @@ function subscribeAdminRealtime() {
 async function openAdmin() {
   adminViewDate=startOfMonth(parseISODate(adminSelectedDate));
   subscribeAdminRealtime();
-  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal');
+  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); refreshBackgroundPushStatus();
 }
 async function loadAdminDraft() {
   const src=getDayData(adminSelectedDate);
@@ -612,7 +758,7 @@ function renderClients(){
   for(const a of rows){
     const card=appointmentCard(a,false);
     const actions=document.createElement('div');actions.className='appointment-actions';
-    actions.append(actionButton(a.client_notes?'Edit client notes':'Add client notes',()=>showClient(a,true)));
+    actions.append(actionButton(a.client_notes?'Edit client notes':'Add client notes',()=>showClient(a,true)),deleteAction(a));
     card.append(actions);list.append(card);
   }
 }
@@ -674,11 +820,48 @@ $('clientBack').onclick=()=>{if(editingNote)return;selectedClient='';renderClien
 $('clientCancel').onclick=closeClientNote;
 $('clientSave').onclick=saveClientNote;
 
+function deleteAction(a){
+  const button=actionButton(a.kind==='manual_block'?'Delete block':'Delete booking',()=>deleteAppointment(a));
+  button.classList.add('delete-booking-button');button.disabled=deletingBookings.has(a.id);return button;
+}
+async function deleteAppointment(a){
+  if(!a?.id||deletingBookings.has(a.id))return;
+  if(editingNote?.id===a.id&&$('clientSave').disabled){message('Wait for the note save to finish before deleting.',true);return;}
+  const label=a.kind==='manual_block'?'time block':'booking';
+  if(!window.confirm('Permanently delete this '+label+' on '+prettyDate(a.day)+' at '+formatSlot(a.start_time)+'? This removes it from the calendar, booking totals and client history.'))return;
+  deletingBookings.add(a.id);renderBookingsPanels();
+  let deleted=false;
+  try{
+    const {data,error}=await db.from('appointments').delete().eq('id',a.id).select('id').maybeSingle();
+    if(error||!data?.id)throw Error('Could not delete. Confirm the booking still exists and administrator access is valid.');
+    deleted=true;
+    appointments=appointments.filter(row=>row.id!==a.id);
+    if(publicBlocks[a.day])publicBlocks[a.day]=publicBlocks[a.day].filter(row=>row.id!==a.id);
+    if(editingNote?.id===a.id)closeClientNote();
+    renderBookingsPanels();renderPublic();if(adminDraft)renderAdminBookingOptions();
+    message('Booking deleted. Calendar, totals and history updated.');
+    await loadPublicData();await loadAppointments();renderBookingsPanels();
+  }catch(e){message(deleted?'Booking deleted; reopen the app to refresh the calendar.':e.message||'Could not delete booking.',!deleted);}
+  finally{deletingBookings.delete(a.id);renderBookingsPanels();}
+}
+function renderAllBookings(){
+  const list=$('allBookingsList');if(!list)return;
+  list.replaceChildren();
+  if(appointmentsLoadState!=='ready'){$('bookingListSummary').textContent=appointmentsLoadState==='error'?'Could not load bookings. Reopen the dashboard.':'Loading bookings…';$('showMoreBookings').hidden=true;return;}
+  const status=$('bookingStatusFilter').value||'all',query=$('bookingSearch').value.trim().toLowerCase();
+  const matches=appointments.filter(a=>a.kind==='booking'&&(status==='all'||a.status===status)&&(!query||matchesClient([a],query)||String(a.day).includes(query)||String(a.service||'').toLowerCase().includes(query))).sort((a,b)=>(b.day+' '+b.start_time).localeCompare(a.day+' '+a.start_time));
+  $('bookingListSummary').textContent=matches.length?matches.length+' matching booking'+(matches.length===1?'':'s'):'No matching bookings.';
+  matches.slice(0,bookingListLimit).forEach(a=>list.appendChild(appointmentCard(a)));
+  $('showMoreBookings').hidden=matches.length<=bookingListLimit;
+}
+$('bookingSearch')?.addEventListener('input',()=>{bookingListLimit=20;renderAllBookings();});
+$('bookingStatusFilter')?.addEventListener('change',()=>{bookingListLimit=20;renderAllBookings();});
+$('showMoreBookings')?.addEventListener('click',()=>{bookingListLimit+=20;renderAllBookings();});
 function appointmentCard(a, includeActions=true) {
   const div=document.createElement('article'); div.className=`appointment-card status-${a.status}`; div.dataset.appointmentId=String(a.id||'');
   const end=String(a.end_time).slice(0,5), blocked=String(a.blocked_until_time).slice(0,5), start=String(a.start_time).slice(0,5);
   div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name||a.client_phone?`<small>${escapeHtml(a.client_name||'Unnamed client')}${a.client_phone?` · ${escapeHtml(a.client_phone)}`:''}</small>`:''}${a.client_notes?`<small class="client-note-display">Client notes · ${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
-  if(includeActions){const row=document.createElement('div');row.className='appointment-actions';if(a.kind==='booking')row.append(actionButton('Client history',()=>showClient(a)),actionButton('Client notes',()=>showClient(a,true)));if(a.status==='pending'){row.append(actionButton('Confirm',()=>confirmAppointment(a)),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}else if(a.status==='confirmed'){row.append(actionButton('Complete',()=>updateAppointmentStatus(a.id,'completed')),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}div.appendChild(row);}return div;
+  if(includeActions){const row=document.createElement('div');row.className='appointment-actions';if(a.kind==='booking')row.append(actionButton('Client history',()=>showClient(a)),actionButton('Client notes',()=>showClient(a,true)));if(a.status==='pending'){row.append(actionButton('Confirm',()=>confirmAppointment(a)),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}else if(a.status==='confirmed'){row.append(actionButton('Complete',()=>updateAppointmentStatus(a.id,'completed')),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}row.append(deleteAction(a));div.appendChild(row);}return div;
 }
 function actionButton(text,fn){const b=document.createElement('button');b.type='button';b.className='admin-outline small-action';b.textContent=text;b.onclick=fn;return b;}
 function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
@@ -737,6 +920,7 @@ function renderBookingsPanels(){
   if(adminDraft)renderManualBookingOptions();
   if(!$('clientList').closest('[data-admin-panel]').classList.contains('hidden'))renderClients();
   renderBookingTotals();
+  renderAllBookings();
   const pending=$('pendingRequests'), upcoming=$('upcomingAppointments'); if(!pending||!upcoming)return;
   const pend=appointments.filter(a=>a.status==='pending').sort((a,b)=>`${a.day}${a.start_time}`.localeCompare(`${b.day}${b.start_time}`));
   $('pendingCount').textContent=String(pend.length); pending.innerHTML=''; upcoming.innerHTML='';
@@ -838,50 +1022,41 @@ qsa('.sticker-choice').forEach(btn=>btn.addEventListener('click',()=>{
   adminDraft.note=noteForStorage($('dayNote')?.value||'', $('daySticker').value);
   updateStickerPicker();
 }));
-$('viewHistoryBtn')?.addEventListener('click',()=>{
-  qsa('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab==='history'));
-  qsa('[data-admin-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.adminPanel!=='history'));
-  renderHistory();
-});
-$('backToSettingsBtn')?.addEventListener('click',()=>{
-  qsa('[data-admin-tab]').forEach(b=>b.classList.toggle('active',b.dataset.adminTab==='settings'));
-  qsa('[data-admin-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.adminPanel!=='settings'));
-});
+$('viewHistoryBtn')?.addEventListener('click',()=>activateAdminTab('history'));
+$('backToSettingsBtn')?.addEventListener('click',()=>activateAdminTab('settings'));
 function activateAdminTab(tabName,{scroll=true}={}){
+  const subpage=['location','notifications','history'].includes(tabName);
+  const activeTab=subpage?'settings':tabName;
   qsa('[data-admin-tab]').forEach(button=>{
-    const active=button.dataset.adminTab===tabName;
+    const active=button.dataset.adminTab===activeTab;
     button.classList.toggle('active',active);
-    button.setAttribute('aria-selected',String(active));
-    button.setAttribute('role','tab');
-    button.tabIndex=active?0:-1;
+    button.setAttribute('aria-selected',String(active));button.setAttribute('role','tab');
+    button.tabIndex=0;
   });
   qsa('[data-admin-panel]').forEach(panel=>{
     const active=panel.dataset.adminPanel===tabName;
-    panel.classList.toggle('hidden',!active);
-    panel.setAttribute('role','tabpanel');
-    panel.setAttribute('aria-hidden',String(!active));
+    panel.classList.toggle('hidden',!active);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-hidden',String(!active));
   });
-  if(tabName==='manual-booking'){
-    $('bookingDate').value=adminSelectedDate;
-    renderManualBookingOptions();
-    if(scroll)window.requestAnimationFrame(()=>$('bookingDate').scrollIntoView({behavior:'auto',block:'center'}));
-  }
+  const showCalendar=['day','manual-booking','location'].includes(tabName);
+  $('adminCalendarPanel').hidden=!showCalendar;
+  $('adminGrid').classList.toggle('single-panel',!showCalendar);
+  $('adminDateContext').hidden=!showCalendar;
+  if(tabName==='manual-booking'){$('bookingDate').value=adminSelectedDate;renderManualBookingOptions();}
   if(tabName==='clients')renderClients();
-  if(tabName==='history') renderHistory();
-  if(tabName==='bookings') renderBookingsPanels();
-  if(tabName==='location') {
-    renderAdmin();
-    if(scroll && window.matchMedia('(max-width: 700px)').matches){
-      window.setTimeout(()=>{
-        const panel=document.querySelector('[data-admin-panel="location"]');
-        panel?.scrollIntoView({behavior:'smooth',block:'nearest'});
-        $('dailyLocationChoice')?.focus({preventScroll:true});
-      },60);
-    }
-  }
+  if(tabName==='history')renderHistory();
+  if(tabName==='bookings')renderBookingsPanels();
+  if(tabName==='totals')renderBookingTotals();
+  if(tabName==='location')renderAdmin();
+  if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
+  if(scroll)window.requestAnimationFrame(()=>{
+    const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');
+    if(tabName==='manual-booking')$('bookingDate').scrollIntoView({behavior:'auto',block:'center'});
+    else panel?.scrollIntoView({behavior:'auto',block:'start'});
+  });
 }
 qsa('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>activateAdminTab(btn.dataset.adminTab)));
 qsa('[data-open-manual-booking]').forEach(btn=>btn.addEventListener('click',()=>activateAdminTab('manual-booking')));
+qsa('[data-admin-link]').forEach(btn=>btn.addEventListener('click',()=>activateAdminTab(btn.dataset.adminLink)));
 $('manualBookingBack')?.addEventListener('click',()=>activateAdminTab('bookings'));
 
 qsa('[data-admin-tab]').forEach(btn=>{btn.setAttribute('role','tab');btn.setAttribute('aria-selected',String(btn.classList.contains('active')));});
@@ -898,7 +1073,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')qsa('.modal:not(.hidde
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn')?.classList.remove('hidden');});
 $('installBtn')?.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden');});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;$('installBtn')?.classList.add('hidden');});
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(console.error));
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).catch(console.error));
 
 async function init(){
   renderPublic();
@@ -914,9 +1089,10 @@ async function init(){
       subscribeAdminRealtime();
       await loadAppointments();
       renderBookingsPanels();
+      refreshBackgroundPushStatus();
     }
     if(pendingAlertOpenRequested){
-      if(existingAdmin){pendingAlertOpenRequested=false;await openAdmin();activateBookingsTab();}
+      if(existingAdmin){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
       else openModal('loginModal');
     }
   }
