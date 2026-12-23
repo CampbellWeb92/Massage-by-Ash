@@ -1,12 +1,13 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261223login";
+const CACHE_NAME = "massage-by-ash-schedule-20261223brand";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css?v=20261223login",
   "./app.js?v=20261223tones",
   "./supabase-config.js?v=20261223pushnav",
-  "./manifest.webmanifest?v=20261223",
+  "./manifest.webmanifest?v=20261223brand",
   "./images/app-icon-192.png",
+  "./images/app-icon-192.png?v=20261223brand",
   "./notification.wav",
   "./tones/bubbles.wav",
   "./tones/marimba.wav",
@@ -14,7 +15,10 @@ const STATIC_ASSETS = [
   "./tones/crystal.wav",
   "./tones/bells.wav",
   "./images/logo-app.png",
+  "./images/logo-app.png?v=20261223brand",
+  "./images/logo-transparent.png?v=20261223brand",
   "./images/app-icon.png",
+  "./images/app-icon.png?v=20261223brand",
   "./images/background-lotus.webp"
 ];
 
