@@ -1,9 +1,10 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261223contacts";
+const CACHE_NAME = "massage-by-ash-schedule-20261223studio";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=20261223contacts",
-  "./app.js?v=20261223contacts",
+  "./studio.js?v=1",
+  "./styles.css?v=20261223studio",
+  "./app.js?v=20261223studio",
   "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261223brand",
   "./images/app-icon-192.png",
@@ -65,7 +66,10 @@ self.addEventListener("push", event => {
   let payload = {};
   try { payload = event.data?.json() || {}; } catch (_) {}
   const isTest = !payload.appointmentId && /test/i.test(String(payload.title || ""));
-  const appointmentId = payload.appointmentId ? String(payload.appointmentId) : null;
+  const appointmentId = payload.appointmentId || payload.data?.appointmentId || null;
+  if(payload.category){
+    event.waitUntil(Promise.all([self.registration.showNotification('Massage by Ash • Schedule',{body:payload.body,tag:payload.category,data:{reminder:true}}),self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>c.postMessage({type:'ASH_ALERT',category:payload.category})))]));return;
+  }
   const title = isTest ? "Massage by Ash — Background Push Test" : "Massage by Ash — New Booking";
   // Keep client details off the lock screen. Open the signed-in app to see them.
   const body = isTest ? "Your device received a real background Web Push notification." :
@@ -83,6 +87,7 @@ self.addEventListener("notificationclick", event => {
   event.notification.close();
   const appointmentId = event.notification.data?.appointmentId || null;
   const scope = new URL(self.registration.scope);
+  if(event.notification.data?.reminder){event.waitUntil(self.clients.openWindow(new URL("./?alerts=1",scope).href));return;}
   const target = new URL("./?pending=1", scope);
   if (appointmentId) target.searchParams.set("appointment", appointmentId);
   event.waitUntil(

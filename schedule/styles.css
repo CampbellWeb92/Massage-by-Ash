@@ -1310,3 +1310,60 @@ input:focus,textarea:focus{
 #clientSuggestions:not([hidden]){display:grid;gap:4px;max-height:190px;overflow:auto;padding:5px 0}
 #clientSuggestions button,.client-entry button{white-space:normal;overflow-wrap:anywhere;min-height:44px;text-align:left;width:100%;padding:9px}
 #clientSuggestions button:focus{outline:2px solid #006441;outline-offset:-3px}
+
+/* Staff workspace */
+#adminModal {--pine:#083f32;--brass:#ceb177;--paper:#f6f6f1;color:#172d26}
+#adminModal .admin-card{background:var(--paper);padding-bottom:calc(122px + env(safe-area-inset-bottom))!important;transform:none!important;animation:none!important}
+#adminModal .dashboard-tabs.dashboard-nav{position:fixed!important;top:auto!important;bottom:0!important;left:50%!important;transform:translateX(-50%);width:min(100vw,900px)!important;margin:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:8px 6px calc(9px + env(safe-area-inset-bottom))!important;background:#062c24;box-shadow:0 -5px 26px #062c241a;gap:4px!important;z-index:99;border-radius:20px 20px 0 0}
+#adminModal .dashboard-nav .dashboard-tab{color:white!important;background:transparent;border:0;gap:3px!important;min-width:0;padding:4px!important;font-size:clamp(10px,2.8vw,14px)!important}
+#adminModal .dashboard-nav .tab-icon{font-size:22px}
+#adminModal .dashboard-nav .dashboard-tab.active{background:#205947;color:#f9dea5!important}
+#adminModal .dashboard-nav [data-admin-tab="manual-booking"]{background:var(--brass);color:#132a21!important;transform:translateY(-5px);border-radius:16px}
+#adminModal .manage-panel{min-width:0}
+#adminModal .admin-tab-panel:not(.hidden){animation:ashIn .18s ease-out}
+@keyframes ashIn{from{opacity:.4;translate:0 4px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#adminModal *{animation:none!important;transition:none!important}}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+.tools[hidden],#monthPane[hidden],#coveredLabel[hidden]{display:none!important}
+#adminModal .tools button,#adminModal .studioBtn,dialog.studio button{flex:1 1 auto;border:1px solid #ceded5;background:#f4f8f5;color:#0b4a38;font-weight:650;border-radius:13px;min-height:44px;line-height:1.3;padding:10px 12px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+#adminModal .tools button:hover,#adminModal button.chosen,dialog.studio button.admin-primary{background:#114c3a;color:white}
+#adminModal .studioBox,.studio{background:white;padding:16px;border-radius:18px;border:1px solid #dce5df;box-shadow:0 5px 20px #103d3008;color:#102e24;overflow-wrap:anywhere}
+.studioBox p,.studio p{font-size:14px;margin:8px 0;line-height:1.55}
+#adminModal .forest{background:linear-gradient(125deg,#072a22,#125845);color:#fff;padding:22px}
+#adminModal .forest h3{font:500 clamp(25px,5vw,38px)/1.2 Georgia,serif;margin:10px 0;color:white}
+#adminModal .forest small,#adminModal .forest p{color:#f4dfb8}
+#adminModal .metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+#adminModal .metrics button{height:100%;min-height:72px;padding:6px}
+#adminModal #studioHome,#adminModal #waitPanel,#agenda,.studio form,#alertPrefs{display:grid;gap:10px;min-width:0}
+#adminModal .hidden{display:none!important}
+#adminModal .appointment-card{border-radius:18px;background:#fff;gap:8px;padding:14px;min-width:0;overflow-wrap:anywhere}
+#adminModal .appointment-card>.tools{grid-column:1/-1;margin:2px 0}
+#adminModal .appointment-card .bill{color:#704f16;font-weight:650}
+[data-state="confirmed"]{--accent:#17865e}
+[data-state="pending"]{--accent:#c39730}
+[data-state="completed"]{--accent:#3875bd}
+[data-state="cancelled"]{--accent:#bd414b}
+[data-state="deposit"]{--accent:#8751b6}
+[data-state="block"]{--accent:#747d7c}
+#adminModal .appointment-card[data-state],#adminModal #agenda [data-state]{border-left:5px solid var(--accent)!important}
+#legend,.dots{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;font-size:11px}
+#legend{gap:7px;padding:9px}
+#legend i,.dots i{display:inline-block;background:var(--accent);width:7px;height:7px;border-radius:50%;margin-right:2px}
+#adminCalendarGrid .dots{position:absolute;bottom:4px;left:1px;right:1px;gap:2px}
+#adminCalendarGrid .dots i{width:5px;height:5px;margin:0}
+#adminCalendarGrid .day-status{display:none}
+#report table{border-collapse:collapse;width:100%;font-size:14px}
+#report th,#report td{text-align:right;padding:10px 2px;border-bottom:1px solid #e2e8df}
+#report th:first-child{text-align:left}
+#adminModal input[type=checkbox]{width:20px;min-height:20px;accent-color:#105340}
+dialog.studio{margin:auto;width:min(420px,94vw);max-height:88dvh;overflow:auto;padding:22px}
+dialog.studio::backdrop{background:#011914ad;backdrop-filter:blur(6px)}
+dialog.shield::backdrop{background:#062c24}
+.studio label{display:grid;gap:4px;font-size:14px}
+.studio input,.studio textarea,.studio select,#quick select,#alertPrefs select{box-sizing:border-box;width:100%;border:1px solid #bbcbc3;padding:10px;font-size:16px;border-radius:10px;background:white;color:#123c30;min-height:44px}
+.studio [role=alert]{color:#9e3021}
+.studio a{text-align:center}
+#quick,#cost,#matchInfo,#series{font-size:14px;color:#15513f;line-height:1.5}
+#studioHome .studioBox .tools{max-height:175px;overflow:auto}
+#inbox .studioBox{max-height:280px;overflow:auto}
+@media(max-width:650px){#adminModal .appointment-card{grid-template-columns:minmax(0,1fr)!important}#adminModal .appointment-card>.status-pill{justify-self:start}#adminModal .manage-panel{padding:10px!important}#adminModal .tools button{padding:8px;font-size:13px}#adminModal .admin-top h2{font-size:22px}}

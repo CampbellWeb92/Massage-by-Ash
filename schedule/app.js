@@ -288,7 +288,7 @@ $('loginForm')?.addEventListener('submit',async e=>{
   if(pendingAlertOpenRequested){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
   else openAdmin();
 });
-$('logoutBtn')?.addEventListener('click',async()=>{resetClients();$('bookingSearch').value='';$('bookingStatusFilter').value='all';bookingListLimit=20;await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
+$('logoutBtn')?.addEventListener('click',async()=>{Studio.clear();resetClients();$('bookingSearch').value='';$('bookingStatusFilter').value='all';bookingListLimit=20;await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
 
 async function loadAppointments() {
   const generation=++appointmentsLoadGeneration;
@@ -307,7 +307,7 @@ async function loadAppointments() {
     rows.push(...(data||[]));
     if(!data || data.length<pageSize) break;
   }
-  appointments=rows;
+  await Studio.load(generation);if(generation!==appointmentsLoadGeneration)return;appointments=rows;
   appointmentsLoadState='ready';
 }
 async function loadHistory() {
@@ -678,7 +678,8 @@ function subscribeAdminRealtime() {
 async function openAdmin() {
   adminViewDate=startOfMonth(parseISODate(adminSelectedDate));
   subscribeAdminRealtime();
-  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); refreshBackgroundPushStatus();
+  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); activateAdminTab(new URLSearchParams(location.search).has('alerts')?'notifications':'home');
+  if(new URLSearchParams(location.search).has('alerts'))window.history.replaceState({},'',location.pathname); refreshBackgroundPushStatus();
 }
 async function loadAdminDraft() {
   const src=getDayData(adminSelectedDate);
@@ -709,7 +710,7 @@ function renderAdmin() {
   if(custom.length){$('customOpen').value=custom[0];$('customClose').value=custom.at(-1);}
   const h=holidayOverrides[adminSelectedDate];
   $('holidayMode').value=h?.mode||'automatic'; $('holidayName').value=h?.name||automaticHolidayFor(adminSelectedDate)?.name||'';
-  renderAdminSlotsOnly(); renderAdminBookingOptions(); renderDayAppointments();
+  renderAdminSlotsOnly(); renderAdminBookingOptions(); renderDayAppointments();Studio.calendar();
 }
 function editableSlotsForDraft() {
   if(adminDraft.customSlots?.length) return adminDraft.customSlots;
@@ -768,7 +769,7 @@ function clientPhone(value){
   return /^0\d{9}$/.test(n)?'27'+n.slice(1):n;
 }
 function clientKey(a){
-  const phone=clientPhone(a.client_phone);
+  const phone=whatsappNumber(a.client_phone)||clientPhone(a.client_phone);
   return phone.length>=9?'tel-'+phone:'booking-'+a.id;
 }
 function clientGroups(rows){
@@ -840,7 +841,7 @@ function suggestClients(){
     seen.add(key);
     const button=actionButton(row.client_name+' · '+(phone||'No phone saved'),()=>{
       nameField.value=row.client_name.trim();
-      filledPhone=phoneField.value=phone;
+      filledPhone=phoneField.value=phone;Studio.match(row);
       hideSuggestions();
       phoneField.focus();
     });
@@ -906,6 +907,7 @@ function renderClients(){
     return;
   }
   clientHeading(summary,rows,' · '+rows.filter(a=>a.status==='completed').length+' completed');
+  Studio.profile(list,rows);
   for(const a of rows){
     const card=appointmentCard(a,false);
     const actions=document.createElement('div');actions.className='appointment-actions';
@@ -980,8 +982,8 @@ async function deleteAppointment(a){
   if(!a?.id||deletingBookings.has(a.id))return;
   if(editingNote?.id===a.id&&$('clientSave').disabled){message('Wait for the note save to finish before deleting.',true);return;}
   const label=a.kind==='manual_block'?'time block':'booking';
-  if(!window.confirm('Permanently delete this '+label+' on '+prettyDate(a.day)+' at '+formatSlot(a.start_time)+'? This removes it from the calendar, booking totals and client history.'))return;
-  deletingBookings.add(a.id);renderBookingsPanels();
+  if(!window.confirm('Delete this '+label+' on '+prettyDate(a.day)+' at '+formatSlot(a.start_time)+'? This removes it from the calendar, booking totals and client history.'))return;
+  deletingBookings.add(a.id);if(!await Studio.undo(label)){deletingBookings.delete(a.id);renderBookingsPanels();return;}renderBookingsPanels();
   let deleted=false;
   try{
     const {data,error}=await db.from('appointments').delete().eq('id',a.id).select('id').maybeSingle();
@@ -1014,6 +1016,7 @@ function appointmentCard(a, includeActions=true) {
   const end=String(a.end_time).slice(0,5), blocked=String(a.blocked_until_time).slice(0,5), start=String(a.start_time).slice(0,5);
   div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name||a.client_phone?`<small>${escapeHtml(a.client_name||'Unnamed client')}</small>`:''}${a.client_notes?`<small class="client-note-display">Client notes · ${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
   if(a.client_phone)div.querySelector('small').append(' · ',phoneLink(a.client_phone));
+  Studio.decorate(div,a);
   if(includeActions){const row=document.createElement('div');row.className='appointment-actions';if(a.kind==='booking')row.append(actionButton('Client history',()=>showClient(a)),actionButton('Client notes',()=>showClient(a,true)));if(a.status==='pending'){row.append(actionButton('Confirm',()=>confirmAppointment(a)),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}else if(a.status==='confirmed'){row.append(actionButton('Complete',()=>updateAppointmentStatus(a.id,'completed')),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}row.append(deleteAction(a));div.appendChild(row);}return div;
 }
 function actionButton(text,fn){const b=document.createElement('button');b.type='button';b.className='admin-outline small-action';b.textContent=text;b.onclick=fn;return b;}
@@ -1070,6 +1073,7 @@ function renderBookingTotals() {
 $('bookingTotalsYear')?.addEventListener('change',renderBookingTotals);
 $('bookingTotalsMonth')?.addEventListener('change',renderBookingTotals);
 function renderBookingsPanels(){
+  Studio.refresh();
   if(adminDraft)renderManualBookingOptions();
   if(!$('clientList').closest('[data-admin-panel]').classList.contains('hidden'))renderClients();
   renderBookingTotals();
@@ -1125,14 +1129,15 @@ async function saveManualBooking(event){
   if(notes.length>2000||service.length>200||name.length>120||phone.length>60){manualBookingMessage('One or more fields exceeds the maximum length.',true);return;}
   const endM=timeToMinutes(start)+duration;
   const payload={day,start_time:start,end_time:minutesToTime(endM),blocked_until_time:minutesToTime(endM+buffer),duration_minutes:duration,buffer_minutes:buffer,kind:'booking',status:'confirmed',service,client_name:name,client_phone:phone,client_type:'',client_notes:notes,public_note:'',source:'admin'};
+  const batch=Studio.batch(payload);if(!batch)return;
   setManualBookingSaving(true);manualBookingMessage('Saving confirmed booking…');
   let saved=false;
   try{
-    const {error}=await db.from('appointments').insert(payload);
+    const {error}=await db.from('appointments').insert(batch);
     if(error){manualBookingMessage(error.code==='23P01'||error.message?.includes('appointments_no_confirmed_overlap')?'That time now overlaps a confirmed booking. Choose another time.':'Could not save the booking. Check your connection and administrator access.',true);return;}
-    saved=true;filledPhone="";
+    saved=true;filledPhone="";Studio.resetForm();
     for(const id of ['bookingService','bookingClient','bookingPhone','bookingNotes','bookingStart'])$(id).value='';
-    manualBookingMessage('Confirmed booking added for '+prettyDate(day)+' at '+formatSlot(start)+'.');
+    manualBookingMessage(batch.length+' confirmed. First visit on '+prettyDate(day)+' at '+formatSlot(start)+'.');
     await loadPublicData();await loadAppointments();renderBookingsPanels();renderAdminBookingOptions();
   }catch(error){
     console.error(error);
@@ -1151,7 +1156,7 @@ $('bookingDuration')?.addEventListener('change',renderAdminBookingOptions);
 $('bookingBuffer')?.addEventListener('change',renderAdminBookingOptions);
 $('manualBlockStart')?.addEventListener('change',()=>{if(!$('manualBlockStart').value)return;$('manualBlockEnd').value=minutesToTime(timeToMinutes($('manualBlockStart').value)+30);});
 
-async function confirmAppointment(a){const buffer=settings.defaultBufferMinutes,endM=timeToMinutes(String(a.end_time).slice(0,5)),blockedUntil=minutesToTime(endM+buffer),close=getDayCloseMinutes(a.day);if(endM>close){message('This client appointment would finish after closing time and cannot be confirmed.',true);return;}const start=String(a.start_time).slice(0,5);if(rangeConflicts(a.day,start,blockedUntil)){message('Cannot confirm: that time now overlaps a confirmed booking or block.',true);return;}const {error}=await db.from('appointments').update({status:'confirmed',buffer_minutes:buffer,blocked_until_time:blockedUntil}).eq('id',a.id);if(error){console.error(error);message('Could not confirm this request.',true);return;}await loadPublicData();await loadAppointments();renderBookingsPanels();message('Booking confirmed. The website availability changed immediately.');}
+async function confirmAppointment(a){if(Studio.blocked(a))return;const buffer=settings.defaultBufferMinutes,endM=timeToMinutes(String(a.end_time).slice(0,5)),blockedUntil=minutesToTime(endM+buffer),close=getDayCloseMinutes(a.day);if(endM>close){message('This client appointment would finish after closing time and cannot be confirmed.',true);return;}const start=String(a.start_time).slice(0,5);if(rangeConflicts(a.day,start,blockedUntil)){message('Cannot confirm: that time now overlaps a confirmed booking or block.',true);return;}const {error}=await db.from('appointments').update({status:'confirmed',buffer_minutes:buffer,blocked_until_time:blockedUntil}).eq('id',a.id);if(error){console.error(error);message('Could not confirm this request.',true);return;}await loadPublicData();await loadAppointments();renderBookingsPanels();message('Booking confirmed. The website availability changed immediately.');}
 async function updateAppointmentStatus(id,status){const {error}=await db.from('appointments').update({status}).eq('id',id);if(error){message('Could not update appointment.',true);return;}await loadPublicData();await loadAppointments();renderBookingsPanels();message(`Appointment marked ${status}.`);}
 
 $('saveDailyLocationBtn')?.addEventListener('click',async()=>{
@@ -1178,7 +1183,7 @@ qsa('.sticker-choice').forEach(btn=>btn.addEventListener('click',()=>{
 $('viewHistoryBtn')?.addEventListener('click',()=>activateAdminTab('history'));
 $('backToSettingsBtn')?.addEventListener('click',()=>activateAdminTab('settings'));
 function activateAdminTab(tabName,{scroll=true}={}){
-  const subpage=['location','notifications','history'].includes(tabName);
+  const subpage=['location','notifications','history','wait','bookings','totals'].includes(tabName);
   const activeTab=subpage?'settings':tabName;
   qsa('[data-admin-tab]').forEach(button=>{
     const active=button.dataset.adminTab===activeTab;
@@ -1201,9 +1206,12 @@ function activateAdminTab(tabName,{scroll=true}={}){
   if(tabName==='totals')renderBookingTotals();
   if(tabName==='location')renderAdmin();
   if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
+  Studio.tab(tabName);
   if(scroll)window.requestAnimationFrame(()=>{
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');
-    if(tabName==='manual-booking')$('bookingDate').scrollIntoView({behavior:'auto',block:'center'});
+    if(tabName==='home')document.querySelector('.admin-card').scrollTop=0;
+    else if(tabName==='day')$('adminCalendarPanel').scrollIntoView({block:'start'});
+    else if(tabName==='manual-booking')$('bookingDate').scrollIntoView({behavior:'auto',block:'center'});
     else panel?.scrollIntoView({behavior:'auto',block:'start'});
   });
 }
@@ -1221,7 +1229,7 @@ $('todayBtn')?.addEventListener('click',()=>{const t=new Date();selectedDate=iso
 $('adminPrevMonth')?.addEventListener('click',()=>{adminViewDate=new Date(adminViewDate.getFullYear(),adminViewDate.getMonth()-1,1);renderAdmin();});
 $('adminNextMonth')?.addEventListener('click',()=>{adminViewDate=new Date(adminViewDate.getFullYear(),adminViewDate.getMonth()+1,1);renderAdmin();});
 $('adminTodayBtn')?.addEventListener('click',async()=>{const t=new Date();adminSelectedDate=isoDate(t);adminViewDate=startOfMonth(t);await loadAdminDraft();renderAdmin();});
-window.addEventListener('keydown',e=>{if(e.key==='Escape')qsa('.modal:not(.hidden)').forEach(m=>closeModal(m.id));});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))qsa('.modal:not(.hidden)').forEach(m=>closeModal(m.id));});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn')?.classList.remove('hidden');});
 $('installBtn')?.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden');});
@@ -1239,11 +1247,9 @@ async function init(){
     const existingUser=await currentUser();
     const existingAdmin=existingUser && await isAuthorizedAdmin(existingUser);
     if(existingAdmin){
-      subscribeAdminRealtime();
-      await loadAppointments();
-      renderBookingsPanels();
-      refreshBackgroundPushStatus();
+      if(!pendingAlertOpenRequested)await openAdmin();
     }
+    if(!existingAdmin&&new URLSearchParams(location.search).has('alerts'))openModal('loginModal');
     if(pendingAlertOpenRequested){
       if(existingAdmin){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
       else openModal('loginModal');
@@ -1251,4 +1257,4 @@ async function init(){
   }
   catch(e){console.error(e);$('setupBanner').classList.remove('hidden');setSync('Connection error',true);}
 }
-init();
+

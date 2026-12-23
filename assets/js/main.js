@@ -478,7 +478,7 @@
   const savePendingRequest = async (price) => {
     if(!scheduleDb||!scheduleReady)return {saved:false,error:"Live booking database unavailable"};
     const start=timeInput.value,end=minutesToTime(timeToMinutes(start)+price.service.duration);
-    const payload={day:selectedDateKey,start_time:start,end_time:end,blocked_until_time:end,duration_minutes:price.service.duration,buffer_minutes:0,kind:"booking",status:"pending",service:price.service.label,client_name:nameInput?.value.trim()||"",client_phone:phoneInput?.value.trim()||"",client_type:clientType?.value||"",client_notes:notesInput?.value.trim()||"",public_note:"",source:"website"};
+    const payload={day:selectedDateKey,start_time:start,end_time:end,blocked_until_time:end,duration_minutes:price.service.duration,buffer_minutes:0,kind:"booking",status:"pending",service:price.service.label+(price.gfePrice?" + GFE R300":"")+(price.coveredPrice?" + Covered R100":""),client_name:nameInput?.value.trim()||"",client_phone:phoneInput?.value.trim()||"",client_type:clientType?.value||"",client_notes:notesInput?.value.trim()||"",public_note:"",source:"website"};
     const {error}=await scheduleDb.from("appointments").insert(payload);return {saved:!error,error:error?.message||""};
   };
   bookingForm?.addEventListener("submit",async(event)=>{
