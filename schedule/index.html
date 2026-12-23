@@ -15,7 +15,7 @@
 
   <link rel="manifest" href="manifest.webmanifest?v=20261223">
   <link rel="apple-touch-icon" href="images/app-icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=20261223pushnav">
+  <link rel="stylesheet" href="styles.css?v=20261223tones">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -463,6 +463,23 @@
                 <strong id="alertStatusTitle">Booking alerts are off</strong>
                 <small id="alertStatusText">Enable alerts to receive the in-app booking chime.</small>
               </div>
+              <div class="tone-settings" aria-label="Notification tone">
+                <label for="bookingAlertTone">Alert tone</label>
+                <select id="bookingAlertTone">
+                  <option value="classic">Original Chime</option>
+                  <option value="bubbles">Bubbles</option>
+                  <option value="marimba">Marimba</option>
+                  <option value="trumpet">Trumpet</option>
+                  <option value="crystal">Crystal Chime</option>
+                  <option value="bells">Gentle Bells</option>
+                </select>
+                <div class="tone-actions">
+                  <button id="previewAlertToneBtn" class="admin-outline" type="button">▶ Preview Tone</button>
+                  <a id="downloadAlertTone" class="admin-outline" href="notification.wav" download="Massage-by-Ash-classic.wav">Save Tone to Phone</a>
+                </div>
+                <p id="alertToneStatus" class="admin-help" role="status" aria-live="polite">Your selection is saved on this device.</p>
+                <p class="admin-help tone-note">This tone plays for in-app alerts. For closed-app push, your phone controls the notification sound. If your Android notification category supports custom sounds, save the tone and select it in your phone's notification settings.</p>
+              </div>
               <div class="alert-settings-actions">
                 <button id="enableAlertsBtn" class="admin-primary" type="button">Enable In-app Alerts</button>
                 <button id="toggleAlertSoundBtn" class="admin-outline" type="button">Mute Sound</button>
@@ -499,6 +516,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261223pushnav"></script>
+  <script src="app.js?v=20261223tones"></script>
 </body>
 </html>

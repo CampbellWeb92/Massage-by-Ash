@@ -1320,3 +1320,14 @@ input:focus,textarea:focus{
 
 .dashboard-feedback:empty{display:none}
 .dashboard-feedback:not(:empty){margin:0 0 .75rem;padding:.65rem .85rem;border:1px solid rgba(199,159,71,.3);border-radius:.65rem;background:#f4f6f4;font-size:.82rem;text-align:left}
+
+
+/* Per-device in-app alert tone selection, preview and optional sound-file download. */
+.tone-settings{display:grid;gap:8px;padding:13px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.tone-settings label{font-size:.85rem;color:var(--green-deep);font-weight:700}
+.tone-settings select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--ink);font-size:16px}
+.tone-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tone-actions a,.tone-actions button{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 12px;text-decoration:none;white-space:normal;line-height:1.35}
+.tone-settings .admin-help{margin:0}
+.tone-note{border-top:1px solid var(--border);padding-top:9px}
+@media(max-width:420px){.tone-actions{grid-template-columns:1fr}}

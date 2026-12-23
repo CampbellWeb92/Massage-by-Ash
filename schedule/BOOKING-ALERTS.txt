@@ -28,3 +28,16 @@ NOTIFICATIONS
   browser updates, battery/background restrictions, and reconnect this device.
 - On iOS/iPadOS, install the app to the Home Screen and use the installed app.
 - Register each device separately. Disable push before sharing a device.
+
+CUSTOM ALERT TONES
+- Sign in and open Notifications > In-app Alerts > Alert tone.
+- Choose Bubbles, Marimba, Trumpet, Crystal Chime, Gentle Bells, or the
+  original chime. This selection is remembered separately on each device.
+- Tap Preview Tone to listen, even if booking alert sound is muted.
+- Enable In-app Alerts and use Test Popup & Sound to test the selected tone.
+- Save Tone to Phone downloads the selected WAV. Android devices/browsers
+  that expose custom notification category sounds may allow choosing it
+  through system notification settings. It is not applied automatically.
+- Closed-app Web Push continues to use the phone/browser's notification
+  sound; web apps cannot specify a custom audio file in Web Push options.
+- No Supabase changes or re-registration are needed just for selecting a tone.
