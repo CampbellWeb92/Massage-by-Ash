@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=20261223brand">
   <link rel="icon" type="image/png" href="images/app-icon-192.png?v=20261223brand">
   <link rel="apple-touch-icon" href="images/app-icon-192.png?v=20261223brand">
-  <link rel="stylesheet" href="styles.css?v=20261223login">
+  <link rel="stylesheet" href="styles.css?v=20261223contacts">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -96,6 +96,37 @@
           <p>Monday: 10h00 – 17h00 · Sunday: Closed</p>
         </div>
       </aside>
+    </section>
+
+    <section class="business-hours-bar">
+      <div class="business-title">
+        <span class="business-clock" aria-hidden="true"></span>
+        <div>
+          <h2>Business Hours</h2>
+          <p>Click a day above to view availability</p>
+        </div>
+      </div>
+
+      <div class="hours-item">
+        <strong>Tue – Fri</strong>
+        <span>09h00 – 17h00</span>
+      </div>
+      <div class="hours-item">
+        <strong>Saturday</strong>
+        <span>09h00 – 15h00</span>
+      </div>
+      <div class="hours-item">
+        <strong>Sunday</strong>
+        <span>Closed</span>
+      </div>
+      <div class="hours-item">
+        <strong>Monday</strong>
+        <span>10h00 – 17h00</span>
+      </div>
+      <div class="hours-item holiday-hours">
+        <strong>Public Holidays <em>★</em></strong>
+        <span>09h00 – 15h00</span>
+      </div>
     </section>
 
     <section class="contact-strip">
@@ -309,7 +340,7 @@
               <p id="manualBookingAvailability" class="admin-help manual-booking-availability" role="status"></p>
               <label for="bookingService">Service<input id="bookingService" type="text" maxlength="200" placeholder="Massage service"></label>
               <div class="range-grid">
-                <label for="bookingClient">Client name<input id="bookingClient" type="text" maxlength="120" autocomplete="off" placeholder="Optional"></label>
+                <div id="clientPicker"><label for="bookingClient">Client name<input id="bookingClient" type="text" maxlength="120" autocomplete="off" aria-controls="clientSuggestions" aria-expanded="false" role="combobox" aria-haspopup="dialog" placeholder="Start typing a name"></label><div id="clientSuggestions" role="dialog" aria-label="Select a returning client" hidden></div></div>
                 <label for="bookingPhone">Client phone<input id="bookingPhone" type="tel" maxlength="60" autocomplete="off" placeholder="Optional"></label>
               </div>
               <label for="bookingNotes">Client notes<textarea id="bookingNotes" rows="3" maxlength="2000" placeholder="Optional · visible to administrators only"></textarea></label>
@@ -473,6 +504,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261223tones"></script>
+  <script src="app.js?v=20261223contacts"></script>
 </body>
 </html>

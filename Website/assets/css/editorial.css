@@ -1,0 +1,283 @@
+/* MASSAGE BY ASH • DARK BOTANICAL
+   Presentation only: the original logo, photos, glitter, booking flow and
+   interactive HTML are retained. Matte gold, black and soft emerald. */
+:root{
+  --noir:#080c0a;
+  --night-green:#0c1b14;
+  --velvet:#12231a;
+  --velvet-deep:#0e1812;
+  --rule:rgba(194,167,124,.28);
+  --rule-strong:rgba(194,167,124,.54);
+  --cream-text:#f2e6d7;
+  --soft-text:#d0d4c9;
+  --section-space:clamp(52px,6.6vw,92px);
+  --radius:22px;
+}
+body{
+  background:radial-gradient(ellipse at 50% 0,#13261b 0,#080c0a 38%,#080c0a 100%);
+  color:var(--cream-text);
+}
+body::before{display:none}
+.container{width:min(1180px,calc(100% - 72px));}
+.section{padding:var(--section-space) 0}
+.section-title{font-size:clamp(2.45rem,4.6vw,4.2rem);font-weight:600;line-height:1.04;letter-spacing:-.025em;color:var(--cream-text)}
+.section-heading-block{margin-bottom:clamp(26px,4vw,46px)}
+.section-heading-block .section-title::after{width:56px;margin:17px auto 0;height:1px;background:var(--gold)}
+.section-intro{color:var(--soft-text);line-height:1.75}
+.eyebrow{font-size:.69rem;font-weight:600;letter-spacing:.19em;color:var(--gold-bright)}
+.card:not(.modal-box):hover,.card:not(.modal-box):focus-within{transform:none}
+.btn{border-radius:999px;min-height:49px;font-weight:650;letter-spacing:.025em;text-transform:none;box-shadow:none}
+.btn-gold{background:#c2a77c;color:#101a13;border-color:#c2a77c;}
+.btn-gold:hover{background:#dcc6a2;color:#101a13;box-shadow:0 6px 24px #c2a77c25}
+.btn-outline{background:transparent;color:#f2e6d7;border-color:var(--rule-strong)}
+.btn-outline:hover{background:#c2a77c14}
+/* Quiet compact navigation, retaining all existing links and menu handlers. */
+.announcement-bar{padding:8px 16px;background:#080c0a;border-bottom:1px solid var(--rule)}
+.announcement-bar p{color:#dfd2bc;font-size:.65rem;font-weight:600;letter-spacing:.12em}
+#site-navigation{padding:7px max(20px,calc((100vw - 1330px)/2));background:#0a1710;border-bottom:1px solid var(--rule);min-height:92px}
+#site-navigation .brand{margin:0;flex:0 0 auto}
+#site-navigation .brand img{width:136px;height:auto}
+#site-navigation .nav a{background:transparent;border:0;border-radius:8px;box-shadow:none;color:#e6ddce;font-size:.75rem;font-weight:600;letter-spacing:.018em;text-transform:none;padding:9px 8px}
+#site-navigation .nav a:hover,#site-navigation .nav a[aria-current="location"]{color:var(--gold-bright);background:#c2a77c14;transform:none}
+#site-navigation .nav a.nav-book{background:#c2a77c;border:1px solid #c2a77c;color:#102118;border-radius:40px;padding:10px 18px}
+#site-navigation .nav a.nav-book:hover{background:#dcc6a2;color:#102118}
+@media(min-width:901px){
+ #site-navigation{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:15px}
+ #site-navigation .nav{flex:1;max-width:none;justify-content:flex-end;margin:0;gap:3px 4px}
+ html{scroll-padding-top:116px}
+}
+/* A new composition: elegant title and actions above the existing
+   uninterrupted panoramic photo, not an arched or centered photo overlay. */
+#hero{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3.4vw,44px);
+ padding:clamp(35px,5vw,66px) max(30px,calc((100vw - 1210px)/2)) clamp(25px,3.2vw,43px);
+ min-height:0;place-items:stretch;overflow:hidden;text-align:left;
+ background:radial-gradient(ellipse at 18% 0,#1c3b29,transparent 68%),#091610;
+ border-bottom:1px solid var(--rule);
+}
+#hero::after{content:none}
+#hero .hero-inner{grid-column:1;grid-row:1;max-width:none;width:100%;position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:14px 42px;align-items:end;min-width:0}
+#hero .eyebrow{grid-column:1/-1;grid-row:1;margin:0;display:flex;align-items:center;gap:13px;text-align:left}
+#hero .eyebrow::before{content:"";flex:none;width:33px;height:1px;background:#c2a77c}
+#hero h1{
+ grid-column:1;grid-row:2/4;align-self:center;
+ margin:0;font-size:clamp(3.85rem,7vw,7.15rem);line-height:.96;letter-spacing:-.04em;text-wrap:initial;
+ background-image:linear-gradient(112deg,#c2a77c,#e5d8bf,#b99a6a,#f1e7d8);
+ background-size:220% auto;
+}
+#hero h1 em{display:block;font-size:.85em;font-weight:500;letter-spacing:-.035em;line-height:1.08}
+#hero .hero-inner p{grid-column:2;grid-row:2;width:100%;max-width:38ch;margin:0;align-self:end;line-height:1.85;font-size:clamp(.92rem,1.32vw,1.09rem);color:#e8e1d2}
+#hero .hero-actions{grid-column:2;grid-row:3;align-self:start;justify-content:flex-start;gap:10px;margin:6px 0 0}
+#hero .hero-actions .btn{font-size:.86rem;padding:13px 20px}
+#hero .hero-media{
+ grid-column:1;grid-row:2;position:relative;inset:auto;margin:0;width:100%;height:auto;
+ min-height:0;aspect-ratio:2.55;display:block;overflow:hidden;
+ border-radius:20px 20px 8px 8px;border:1px solid #b69b70;
+ box-shadow:0 0 0 5px #c2a77c0a,0 18px 45px #0005;
+}
+#hero .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#hero .hero-media::after{background:linear-gradient(0deg,#08140e25,transparent 36%);pointer-events:none}
+/* Philosophy becomes a quiet, unboxed dark introduction. */
+#philosophy{padding:clamp(44px,6vw,75px) 0;background:#0b1710;border-bottom:1px solid var(--rule)}
+#philosophy .philosophy-card{width:100%;max-width:900px;background:none;border:0;border-radius:0;box-shadow:none;padding:0;display:block;text-align:center}
+#philosophy .philosophy-card::before{content:none}
+#philosophy .editorial-copy{margin-bottom:20px}
+#philosophy .section-title{font-size:clamp(2.55rem,4.1vw,3.75rem)}
+#philosophy .philosophy-card p{max-width:70ch;color:var(--soft-text);font-size:clamp(.95rem,1.25vw,1.06rem);line-height:1.9}
+/* Dark service collection: three equal portrait-inspired feature cards,
+   followed by a horizontal add-on panel. No white or ivory card surfaces. */
+#rates-and-services{
+ background:radial-gradient(ellipse at 50% 0,#12251a,transparent 55%),#080c0a;
+}
+#rates-and-services .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+#rates-and-services .service-card{
+ display:flex;flex-direction:column;
+ padding:11px;border:1px solid var(--rule);
+ border-radius:22px;background:#101a14;
+ box-shadow:0 15px 36px #0005;overflow:hidden;min-width:0;
+}
+#rates-and-services .service-card::before{content:none}
+#rates-and-services .service-card:hover,#rates-and-services .service-card:focus-within{border-color:var(--rule-strong);box-shadow:0 15px 40px #0008}
+#rates-and-services .service-image{
+ display:block;position:relative;min-height:0;height:auto;aspect-ratio:1.38;width:100%;
+ border-radius:13px;overflow:hidden;background:#0b1710;
+}
+#rates-and-services .service-image img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;filter:none}
+#rates-and-services .service-content{padding:24px 12px 15px;flex:1;min-width:0;display:flex;flex-direction:column}
+#rates-and-services .service-content h3{color:#e5ccb0;font-size:clamp(1.95rem,2.45vw,2.55rem);font-weight:600;line-height:1.06;margin-bottom:7px}
+#rates-and-services .service-content .sub{color:#d0d4c9;font-size:.83rem;line-height:1.5;margin:0 0 17px;}
+#rates-and-services .price-list{gap:0;margin-top:auto}
+#rates-and-services :is(.price-item,.addon-row){
+ background:#0a130e;border:1px solid var(--rule);border-radius:10px;
+ padding:10px 9px;gap:7px;min-height:55px;grid-template-columns:minmax(0,1fr) auto minmax(0,.65fr);
+ color:#f2e6d7;
+}
+#rates-and-services .price-list .price-item+.price-item{margin-top:8px}
+#rates-and-services .price-duration{font-size:.81rem;font-weight:600}
+#rates-and-services .price-amount{font-family:var(--heading);color:#dcc6a2;font-weight:700;font-size:1.43rem;line-height:1.15}
+#rates-and-services .book-cue{color:#c2a77c;font-weight:700;font-size:.66rem;letter-spacing:.02em}
+#rates-and-services .service-option-link:hover,#rates-and-services .service-option-link:focus-visible{background:#1b3023;border-color:var(--gold);transform:none}
+#rates-and-services .price-item[aria-disabled=true]{grid-template-columns:auto minmax(0,1fr);opacity:.78;gap:5px;min-height:55px}
+#rates-and-services .price-item[aria-disabled=true] .price-amount{font-size:.84rem;font-family:var(--body);white-space:normal;justify-self:end;text-align:right;color:#e4d6c0}
+#rates-and-services .price-item[aria-disabled=true] .book-cue{font-size:.64rem;white-space:normal;grid-column:2;justify-self:end}
+#rates-and-services .extra-note{font-size:.79rem;color:#cdcdbf;line-height:1.5;margin-top:13px}
+#rates-and-services .badge{background:#0a140f;border:1px solid var(--rule-strong);border-radius:30px;color:#dcc6a2;top:10px;right:10px;font-weight:650}
+#rates-and-services .service-card:last-child{
+ grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+ background:linear-gradient(118deg,#152c20,#101a14 70%);align-items:stretch;gap:16px
+}
+#rates-and-services .service-card:last-child .service-image{height:100%;min-height:188px;aspect-ratio:auto}
+#rates-and-services .service-card:last-child .service-content{padding:25px 24px 23px;justify-content:center}
+#rates-and-services .service-card:last-child .addon-row{margin-top:6px;max-width:540px}
+/* Full-width dark gallery, no dots. The original carousel and native lightbox
+   remain the same, including watermark, gold hover, zoom and keyboard/swipe. */
+#gallery-showcase{background:#0d1b13;display:block;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#gallery-showcase .section-heading-block{max-width:900px;margin:0 auto 32px}
+#gallery-showcase .gallery-shell{width:min(880px,calc(100% - 72px));max-width:none;margin:0 auto;border-radius:20px;border:1px solid var(--rule-strong);box-shadow:0 16px 46px #0006}
+#gallery-showcase .gallery-slide{min-width:100%;flex:0 0 100%;aspect-ratio:16/10;height:auto;min-height:0}
+#gallery-showcase .gallery-slide img{object-fit:contain;background:#070c09}
+#gallery-showcase .gallery-image-trigger{background:#070c09}
+#gallery-showcase .gallery-footer{background:#101c14;border-top:1px solid var(--rule);padding:12px 18px}
+/* Dark, readable rules and logistics. The list items are separated by thin
+   matte-gold lines rather than using red or pale floating cards. */
+#services-not-offered{background:#080c0a}
+#services-not-offered .info-card{
+ width:100%;max-width:1100px;padding:clamp(25px,4.5vw,52px);
+ display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(22px,4.2vw,52px);
+ background:#111d16;border:1px solid var(--rule);box-shadow:none;border-radius:24px;align-items:start
+}
+#services-not-offered .info-card::before{content:none}
+#services-not-offered .editorial-copy :is(.eyebrow,.section-title){text-align:left}
+#services-not-offered .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:0 20px;border-top:1px solid var(--rule)}
+#services-not-offered .list li{border-radius:0;background:transparent;border-bottom:1px solid var(--rule);padding:12px 0 12px 13px;font-size:.87rem;position:relative;line-height:1.55}
+#services-not-offered .list li::before,#payment .list li::before{content:"";position:absolute;left:0;top:21px;width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+#services-not-offered .list li.danger{color:#edc4bd}
+#before-you-book{background:#0b1710;border-block:1px solid var(--rule)}
+#before-you-book .before-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#before-you-book .before-card{padding:25px 21px;border:1px solid var(--rule);border-radius:15px;background:#101d15;box-shadow:none}
+#before-you-book .before-card::before{content:none}
+#before-you-book .before-card h3{color:#dcc6a2;font-size:clamp(1.55rem,2vw,1.95rem);line-height:1.15}
+#before-you-book .before-card p{color:var(--soft-text);font-size:.91rem;line-height:1.74}
+.editorial-hours{background:#080c0a;padding-bottom:0}
+.editorial-hours .hours-location-grid{max-width:1100px;gap:18px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.editorial-hours .info-card{padding:clamp(23px,3.5vw,41px);border:1px solid var(--rule);border-radius:24px;box-shadow:none}
+.editorial-hours .info-card::before{content:none}
+.editorial-hours #hours{background:#111d16}
+.editorial-hours #location{background:radial-gradient(ellipse at center,#1d3828,#102219);display:flex;flex-direction:column;justify-content:center}
+.editorial-hours #location p{max-width:36ch;margin:10px auto;color:#e4dfd2}
+.editorial-hours #location .gold{color:#dcc6a2}
+.editorial-hours .hours-table{margin:20px 0;gap:0}
+.editorial-hours .hours-row{padding:11px 0;border-bottom:1px solid var(--rule);background:transparent;border-radius:0}
+#payment{background:#080c0a}
+#payment .info-card{width:100%;max-width:1100px;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(25px,4vw,48px);background:#101b14;border:1px solid var(--rule);box-shadow:none;border-radius:24px;padding:clamp(25px,4.5vw,52px)}
+#payment .info-card::before{content:none}
+#payment .editorial-copy :is(.eyebrow,.section-title){text-align:left}
+#payment .list{margin:0;gap:0;border-top:1px solid var(--rule)}
+#payment .list li{border-bottom:1px solid var(--rule);background:transparent;border-radius:0;position:relative;padding:13px 0 13px 14px;color:#e2e0d3;font-size:.92rem}
+#payment .list li.danger{color:#edc4bd}
+#payment .list li.success{color:#b9e2c8}
+#faq{background:#0b1710;border-block:1px solid var(--rule)}
+#faq .faq-list{gap:0;border-top:1px solid var(--rule);max-width:900px}
+#faq .faq-item{border:0;border-bottom:1px solid var(--rule);background:none;border-radius:0;box-shadow:none}
+#faq .faq-item::before{content:none}
+#faq .faq-item summary{padding:20px 46px 20px 2px;font-family:var(--heading);color:#eee5d8;font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.25;font-weight:600}
+#faq .faq-item summary::after{right:6px}
+#faq .faq-item p{color:var(--soft-text);padding:0 38px 22px 2px}
+#faq .faq-item[open] summary{color:#dcc6a2}
+/* A centered, uncluttered booking island. All original controls, validation
+   code, Supabase availability, WhatsApp and data IDs remain untouched. */
+#booking{background:radial-gradient(ellipse at 50% 10%,#1a3727,transparent 60%),#080f0b}
+#booking .booking-layout{grid-template-columns:minmax(0,1fr);max-width:890px;gap:29px;align-items:start}
+#booking .booking-heading{grid-column:1;grid-row:auto;position:static;margin:0 auto;max-width:700px}
+#booking .booking-heading :is(.eyebrow,.section-title,.section-intro){text-align:center;margin-inline:auto}
+#booking .form-card{
+ grid-column:1;grid-row:auto;min-width:0;padding:clamp(21px,4vw,42px);
+ background:#101e16;border:1px solid var(--rule-strong);border-radius:26px;box-shadow:0 18px 45px #0005;
+}
+#booking .form-card::before{content:none}
+#booking .booking-step-heading h3{font-size:clamp(1.9rem,3vw,2.5rem)}
+#booking .booking-progress li{min-width:0}
+#booking .booking-progress li b{letter-spacing:0}
+#booking .field :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
+ min-width:0;max-width:100%;border:1px solid #c2a77c55;background:#0a140e;color:#f2e6d7;color-scheme:dark
+}
+#booking .field :is(input,textarea)::placeholder{color:#bac1b7}
+#booking .field :is(input,textarea,select):focus-visible{border-color:var(--gold)}
+#booking select option{background:#13231a;color:#f2e6d7}
+#booking .closing-message,#booking .booking-signoff{grid-column:1/-1;color:#e4d6c0;text-align:center;font:italic clamp(1.45rem,2.6vw,2rem)/1.45 var(--heading);margin:10px auto 0}
+#booking .closing-message strong,#booking .booking-signoff strong{color:#dcc6a2;font-weight:600}
+#ageGateModal{z-index:11000}
+#ageGateModal .modal-box{background:#12251a;border:1px solid var(--rule-strong);border-radius:26px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:38px max(28px,calc((100vw - 1180px)/2));background:#070c09}
+footer>*{margin:0}
+footer .onlyfans-link{color:#dcc6a2;font-size:1rem}
+footer .onlyfans-link svg{width:28px;height:28px}
+footer .onlyfans-link:hover{color:#fff;filter:none}
+/* Tablet and mobile: retain the JS menu breakpoint, no horizontal scrolling.
+   Service cards stack without squeezing their booking buttons. */
+@media(max-width:1080px){
+ #rates-and-services .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rates-and-services .service-card:last-child{grid-column:auto;display:flex;gap:0}
+ #rates-and-services .service-card:last-child .service-image{min-height:0;height:auto;aspect-ratio:1.38}
+ #rates-and-services .service-card:last-child .service-content{padding:24px 12px 15px;justify-content:flex-start}
+ #rates-and-services .service-card:last-child .addon-row{margin-top:auto;max-width:none}
+ #before-you-book .before-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .container{width:calc(100% - 42px)}
+ #site-navigation{min-height:76px;padding:10px 22px}
+ #site-navigation .brand img{width:108px}
+ #site-navigation .nav{background:#0a1710;padding:91px 24px 24px;gap:0}
+ #site-navigation .nav a{font-size:.94rem;min-height:46px;padding:10px 8px;border-bottom:1px solid var(--rule);border-radius:0}
+ #site-navigation .nav a.nav-book{margin-top:12px;justify-content:center}
+ #hero{padding-inline:25px;gap:28px}
+ #hero .hero-inner{column-gap:26px}
+ #hero h1{font-size:clamp(3.3rem,7.5vw,5.2rem)}
+ #hero .hero-actions .btn{font-size:.78rem;padding:12px 15px}
+ #gallery-showcase .gallery-shell{width:calc(100% - 42px)}
+ #services-not-offered .list{grid-template-columns:1fr}
+ footer{justify-content:center;text-align:center;padding-inline:22px}
+}
+@media(max-width:700px){
+ :root{--section-space:53px}
+ .container{width:calc(100% - 34px)}
+ #hero{padding:32px 19px 30px;gap:25px;text-align:center}
+ #hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:15px;text-align:center}
+ #hero .eyebrow{grid-column:1;grid-row:1;justify-content:center;gap:10px;font-size:.64rem}
+ #hero .eyebrow::after{content:"";width:33px;height:1px;background:#c2a77c}
+ #hero h1{grid-column:1;grid-row:2;font-size:clamp(3.6rem,12.7vw,5.7rem);margin:0 auto}
+ #hero .hero-inner p{grid-column:1;grid-row:3;margin:0 auto;font-size:.87rem;line-height:1.65}
+ #hero .hero-actions{grid-column:1;grid-row:4;justify-content:center;margin:0;gap:8px}
+ #hero .hero-media{aspect-ratio:1.45;border-radius:16px 16px 8px 8px}
+ #philosophy .philosophy-card p{font-size:.94rem;line-height:1.8}
+ #rates-and-services .services-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ #rates-and-services .service-card{padding:10px}
+ #rates-and-services .service-image,#rates-and-services .service-card:last-child .service-image{aspect-ratio:1.60}
+ #rates-and-services .service-content,#rates-and-services .service-card:last-child .service-content{padding:20px 10px 12px}
+ #rates-and-services .service-content h3{font-size:2rem}
+ #rates-and-services .price-amount{font-size:1.36rem}
+ #gallery-showcase .gallery-shell{width:calc(100% - 34px)}
+ #gallery-showcase .gallery-slide{aspect-ratio:4/5}
+ #gallery-showcase .gallery-control{width:42px;height:42px}
+ #gallery-showcase .gallery-footer{padding:10px 12px}
+ #services-not-offered .info-card,#payment .info-card{grid-template-columns:1fr;gap:17px;padding:23px 17px}
+ #services-not-offered .section-title,#payment .section-title{font-size:2.55rem}
+ #before-you-book .before-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #before-you-book .before-card{padding:20px 18px}
+ .editorial-hours .hours-location-grid{grid-template-columns:1fr;gap:13px}
+ .editorial-hours .info-card{padding:26px 19px}
+ #booking .booking-layout{width:calc(100% - 24px);gap:24px}
+ #booking .booking-heading{padding-inline:10px}
+ #booking .form-card{padding:20px 12px;border-radius:17px}
+ #booking .field :is(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px}
+ footer{flex-direction:column;gap:15px}
+}
+@media(max-width:370px){
+ #hero .hero-actions .btn{padding:11px 12px;font-size:.72rem}
+ #hero .eyebrow{font-size:.59rem}
+ #hero h1{font-size:3.32rem}
+ #rates-and-services .price-duration{font-size:.76rem}
+ #rates-and-services .book-cue{font-size:.61rem}
+ #booking .form-card{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){#hero h1{animation:none}}

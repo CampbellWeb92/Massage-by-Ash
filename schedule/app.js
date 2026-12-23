@@ -794,9 +794,91 @@ function matchesClient(rows,query){
     (phoneSearch&&clientPhoneVariants(a.client_phone).some(v=>v.includes(digits))));
 }
 let selectedClient='',clientLimit=30,editingNote=null;
+function whatsappNumber(value){
+  const raw=String(value||'').trim();
+  if(!/^\+?[\d ().-]+$/.test(raw))return '';
+  let number=raw.replace(/\D/g,'').replace(/^00/,'').replace(/^270(?=\d{9}$)/,'27');
+  if(/^0[1-9]\d{8}$/.test(number))number='27'+number.slice(1);
+  else if(/^[6-8]\d{8}$/.test(number)&&!raw.startsWith('+'))number='27'+number;
+  if(number.startsWith('27')&&!/^27[1-9]\d{8}$/.test(number))return '';
+  return /^[1-9]\d{7,14}$/.test(number)?number:'';
+}
+function phoneLink(value){
+  const number=whatsappNumber(value);
+  if(!number)return document.createTextNode(value);
+  const a=document.createElement('a');
+  a.className='client-whatsapp';
+  a.href='https://wa.me/'+number;
+  a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=value;
+  a.setAttribute('aria-label','Message '+value+' on WhatsApp');
+  return a;
+}
+function clientHeading(element,rows,suffix){
+  element.replaceChildren(clientLabel(rows),' · ',rows[0].client_phone?phoneLink(rows[0].client_phone):prettyDate(rows[0].day),suffix);
+}
+
+const nameField=$('bookingClient'),phoneField=$('bookingPhone'),suggestions=$('clientSuggestions');
+let filledPhone='';
+function hideSuggestions(){
+  suggestions.replaceChildren();
+  suggestions.hidden=true;
+  nameField.setAttribute('aria-expanded','false');
+}
+function suggestClients(){
+  hideSuggestions();
+  const normalize=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+  const query=normalize(nameField.value);
+  if(!query||manualBookingSaving||appointmentsLoadState!=='ready')return;
+  const seen=new Set();
+  for(let i=appointments.length-1;i>=0;i--){
+    const row=appointments[i],name=normalize(row.client_name);
+    if(row.kind!=='booking'||!name.includes(query))continue;
+    const phone=String(row.client_phone||'').trim();
+    const key=name+'|'+(whatsappNumber(phone)||phone);
+    if(seen.has(key))continue;
+    seen.add(key);
+    const button=actionButton(row.client_name+' · '+(phone||'No phone saved'),()=>{
+      nameField.value=row.client_name.trim();
+      filledPhone=phoneField.value=phone;
+      hideSuggestions();
+      phoneField.focus();
+    });
+    suggestions.append(button);
+  }
+  if(seen.size){
+    suggestions.hidden=false;
+    nameField.setAttribute('aria-expanded','true');
+  }
+}
+nameField.addEventListener('input',()=>{
+  if(filledPhone && phoneField.value===filledPhone)phoneField.value='';
+  filledPhone='';
+  suggestClients();
+});
+phoneField.addEventListener('input',()=>{filledPhone='';});
+nameField.addEventListener('focus',suggestClients);
+$('clientPicker').addEventListener('keydown',event=>{
+  const buttons=[nameField,...suggestions.children];
+  const i=buttons.indexOf(event.target);
+  if(event.key==='Escape'){nameField.focus();hideSuggestions();}
+  if(buttons.length<2)return;
+  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+    event.preventDefault();
+    const next=i+(event.key==='ArrowDown'?1:-1);
+    buttons[(next+buttons.length)%buttons.length].focus();
+  }
+  if(event.key==='Enter'&&i===0){event.preventDefault();buttons[1].focus();}
+});
+document.addEventListener('focusin',event=>{
+  if(!$('clientPicker').contains(event.target))hideSuggestions();
+});
+document.addEventListener('pointerdown',event=>{
+  if(!$('clientPicker').contains(event.target))hideSuggestions();
+});
 function clientLabel(rows){
   const name=rows.find(a=>a.client_name)?.client_name||'Unnamed client';
-  return name+' · '+(rows[0].client_phone||prettyDate(rows[0].day));
+  return name;
 }
 function renderClients(){
   const list=$('clientList'),summary=$('clientSummary');
@@ -812,14 +894,18 @@ function renderClients(){
     const matches=[...groups].filter(([,group])=>matchesClient(group,$('clientSearch').value));
     summary.textContent=matches.length?matches.length+' client records':'No matching clients.';
     for(const [key,group] of matches.slice(0,clientLimit)){
-      list.append(actionButton(clientLabel(group)+' · '+group.length+(group.length===1?' booking':' bookings'),()=>{
+      const entry=document.createElement('div');
+      entry.className='client-entry';
+      entry.append(actionButton(clientLabel(group)+(group[0].client_phone?'':' · '+prettyDate(group[0].day))+' · '+group.length+(group.length===1?' booking':' bookings'),()=>{
         selectedClient=key;renderClients();summary.focus();
       }));
+      if(group[0].client_phone)entry.append(phoneLink(group[0].client_phone));
+      list.append(entry);
     }
     if(matches.length>clientLimit)list.append(actionButton('Show more',()=>{clientLimit+=30;renderClients()}));
     return;
   }
-  summary.textContent=clientLabel(rows)+' · '+rows.filter(a=>a.status==='completed').length+' completed';
+  clientHeading(summary,rows,' · '+rows.filter(a=>a.status==='completed').length+' completed');
   for(const a of rows){
     const card=appointmentCard(a,false);
     const actions=document.createElement('div');actions.className='appointment-actions';
@@ -837,7 +923,7 @@ function showClient(a,edit=false){
   activateAdminTab('clients');
   if(edit&&!editingNote){
     editingNote=a;
-    $('clientNoteTitle').textContent=clientLabel([a])+' · '+prettyDate(a.day)+' '+formatSlot(a.start_time.slice(0,5));
+    clientHeading($('clientNoteTitle'),[a],' · '+prettyDate(a.day)+' '+formatSlot(a.start_time.slice(0,5)));
     $('clientNoteText').value=a.client_notes||'';
     $('clientNoteStatus').textContent='';
     $('clientEditor').hidden=false;
@@ -853,6 +939,7 @@ function closeClientNote(){
   $('clientSearch').disabled=false;$('clientBack').disabled=false;
 }
 function resetClients(){
+  hideSuggestions();filledPhone="";
   closeClientNote();selectedClient='';clientLimit=30;
   for(const id of ['clientSearch','bookingNotes','bookingClient','bookingPhone','bookingService','bookingStart'])$(id).value='';
   $('clientList').replaceChildren();$('clientSummary').textContent='';
@@ -873,7 +960,7 @@ async function saveClientNote(){
     if(!data){$('clientNoteStatus').textContent='Booking changed or unavailable. Copy your draft, cancel and reopen the booking before saving.';return}
     appointments=appointments.map(row=>row.id===a.id?data:row);
     closeClientNote();renderBookingsPanels();
-    $('clientSummary').textContent+=' · Notes saved';
+    $('clientSummary').append(' · Notes saved');
   }catch(err){
     if(editingNote===a)$('clientNoteStatus').textContent='Could not save. Your draft is still here. Please try again.';
   }finally{
@@ -925,7 +1012,8 @@ $('showMoreBookings')?.addEventListener('click',()=>{bookingListLimit+=20;render
 function appointmentCard(a, includeActions=true) {
   const div=document.createElement('article'); div.className=`appointment-card status-${a.status}`; div.dataset.appointmentId=String(a.id||'');
   const end=String(a.end_time).slice(0,5), blocked=String(a.blocked_until_time).slice(0,5), start=String(a.start_time).slice(0,5);
-  div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name||a.client_phone?`<small>${escapeHtml(a.client_name||'Unnamed client')}${a.client_phone?` · ${escapeHtml(a.client_phone)}`:''}</small>`:''}${a.client_notes?`<small class="client-note-display">Client notes · ${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
+  div.innerHTML=`<div><strong>${a.kind==='manual_block'?'Manual block':escapeHtml(a.service||'Appointment')}</strong><span>${prettyDate(a.day)} · ${formatSlot(start)}–${formatSlot(end)}${blocked!==end?` · buffer until ${formatSlot(blocked)}`:''}</span>${a.client_name||a.client_phone?`<small>${escapeHtml(a.client_name||'Unnamed client')}</small>`:''}${a.client_notes?`<small class="client-note-display">Client notes · ${escapeHtml(a.client_notes)}</small>`:''}</div><span class="status-pill">${a.status}</span>`;
+  if(a.client_phone)div.querySelector('small').append(' · ',phoneLink(a.client_phone));
   if(includeActions){const row=document.createElement('div');row.className='appointment-actions';if(a.kind==='booking')row.append(actionButton('Client history',()=>showClient(a)),actionButton('Client notes',()=>showClient(a,true)));if(a.status==='pending'){row.append(actionButton('Confirm',()=>confirmAppointment(a)),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}else if(a.status==='confirmed'){row.append(actionButton('Complete',()=>updateAppointmentStatus(a.id,'completed')),actionButton('Cancel',()=>updateAppointmentStatus(a.id,'cancelled')));}row.append(deleteAction(a));div.appendChild(row);}return div;
 }
 function actionButton(text,fn){const b=document.createElement('button');b.type='button';b.className='admin-outline small-action';b.textContent=text;b.onclick=fn;return b;}
@@ -1020,7 +1108,7 @@ function manualBookingMessage(text,error=false){
   const el=$('manualBookingStatus');el.textContent=text;el.classList.toggle('error',error);
 }
 function setManualBookingSaving(saving){
-  manualBookingSaving=saving;
+  manualBookingSaving=saving;hideSuggestions();
   for(const id of ['bookingDate','bookingDuration','bookingBuffer','bookingService','bookingClient','bookingPhone','bookingNotes'])$(id).disabled=saving;
   $('addBookingBtn').textContent=saving?'Saving…':'Save Confirmed Booking';
   renderManualBookingOptions();
@@ -1042,7 +1130,7 @@ async function saveManualBooking(event){
   try{
     const {error}=await db.from('appointments').insert(payload);
     if(error){manualBookingMessage(error.code==='23P01'||error.message?.includes('appointments_no_confirmed_overlap')?'That time now overlaps a confirmed booking. Choose another time.':'Could not save the booking. Check your connection and administrator access.',true);return;}
-    saved=true;
+    saved=true;filledPhone="";
     for(const id of ['bookingService','bookingClient','bookingPhone','bookingNotes','bookingStart'])$(id).value='';
     manualBookingMessage('Confirmed booking added for '+prettyDate(day)+' at '+formatSlot(start)+'.');
     await loadPublicData();await loadAppointments();renderBookingsPanels();renderAdminBookingOptions();
