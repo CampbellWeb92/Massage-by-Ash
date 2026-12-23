@@ -1,8 +1,8 @@
 :root {
-  --gold: #d4af37;
-  --gold-dark: #9d7615;
+  --gold: #c2a77c;
+  --gold-dark: #a18a63;
   --muted: rgba(255, 255, 255, 0.74);
-  --line: rgba(212, 175, 55, 0.28);
+  --line: rgba(194,167,124, 0.28);
   --heading: "Cormorant Garamond", Georgia, serif;
   --body: "Montserrat", Arial, sans-serif;
 }
@@ -30,7 +30,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid #ffe47f;
+  outline: 3px solid #dcc6a2;
   outline-offset: 4px;
 }
 
@@ -113,7 +113,7 @@ a {
   margin-top: 30px;
   padding: 12px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #b88918, #e2c358, #a98218);
+  background: linear-gradient(135deg, #aa916a, #cbb28b, #a18a63);
   color: #080808;
   font-size: 0.75rem;
   font-weight: 800;
@@ -123,7 +123,7 @@ a {
 }
 
 .back:hover {
-  background: #e3c85e;
+  background: #d4bb98;
 }
 
 .legal-footer {
@@ -207,3 +207,7 @@ body {
     overflow-wrap: anywhere;
   }
 }
+
+/* Match the public matte-gold finish. */
+body{background:radial-gradient(ellipse at top,#14271f 0,#111211 46%,#080909 100%)}
+.eyebrow{color:#dcc6a2}
