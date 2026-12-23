@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Massage by Ash | Private Massage Appointments in Parkmore, Sandton</title>
+  <meta name="description" content="Private, appointment-only massage services in Parkmore, Sandton. View rates, secure parking information, business hours and booking details.">
+  <meta name="author" content="Massage by Ash">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#06452f">
+  <link rel="canonical" href="https://massagebyash.co.za/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" as="image" href="hero-desktop.webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222m">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Massage by Ash | Private Appointments in Parkmore">
+  <meta property="og:description" content="Private massage appointments in Parkmore, Sandton, with secure parking and advance booking.">
+  <meta property="og:url" content="https://massagebyash.co.za/">
+  <meta property="og:site_name" content="Massage by Ash">
+  <meta property="og:image" content="https://massagebyash.co.za/social-preview.jpg">
+  <meta property="og:image:secure_url" content="https://massagebyash.co.za/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Massage by Ash rates and services in Parkmore, Sandton">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Massage by Ash | Private Appointments in Parkmore">
+  <meta name="twitter:description" content="View massage rates, secure parking information, business hours and booking details.">
+  <meta name="twitter:image" content="https://massagebyash.co.za/social-preview.jpg">
+  <meta name="twitter:image:alt" content="Massage by Ash rates and services">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://massagebyash.co.za/#business",
+        "name": "Massage by Ash",
+        "url": "https://massagebyash.co.za/",
+        "image": "https://massagebyash.co.za/social-preview.jpg",
+        "logo": "https://massagebyash.co.za/logo.webp",
+        "description": "Private, appointment-only massage services in Parkmore, Sandton.",
+        "telephone": "+27 79 556 7346",
+        "priceRange": "R900-R1500",
+        "areaServed": [
+          {"@type": "Place", "name": "Parkmore"},
+          {"@type": "Place", "name": "Sandton"},
+          {"@type": "City", "name": "Johannesburg"}
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Parkmore",
+          "addressRegion": "Gauteng",
+          "addressCountry": "ZA"
+        },
+        "openingHoursSpecification": [
+          {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"17:00"},
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "15:00"
+          }
+        ],
+        "sameAs": ["https://onlyfans.com/Ashreignjhb"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://massagebyash.co.za/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I confirm an appointment?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Complete the booking request and send it through WhatsApp. An appointment is confirmed only after it has been accepted and any required deposit has cleared."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is a deposit required?",
+            "acceptedAnswer": {"@type": "Answer", "text": "A non-refundable R500 deposit is required for all new clients. The balance is paid in person before the appointment begins."}
+          },
+          {
+            "@type": "Question",
+            "name": "Where is the location?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Private massage appointments in Parkmore, Sandton, conveniently located near the Benmore Gardens Shopping Centre."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is parking available?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. Secure private parking is available for confirmed appointments."}
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="assets/js/schedule-config.js" defer></script>
+  <script src="assets/js/main.js?v=20261222m" defer></script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="announcement-bar">
+    <p>Massage by Ash · Adults 18+ · Private appointments only</p>
+  </div>
+
+  <div class="topbar" id="site-navigation">
+    <div class="brand">
+      <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
+        <img src="logo.webp" width="640" height="427" alt="Massage by Ash logo">
+      </a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNavigation" aria-label="Open navigation menu">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="mainNavigation" aria-label="Main navigation">
+      <a href="#philosophy">About</a>
+      <a href="#rates-and-services">Rates</a>
+      <a href="#services-not-offered">Services Not Offered</a>
+      <a href="#before-you-book">Before You Book</a>
+      <a href="#hours">Hours</a>
+      <a href="#location">Location</a>
+      <a href="#payment">Payment</a>
+      <a href="#faq">FAQ</a>
+      <a href="#gallery-showcase">Gallery</a>
+      <a class="nav-book" href="#booking">Book Now</a>
+    </nav>
+  </div>
+
+  <div class="sparkles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="modal-overlay" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription" hidden>
+    <div class="modal-box card" tabindex="-1">
+      <span class="eyebrow">Adults Only</span>
+      <h2 id="ageGateTitle">18+ Verification</h2>
+      <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm that you are 18 or older to continue.</p>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="ageGateEnter" type="button">I am 18 or older</button>
+        <button class="btn btn-outline" id="ageGateExit" type="button">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="hero">
+    <picture class="hero-media" aria-hidden="true">
+      <source media="(max-width: 768px)" srcset="hero-mobile.webp">
+      <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-inner">
+      <span class="eyebrow">Parkmore · Sandton</span>
+      <h1>Massage by Ash</h1>
+      <p>Pure Relaxation • Professional Service • Private Appointments</p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="#rates-and-services">View Rates</a>
+        <a class="btn btn-gold" href="#booking">Book on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section" id="philosophy">
+      <div class="container">
+        <div class="philosophy-card card">
+          <span class="eyebrow">My Philosophy</span>
+          <h2 class="section-title">Relaxed, refreshed &amp; cared for</h2>
+          <p>Massage by Ash offers private, appointment-only massage services in Parkmore, Sandton. Each visit is arranged to provide a calm, welcoming and discreet experience where you can step away from daily stress and leave feeling refreshed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rates-and-services">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Rates &amp; Services</span>
+        <h2 class="section-title">Choose your appointment</h2>
+        <p class="section-intro">Choose your appontment below and contiue to WhatsApp.</p>
+      </div>
+
+      <div class="container services-grid">
+        <article class="service-card card">
+          <div class="service-image">
+            <picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/table.webp"><img src="table.webp" width="900" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Prepared massage table in a private treatment room"></picture>
+          </div>
+          <div class="service-content">
+            <h3>Sensual Massage</h3>
+            <span class="sub">With hand/foot release</span>
+            <div class="price-list">
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-30" aria-label="Choose Sensual Massage for 30 minutes in the WhatsApp booking form">
+                <span class="price-duration">30 Mins</span><strong class="price-amount">R900</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              </button>
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-60" aria-label="Choose Sensual Massage for 1 hour in the WhatsApp booking form">
+                <span class="price-duration">1 Hour</span><strong class="price-amount">R1200</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              </button>
+            </div>
+            <p class="extra-note">Covered oral can be added for R100.</p>
+          </div>
+        </article>
+
+        <article class="service-card card">
+          <div class="service-image">
+            <picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/msg.webp"><img src="msg.webp" width="900" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Private massage service setting"></picture>
+            <span class="badge">Popular</span>
+          </div>
+          <div class="service-content">
+            <h3>Sensual Massage with FH</h3>
+            <span class="sub">Covered oral included</span>
+            <div class="price-list">
+              <div class="price-item" aria-disabled="true">
+                <span class="price-duration">30 Mins</span><strong class="price-amount">Not available</strong><span class="book-cue">Duration too short</span>
+              </div>
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-fh-60" aria-label="Choose Sensual Massage with FH for 1 hour in the WhatsApp booking form">
+                <span class="price-duration">1 Hour</span><strong class="price-amount">R1300</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card card">
+          <div class="service-image">
+            <picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/bed.webp"><img src="bed.webp" width="900" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Comfortable private appointment room"></picture>
+          </div>
+          <div class="service-content">
+            <h3>FH</h3>
+            <span class="sub">No massage included</span>
+            <div class="price-list">
+              <button type="button" class="price-item service-option-link" data-book-service="fh-30" aria-label="Choose FH for 30 minutes in the WhatsApp booking form">
+                <span class="price-duration">30 Mins</span><strong class="price-amount">R1200</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              </button>
+              <button type="button" class="price-item service-option-link" data-book-service="fh-60" aria-label="Choose FH for 1 hour in the WhatsApp booking form">
+                <span class="price-duration">1 Hour</span><strong class="price-amount">R1500</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card card">
+          <div class="service-image">
+            <picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/green.webp"><img src="green.webp" width="900" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Green and gold private appointment setting"></picture>
+          </div>
+          <div class="service-content">
+            <h3>GFE Add-On</h3>
+            <span class="sub">Includes kissing and mutual oral. Safe and covered only.</span>
+            <button type="button" class="addon-row service-option-link" data-book-addon="gfe" aria-label="Choose the GFE add-on in the WhatsApp booking form">
+              <span class="price-duration">Add-on price</span><strong class="price-amount">+R300</strong><span class="book-cue" aria-hidden="true">Add →</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="section" id="services-not-offered">
+      <div class="container">
+        <div class="info-card card warning-card">
+          <span class="eyebrow danger-text">Non-Negotiable</span>
+          <h2 class="section-title">Services Not Offered</h2>
+          <ul class="list">
+            <li class="danger">Interracial services (I cater exclusively to white gentlemen)</li>
+            <li class="danger">Unprotected oral (OWO)</li>
+            <li class="danger">Bareback</li>
+            <li class="danger">Rubbing, sliding or genital contact without protection</li>
+            <li class="danger">Greek / anal play and rimming</li>
+            <li class="danger">Golden showers and scat fetishes</li>
+            <li class="danger">Spitting</li>
+            <li class="danger">Rough or aggressive play</li>
+            <li class="danger">Fingering, fisting and toys</li>
+            <li class="danger">Threesomes / couples</li>
+            <li class="danger">Same-sex (FH and oral)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="before-you-book">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Before You Book</span>
+        <h2 class="section-title">Everything you need to know</h2>
+        <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
+      </div>
+      <div class="container before-grid">
+        <article class="before-card card"><h3>Private &amp; Appointment Only</h3><p>All visits must be arranged in advance. The exact address is shared only after the booking is confirmed.</p></article>
+        <article class="before-card card"><h3>Secure Parking</h3><p>Secure, private parking is available for scheduled clients.</p></article>
+        <article class="before-card card"><h3>WhatsApp Communication</h3><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered.</p></article>
+        <article class="before-card card"><h3>Health &amp; Hygiene</h3><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p></article>
+        <article class="before-card card"><h3>Respectful Boundaries</h3><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p></article>
+        <article class="before-card card"><h3>Clear Booking Details</h3><p>Rates, expectations, deposit requirements and appointment details are confirmed before arrival. Video and voice calls are not available.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Hours and location">
+      <div class="container hours-location-grid">
+        <article class="info-card card" id="hours">
+          <span class="eyebrow">Availability</span>
+          <h2 class="section-title">Business Hours</h2>
+          <div class="status" id="businessStatus" data-state="checking" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Checking Johannesburg time…</span>
+          </div>
+          <p class="status-detail" id="statusDetail">Regular hours are calculated in South African Standard Time.</p>
+          <div class="hours-table">
+            <div class="hours-row"><span>Mondays</span><span class="hours-dots" aria-hidden="true"></span><span class="time">10:00 – 17:00</span></div>
+            <div class="hours-row"><span>Tuesday – Friday</span><span class="hours-dots" aria-hidden="true"></span><span class="time">09:00 – 17:00</span></div>
+            <div class="hours-row"><span>Saturday</span><span class="hours-dots" aria-hidden="true"></span><span class="time">09:00 – 15:00</span></div>
+            <div class="hours-row"><span>Public Holidays</span><span class="hours-dots" aria-hidden="true"></span><span class="time">09:00 – 15:00</span></div>
+            <div class="hours-row closed"><span>Sundays</span><span class="hours-dots" aria-hidden="true"></span><span class="time">Closed</span></div>
+          </div>
+          <p class="public-holiday-note">Strictly by appointment.</p>
+        </article>
+
+        <article class="info-card card" id="location">
+          <span class="eyebrow">Parkmore</span>
+          <h2 class="section-title">Location</h2>
+          <p class="center muted">Private massage appointments exclusively in <strong class="gold">Parkmore, Sandton</strong>, conveniently located near the Benmore Gardens Shopping Centre.</p>
+          <p class="center muted">Secure parking is provided for scheduled clients.</p>
+          <p class="center"><strong>The exact address is shared only after a booking has been confirmed.</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="payment">
+      <div class="container">
+        <div class="info-card card">
+          <span class="eyebrow">Payment Methods</span>
+          <h2 class="section-title">Payment Details</h2>
+          <ul class="list">
+            <li>Cash or instant EFT / PayShap accepted.</li>
+            <li>Payment is required before the session begins.</li>
+            <li><strong>A R500 deposit via instant EFT / PayShap is required for all new clients to secure a booking. The outstanding balance is paid in person.</strong></li>
+            <li class="danger">The deposit is non-refundable. If you cancel, your appointment can be moved to the next suitable available slot.</li>
+            <li class="success">If I need to cancel, your deposit will be refunded in full via PayShap after your refund details are received.</li>
+            <li class="danger">Appointments may be cancelled without refund if you are disrespectful, disregard the stated rules and boundaries, or provide false booking information.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="container booking-layout">
+        <div class="booking-heading">
+          <span class="eyebrow">Book an Appointment</span>
+          <h2 class="section-title">Choose Your Appointment</h2>
+          <p class="section-intro">Fill out all fields below, then tap "Continue to WhatsApp".</p>
+        </div>
+
+        <form class="form-card card booking-wizard" data-whatsapp-form novalidate>
+          <ol class="booking-progress" aria-label="Booking progress">
+            <li data-progress-step="1" data-state="current"><span>1</span><b>Details</b></li>
+            <li data-progress-step="2"><span>2</span><b>Service</b></li>
+            <li data-progress-step="3"><span>3</span><b>Appointment</b></li>
+            <li data-progress-step="4"><span>4</span><b>Confirm</b></li>
+          </ol>
+
+          <section class="booking-step-panel" data-booking-step="1" aria-labelledby="bookingStep1Title">
+            <div class="booking-step-heading">
+              <span class="booking-step-kicker">Step 1 of 4</span>
+              <h3 id="bookingStep1Title">About you</h3>
+              <p>Enter your contact details so I know who the appointment request is from.</p>
+            </div>
+
+            <div class="step-grid">
+              <div class="field">
+                <label for="name">Your name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+                <small class="field-help" id="nameHelp">Please use the name you would like me to recognise your booking by.</small>
+              </div>
+
+              <div class="field">
+                <label for="phone">WhatsApp number <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 079 123 4567" required>
+                <small class="field-help" id="phoneHelp">Used only for your booking request and confirmation.</small>
+              </div>
+
+              <div class="field full">
+                <span class="field-label">Have you booked with me before? <span aria-hidden="true">*</span></span>
+                <select id="clientType" name="clientType" class="form-hidden-select" tabindex="-1" aria-hidden="true">
+                  <option value="">Choose client type</option>
+                  <option value="new">New client</option>
+                  <option value="returning">Returning client</option>
+                </select>
+                <div class="choice-pill-group" role="radiogroup" aria-label="Have you booked with me before?">
+                  <button type="button" class="choice-pill" data-client-type="new" role="radio" aria-checked="false">New client</button>
+                  <button type="button" class="choice-pill" data-client-type="returning" role="radio" aria-checked="false">Returning client</button>
+                </div>
+                <small class="field-help" id="clientTypeHelp">New clients require a R500 deposit. Returning clients do not require a deposit.</small>
+              </div>
+            </div>
+
+            <div class="booking-step-actions booking-step-actions-end">
+              <button type="button" class="btn btn-gold" data-next-step="2">Continue to Services</button>
+            </div>
+          </section>
+
+          <section class="booking-step-panel" data-booking-step="2" aria-labelledby="bookingStep2Title" hidden>
+            <div class="booking-step-heading">
+              <span class="booking-step-kicker">Step 2 of 4</span>
+              <h3 id="bookingStep2Title">Choose your service</h3>
+              <p>Select the appointment length and price that suits you.</p>
+            </div>
+
+            <select id="service" name="service" class="form-hidden-select" tabindex="-1" aria-hidden="true">
+              <option value="">Choose a service</option>
+              <option value="sensual-30" data-title="Sensual Massage" data-duration="30" data-price="900" data-covered-addon="true">Sensual Massage · 30 mins · R900</option>
+              <option value="sensual-60" data-title="Sensual Massage" data-duration="60" data-price="1200" data-covered-addon="true">Sensual Massage · 60 mins · R1200</option>
+              <option value="sensual-fh-60" data-title="Sensual Massage with FH" data-duration="60" data-price="1300">Sensual Massage with FH · 60 mins · R1300</option>
+              <option value="fh-30" data-title="FH" data-duration="30" data-price="1200">FH · 30 mins · R1200</option>
+              <option value="fh-60" data-title="FH" data-duration="60" data-price="1500">FH · 60 mins · R1500</option>
+            </select>
+
+            <div class="service-choice-grid" role="radiogroup" aria-label="Choose a service">
+              <button type="button" class="booking-service-choice" data-service-value="sensual-30" role="radio" aria-checked="false"><span>Sensual Massage</span><small>30 minutes</small><strong>R900</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="sensual-60" role="radio" aria-checked="false"><span>Sensual Massage</span><small>60 minutes</small><strong>R1200</strong></button>
+
+              <button type="button" class="booking-service-choice" data-service-value="sensual-fh-60" role="radio" aria-checked="false"><span>Sensual Massage with FH</span><small>60 minutes</small><strong>R1300</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="fh-30" role="radio" aria-checked="false"><span>FH</span><small>30 minutes</small><strong>R1 200</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="fh-60" role="radio" aria-checked="false"><span>FH</span><small>60 minutes</small><strong>R1 500</strong></button>
+            </div>
+            <small class="field-help booking-choice-help" id="serviceHelp">Choose one service to continue.</small>
+
+            <fieldset class="field add-on-fieldset booking-addons" id="addOnFieldset" hidden>
+              <legend>Optional add-ons</legend>
+              <div class="addon-options">
+                <label class="check-option" for="gfeAddon">
+                  <input id="gfeAddon" name="gfeAddon" type="checkbox">
+                  <span><strong>GFE add-on</strong><small id="gfeAddonPriceText">+R300</small></span>
+                </label>
+                <label class="check-option" for="coveredAddon" id="coveredAddonLabel" hidden>
+                  <input id="coveredAddon" name="coveredAddon" type="checkbox" disabled>
+                  <span><strong>Covered oral add-on</strong><small>+R100 · available with Sensual Massage only</small></span>
+                </label>
+              </div>
+              <p class="field-help" id="addonHelp" hidden></p>
+            </fieldset>
+
+            <div class="booking-step-actions">
+              <button type="button" class="btn btn-outline" data-back-step="1">Back</button>
+              <button type="button" class="btn btn-gold" data-next-step="3">Choose Date &amp; Time</button>
+            </div>
+          </section>
+
+          <section class="booking-step-panel" data-booking-step="3" aria-labelledby="bookingStep3Title" hidden>
+            <div class="booking-step-heading">
+              <span class="booking-step-kicker">Step 3 of 4</span>
+              <h3 id="bookingStep3Title">Choose your appointment</h3>
+              <p>Only start times that fit your selected service before closing are shown.</p>
+            </div>
+
+            <div class="field next-available-card" id="nextAvailableCard" hidden>
+              <div>
+                <span class="next-available-label">Next available</span>
+                <strong id="nextAvailableText">Checking availability…</strong>
+              </div>
+              <button id="nextAvailableBtn" class="btn btn-outline" type="button">Choose This Time</button>
+            </div>
+
+            <div class="field booking-date-field">
+              <label for="dateDisplay">Appointment date <span aria-hidden="true">*</span></label>
+              <input id="dateDisplay" class="calendar-date-value" type="text" readonly aria-describedby="dateHelp" placeholder="Choose a date from the calendar below">
+              <input id="date" name="date" type="hidden">
+              <small class="field-help" id="dateHelp">Choose a highlighted date. Any important availability notice will appear here.</small>
+              <div class="selected-date-notice" id="selectedDateNotice" role="status" aria-live="polite" hidden>
+                <strong id="selectedDateNoticeTitle"></strong>
+                <span id="selectedDateNoticeText"></span>
+              </div>
+
+              <div class="booking-calendar" id="bookingCalendar" aria-label="Appointment availability calendar">
+                <div class="calendar-toolbar">
+                  <button class="calendar-nav" id="calendarPrev" type="button" aria-label="Previous month">‹</button>
+                  <div>
+                    <strong id="calendarMonthLabel">Loading calendar…</strong>
+                    <span class="calendar-sync" id="calendarSync" data-state="loading" role="status" aria-live="polite">Checking availability…</span>
+                  </div>
+                  <button class="calendar-nav" id="calendarNext" type="button" aria-label="Next month">›</button>
+                </div>
+
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div class="calendar-days" id="calendarDays" role="grid" aria-labelledby="calendarMonthLabel"></div>
+                <div id="dailyLocationNotice" class="daily-location-notice" aria-live="polite" hidden></div>
+
+                <div class="calendar-legend" aria-label="Calendar availability legend">
+                  <span><i class="legend-dot available"></i>Available</span>
+                  <span><i class="legend-dot partial"></i>Limited</span>
+                  <span><i class="legend-dot blocked"></i>Unavailable</span>
+                  <span><i class="legend-note-marker">!</i>Notice</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Appointment time <span aria-hidden="true">*</span></label>
+              <input id="time" name="time" type="hidden" value="">
+              <div id="timeButtons" class="time-button-grid" role="radiogroup" aria-describedby="timeHelp" aria-label="Available appointment times">
+                <p class="time-placeholder">Choose an available date first.</p>
+              </div>
+              <small class="field-help" id="timeHelp">Choose one of the available start times above.</small>
+            </div>
+
+            <div class="booking-step-actions">
+              <button type="button" class="btn btn-outline" data-back-step="2">Back</button>
+              <button type="button" class="btn btn-gold" data-next-step="4">Review Booking</button>
+            </div>
+          </section>
+
+          <section class="booking-step-panel" data-booking-step="4" aria-labelledby="bookingStep4Title" hidden>
+            <div class="booking-step-heading">
+              <span class="booking-step-kicker">Step 4 of 4</span>
+              <h3 id="bookingStep4Title">Review your booking</h3>
+              <p>Check the details below, then send your appointment request.</p>
+            </div>
+
+            <div class="price-summary booking-review" aria-live="polite" aria-labelledby="priceSummaryTitle">
+              <div class="booking-review-heading">
+                <span>Selected appointment</span>
+                <h3 id="priceSummaryTitle"><span id="summaryServiceTitle">Choose a service</span></h3>
+                <p id="summaryAppointment">Choose a date and time</p>
+              </div>
+              <div class="summary-row"><span>Service</span><strong id="basePrice">—</strong></div>
+              <div class="summary-row"><span>Add-ons</span><strong id="addonPrice">R0</strong></div>
+              <div class="summary-row summary-total"><span>Total</span><strong id="totalPrice">—</strong></div>
+              <div class="summary-row"><span>Deposit</span><strong id="depositPrice">—</strong></div>
+              <div class="summary-row"><span>Balance</span><strong id="balancePrice">—</strong></div>
+            </div>
+
+            <div class="field booking-notes-field">
+              <label for="message">Anything I should know? <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" rows="3" placeholder="Add a short note or question if needed…"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="terms-check" for="termsAgreement">
+                <input id="termsAgreement" name="termsAgreement" type="checkbox">
+                <span>I have read and agree to the <a href="booking-terms.html" target="_blank" rel="noopener">Booking Terms</a>, including the deposit, cancellation and conduct rules. <span aria-hidden="true">*</span></span>
+              </label>
+              <small class="field-help" id="termsHelp">Please agree to the booking terms before sending your request.</small>
+            </div>
+
+            <p class="privacy-consent">Your request is sent securely and then opened in WhatsApp. Your appointment is confirmed with you on WhatsApp. See the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+
+            <div class="booking-step-actions booking-final-actions">
+              <button type="button" class="btn btn-outline" data-back-step="3">Back</button>
+              <button type="submit" class="btn btn-gold form-submit">Request Appointment</button>
+            </div>
+            <p class="whatsapp-note" id="whatsapp-note">You’ll continue to WhatsApp to send the request.</p>
+          </section>
+        </form>
+
+<p class="closing-message" style="display: block; width: 100%; text-align: center; margin-left: auto; margin-right: auto;">
+  I look forward to hearing from you,<br>
+  <strong>Ash</strong><br>
+  💚
+</p>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2 class="section-title">Helpful booking answers</h2>
+        <p class="section-intro">Quick answers to the most common questions before requesting an appointment.</p>
+      </div>
+      <div class="container faq-list">
+        <details class="faq-item card"><summary>How do I confirm an appointment?</summary><p>Complete the booking form and continue to WhatsApp. Your appointment is confirmed only after it has been accepted and any required deposit has cleared.</p></details>
+        <details class="faq-item card"><summary>Is a deposit required?</summary><p>Yes. A non-refundable R500 deposit is required for all new clients. It secures the appointment and is deducted from the calculated total. The remaining balance is paid in person.</p></details>
+        <details class="faq-item card"><summary>Where is the location?</summary><p><strong>Parkmore, Sandton</strong>, conveniently located near the Benmore Gardens Shopping Centre.</p></details>
+        <details class="faq-item card"><summary>What happens if I arrive late?</summary><p>Late arrival may shorten your appointment so that later bookings are not delayed. Please send a WhatsApp message as soon as possible if you are running late.</p></details>
+        <details class="faq-item card"><summary>Can I reschedule?</summary><p>A cancelled booking may be moved to the next suitable available slot by prior arrangement. Deposits are non-refundable, and rescheduling remains subject to availability.</p></details>
+        <details class="faq-item card"><summary>What payment methods are accepted?</summary><p>Cash, instant EFT and PayShap are accepted. Deposit is payable by instant EFT and PayShap only. Payment is required before the appointment begins.</p></details>
+        <details class="faq-item card"><summary>When is the exact address provided?</summary><p>The exact address is shared only after your appointment has been accepted and confirmed.</p></details>
+      </div>
+    </section>
+
+    <section class="section" id="gallery-showcase" aria-labelledby="galleryTitle">
+      <div class="container center section-heading-block">
+        <span class="eyebrow">Gallery</span>
+        <h2 class="section-title" id="galleryTitle">A calm private setting</h2>
+
+      </div>
+
+      <div class="gallery-shell" id="gallery" aria-roledescription="carousel" aria-label="Private appointment setting gallery" tabindex="0">
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack">
+
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/1.webp"><img src="1.webp" width="899" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="white" draggable="false"></picture></figure>
+                        <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/11.webp"><img src="11.webp" width="909" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="white 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/2.webp"><img src="2.webp" width="1080" height="1073" loading="lazy" fetchpriority="low" decoding="async" alt="gold" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/3.webp"><img src="3.webp" width="1080" height="1081" loading="lazy" fetchpriority="low" decoding="async" alt="gold 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/4.webp"><img src="4.webp" width="1080" height="795" loading="lazy" fetchpriority="low" decoding="async" alt="white silver" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/7.webp"><img src="7.webp" width="917" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="white silver 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/6.webp"><img src="6.webp" width="1080" height="778" loading="lazy" fetchpriority="low" decoding="async" alt="blue" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/5.webp"><img src="5.webp" width="1080" height="757" loading="lazy" fetchpriority="low" decoding="async" alt="blue 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/8.webp"><img src="8.webp" width="1080" height="760" loading="lazy" fetchpriority="low" decoding="async" alt="pink" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/12.webp"><img src="12.webp" width="919" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="pink 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/9.webp"><img src="9.webp" width="897" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="silver" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/10.webp"><img src="10.webp" width="928" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="silver 2" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/13.webp"><img src="13.webp" width="913" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="pink 3" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/14.webp"><img src="14.webp" width="1080" height="768" loading="lazy" fetchpriority="low" decoding="async" alt="pink 4" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/gallery-new-1.webp"><img src="gallery-new-1.jpg" width="912" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="new 1" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/gallery-new-2.webp"><img src="gallery-new-2.jpg" width="1200" height="879" loading="lazy" fetchpriority="low" decoding="async" alt="new 2" draggable="false"></picture></figure>
+                        <figure class="gallery-slide" aria-hidden="false"><picture class="mobile-photo"><img src="ashgold.webp" width="862" height="680" loading="lazy" fetchpriority="low" decoding="async" alt="Gold gallery photograph 1" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><img src="ashgold2.webp" width="862" height="1127" loading="lazy" fetchpriority="low" decoding="async" alt="Gold gallery photograph 2" draggable="false"></picture></figure>
+
+                        <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/black1.webp"><img src="black1.jpg" width="923" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="black 1" draggable="false"></picture></figure>
+            <figure class="gallery-slide" aria-hidden="true"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/black2.webp"><img src="black2.jpg" width="1080" height="743" loading="lazy" fetchpriority="low" decoding="async" alt="black 2" draggable="false"></picture></figure>
+          </div>
+        </div>
+
+        <button class="gallery-control prev" id="galleryPrev" type="button" aria-label="Show previous gallery image">‹</button>
+        <button class="gallery-control next" id="galleryNext" type="button" aria-label="Show next gallery image">›</button>
+        <div class="gallery-footer">
+          <div class="gallery-dots" id="galleryDots" aria-label="Choose a gallery image"></div>
+          <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 20</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="#hero" id="backToTop" aria-label="Back to the top" title="Back to the top" tabindex="-1">▲</a>
+
+  <footer>
+    <div class="social-link-wrap">
+      <a class="onlyfans-link" href="https://onlyfans.com/ashleighreignjhb" target="_blank" rel="noopener noreferrer" aria-label="Visit Ash's OnlyFans profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.03 15.11c-1.39 0-2.54-1.04-2.71-2.4-.1-.79.13-1.57.62-2.16.5-.59 1.22-.93 1.99-.94h2.24c.78.01 1.5.35 1.99.94.49.59.72 1.37.62 2.16-.17 1.36-1.32 2.4-2.71 2.4h-2.04zm2.14-6.42h-2.22c-.62-.01-1.22-.24-1.68-.66a2.844 2.844 0 0 1-.95-1.95c-.17-1.19.46-2.33 1.5-2.74.34-.14.71-.2 1.07-.19h2.53c1.47.05 2.63 1.25 2.63 2.72 0 1.55-1.26 2.81-2.81 2.82h-.07z"></path></svg>
+        <span>OnlyFans</span>
+      </a>
+    </div>
+
+    <nav class="legal-links" id="legal-links" aria-label="Legal information">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="booking-terms.html">Booking Terms</a>
+      <span aria-hidden="true">·</span>
+      <a href="disclaimer.html">Disclaimer</a>
+    </nav>
+
+    <p>©<span data-current-year>2026</span> Massage by Ash</p>
+  </footer>
+</body>
+</html>

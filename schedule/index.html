@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062f25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Massage by Ash">
+  <title>Massage by Ash | Schedule</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="manifest" href="manifest.webmanifest?v=20261223">
+  <link rel="apple-touch-icon" href="images/app-icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=20261223manual">
+</head>
+<body>
+  <div id="setupBanner" class="setup-banner hidden">
+    <strong>Supabase setup required.</strong>
+    Add your Project URL and publishable key in <code>supabase-config.js</code>.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-spacer"></div>
+    <div class="top-actions">
+      <span id="syncStatus" class="sync-status">Connecting…</span>
+      <button id="installBtn" class="install-link hidden" type="button">Install</button>
+      <button id="therapistBtn" class="sign-in-btn" type="button">
+        <span class="person-icon" aria-hidden="true">●</span>
+        <span>Sign In</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="schedule" class="brand-hero">
+      <img src="images/logo-app.png" alt="Massage by Ash" class="hero-logo" onerror="this.onerror=null;this.src='images/logo-transparent.png'">
+    </section>
+
+    <section class="schedule-grid">
+      <article class="schedule-card calendar-panel">
+        <div class="calendar-title-row">
+          <div class="calendar-copy">
+            <span class="title-icon calendar-icon" aria-hidden="true"></span>
+            <div>
+              <h1>Select a Date</h1>
+              <p>Choose a date to view available times</p>
+            </div>
+          </div>
+
+          <div class="month-controls">
+            <button id="prevMonth" class="square-nav" aria-label="Previous month">‹</button>
+            <div id="monthLabel" class="month-label"></div>
+            <button id="nextMonth" class="square-nav" aria-label="Next month">›</button>
+            <button id="todayBtn" class="today-button" type="button">Today</button>
+          </div>
+        </div>
+
+        <div class="weekdays">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+          <span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+
+        <div class="legend">
+          <span><i class="legend-dot available"></i>Available</span>
+          <span><i class="legend-dot limited"></i>Limited</span>
+          <span><i class="legend-dot closed"></i>Closed</span>
+          <span><i class="legend-star">★</i>Public Holiday</span>
+          <span><i class="legend-note"></i>Has Notes</span>
+        </div>
+      </article>
+
+      <aside class="schedule-card availability-panel">
+        <div class="availability-bar">
+          <div class="availability-title">
+            <span class="clock-icon" aria-hidden="true"></span>
+            <h2>Available Times</h2>
+          </div>
+          <div id="selectedDateLabel" class="selected-date-pill"></div>
+        </div>
+
+        <div id="publicNote" class="public-note hidden"></div>
+        <div id="publicSlots" class="slot-list"></div>
+
+        <div class="availability-footer">
+          <div class="mini-legend">
+            <span><i class="legend-dot available"></i>Available</span>
+            <span><i class="legend-dot limited"></i>Limited</span>
+          </div>
+          <p>Monday: 10h00 – 17h00 · Sunday: Closed</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="business-hours-bar">
+      <div class="business-title">
+        <span class="business-clock" aria-hidden="true"></span>
+        <div>
+          <h2>Business Hours</h2>
+          <p>Click a day above to view availability</p>
+        </div>
+      </div>
+
+      <div class="hours-item">
+        <strong>Tue – Fri</strong>
+        <span>09h00 – 17h00</span>
+      </div>
+      <div class="hours-item">
+        <strong>Saturday</strong>
+        <span>09h00 – 15h00</span>
+      </div>
+      <div class="hours-item">
+        <strong>Sunday</strong>
+        <span>Closed</span>
+      </div>
+      <div class="hours-item">
+        <strong>Monday</strong>
+        <span>10h00 – 17h00</span>
+      </div>
+      <div class="hours-item holiday-hours">
+        <strong>Public Holidays <em>★</em></strong>
+        <span>09h00 – 15h00</span>
+      </div>
+    </section>
+
+    <section class="contact-strip">
+      <div class="contact-copy">
+        <h2>Get In Touch</h2>
+        <p>For enquiries, bookings or more information</p>
+      </div>
+
+      <a class="contact-button whatsapp-button" href="https://wa.me/27795567466" target="_blank" rel="noopener">
+        <span class="whatsapp-mark" aria-hidden="true">☎</span>
+        <span>
+          <small>WhatsApp</small>
+          <strong>079 556 7466</strong>
+        </span>
+      </a>
+
+      <a class="contact-button website-button" href="https://massagebyash.co.za" target="_blank" rel="noopener">
+        <span class="globe-mark" aria-hidden="true">◎</span>
+        <span>
+          <small>Visit Website</small>
+          <strong>massagebyash.co.za</strong>
+        </span>
+      </a>
+    </section>
+
+    <div class="brand-divider">
+      <span></span>
+      <i></i>
+      <span></span>
+    </div>
+    <p class="tagline">Relax <b>•</b> Reconnect <b>•</b> Recharge</p>
+  </main>
+
+  <!-- Therapist login -->
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card login-card">
+      <button class="modal-close" data-close="loginModal" aria-label="Close">×</button>
+      <p class="modal-kicker">Therapist Access</p>
+      <h2>Therapist Sign In</h2>
+
+      <form id="loginForm">
+        <label>Email
+          <input id="loginEmail" type="email" value="infocampbellweb@gmail.com" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="loginError" class="form-error"></p>
+        <button type="submit" class="admin-primary full-button">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Therapist dashboard -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card admin-card">
+      <div class="admin-top">
+        <div>
+          <p class="modal-kicker">Therapist Dashboard</p>
+          <h2>Manage Availability</h2>
+        </div>
+        <div class="admin-actions">
+          <button id="logoutBtn" class="admin-outline" type="button">Log Out</button>
+          <button class="modal-close static-close" data-close="adminModal" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <button class="mobile-location-shortcut" type="button" data-admin-tab="location" aria-label="Open Daily Location settings"><span aria-hidden="true">📍</span> Daily Location</button>
+
+      <button id="manualBookingShortcut" class="admin-primary full-button manual-booking-shortcut" type="button" data-open-manual-booking>+ Add Booking</button>
+
+      <div class="admin-grid">
+        <section class="admin-calendar">
+          <div class="admin-calendar-header">
+            <button id="adminPrevMonth" class="square-nav" aria-label="Previous month">‹</button>
+            <h3 id="adminMonthLabel"></h3>
+            <button id="adminNextMonth" class="square-nav" aria-label="Next month">›</button>
+            <button id="adminTodayBtn" class="today-button" type="button">Today</button>
+          </div>
+
+          <div class="weekdays">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+            <span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div id="adminCalendarGrid" class="calendar-grid admin-calendar-grid"></div>
+        </section>
+
+        <section class="manage-panel">
+          <p class="modal-kicker">Editing</p>
+          <h3 id="adminSelectedDateLabel"></h3>
+          <div id="autoHoursInfo" class="auto-hours-info"></div>
+
+          <div class="dashboard-tabs" role="tablist" aria-label="Schedule management">
+            <button class="dashboard-tab active" type="button" data-admin-tab="day"><span class="tab-icon">📅</span> Schedule</button>
+            <button class="dashboard-tab manual-booking-tab" type="button" data-admin-tab="manual-booking"><span class="tab-icon" aria-hidden="true">＋</span> Add Booking</button>
+            <button class="dashboard-tab" type="button" data-admin-tab="bookings"><span class="tab-icon">💌</span> Bookings <span id="pendingCount" class="count-badge">0</span></button>
+            <button class="dashboard-tab" type="button" data-admin-tab="clients">Client History</button>
+            <button class="dashboard-tab" type="button" data-admin-tab="location"><span class="tab-icon">📍</span> Daily Location</button>
+            <button class="dashboard-tab" type="button" data-admin-tab="settings"><span class="tab-icon">⚙️</span> More</button>
+            <button class="dashboard-tab history-tab" type="button" data-admin-tab="history">History</button>
+          </div>
+
+          <div class="admin-tab-panel" data-admin-panel="day">
+            <button class="admin-primary full-button manual-booking-entry" type="button" data-open-manual-booking>+ Add Booking for this Date</button>
+            <label class="switch-row">
+              <span><strong>Block entire date</strong><small>No appointment times will be available.</small></span>
+              <input id="blockWholeDay" type="checkbox">
+            </label>
+
+            <div class="quick-actions">
+              <button id="blockMorningBtn" class="admin-outline" type="button">Block Morning</button>
+              <button id="blockAfternoonBtn" class="admin-outline" type="button">Block Afternoon</button>
+              <button id="restoreHoursBtn" class="admin-outline" type="button">Restore Hours</button>
+            </div>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Custom Opening Hours</strong><small>Open a normally closed day, start later, or finish early.</small></div>
+            <label class="switch-row compact-switch">
+              <span><strong>Use custom hours for this date</strong><small>Overrides the automatic hours for this date only.</small></span>
+              <input id="useCustomHours" type="checkbox">
+            </label>
+            <div class="range-grid custom-hours-row">
+              <label>Open<input id="customOpen" type="time" step="900" value="09:00"></label>
+              <label>Close<input id="customClose" type="time" step="900" value="15:00"></label>
+            </div>
+            <button id="applyCustomHoursBtn" class="admin-outline full-button" type="button">Apply Custom Hours</button>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Block Individual Times</strong><small>Tap a time to block or unblock it.</small></div>
+            <div id="adminSlots" class="admin-slots"></div>
+
+            <div class="admin-divider"></div>
+            <div class="note-editor">
+              <div class="manage-heading"><strong>Public Client Notice</strong><small>Add an optional cute sticker for birthdays, gifts, holidays or special days.</small></div>
+              <div class="sticker-picker" id="stickerPicker" aria-label="Choose a note sticker">
+                <button type="button" class="sticker-choice active" data-sticker="" aria-label="No sticker">✕</button>
+                <button type="button" class="sticker-choice" data-sticker="🎂" aria-label="Birthday cake">🎂</button>
+                <button type="button" class="sticker-choice" data-sticker="⭐" aria-label="Star">⭐</button>
+                <button type="button" class="sticker-choice" data-sticker="🎁" aria-label="Gift">🎁</button>
+                <button type="button" class="sticker-choice" data-sticker="💗" aria-label="Heart">💗</button>
+                <button type="button" class="sticker-choice" data-sticker="🥚" aria-label="Easter egg">🥚</button>
+                <button type="button" class="sticker-choice" data-sticker="🌸" aria-label="Flower">🌸</button>
+                <button type="button" class="sticker-choice" data-sticker="✨" aria-label="Sparkles">✨</button>
+                <button type="button" class="sticker-choice" data-sticker="🕯️" aria-label="Candle">🕯️</button>
+                <button type="button" class="sticker-choice" data-sticker="🎉" aria-label="Celebration">🎉</button>
+                <button type="button" class="sticker-choice" data-sticker="🪷" aria-label="Lotus">🪷</button>
+              </div>
+              <input id="daySticker" type="hidden" value="">
+              <textarea id="dayNote" rows="3" placeholder="Example: Away today, appointments resume tomorrow."></textarea>
+            </div>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Public Holiday Override</strong><small>Edit automatic holidays or create a once-off holiday.</small></div>
+            <label>Holiday handling
+              <select id="holidayMode">
+                <option value="automatic">Automatic</option>
+                <option value="holiday">Treat as public holiday</option>
+                <option value="normal">Treat as normal weekday</option>
+                <option value="closed">Closed for holiday</option>
+              </select>
+            </label>
+            <label>Holiday name <span class="optional">(when applicable)</span>
+              <input id="holidayName" type="text" placeholder="e.g. Special Public Holiday">
+            </label>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Block a Time Range</strong><small>For errands, breaks or personal time. Clients only see “Unavailable”.</small></div>
+            <div class="range-grid">
+              <label>From<select id="manualBlockStart"></select></label>
+              <label>Until<input id="manualBlockEnd" type="time" step="900"></label>
+            </div>
+            <label>Public reason <span class="optional">(optional)</span><input id="manualBlockNote" type="text" placeholder="e.g. Unavailable for a private appointment"></label>
+            <button id="addManualBlockBtn" class="admin-outline full-button" type="button">Add Time Block</button>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Appointments &amp; Blocks on This Date</strong><small>Confirmed ranges reserve the full appointment plus buffer.</small></div>
+            <div id="dayAppointments" class="appointment-list"></div>
+
+            <div class="admin-divider"></div>
+            <div class="copy-block">
+              <div class="manage-heading"><strong>Copy Availability</strong><small>Copy this date's manual hours, blocks and public notice.</small></div>
+              <div class="copy-row"><input id="copyTargetDate" type="date" aria-label="Copy to date"><button id="copyDayBtn" class="admin-outline" type="button">Copy to Date</button></div>
+            </div>
+
+            <div class="admin-divider"></div>
+            <div class="range-block">
+              <div class="manage-heading"><strong>Block a Date Range</strong><small>Useful for leave, travel or several off days.</small></div>
+              <div class="range-grid"><label>From<input id="rangeStart" type="date"></label><label>To<input id="rangeEnd" type="date"></label></div>
+              <label>Public reason<textarea id="rangeNote" rows="2" placeholder="Example: Away 14–18 August. Appointments resume 19 August."></textarea></label>
+              <button id="blockRangeBtn" class="admin-dark full-button" type="button">Block Date Range</button>
+            </div>
+
+            <div class="admin-button-row">
+              <button id="clearDayBtn" class="admin-outline" type="button">Clear Date</button>
+              <button id="saveDayBtn" class="admin-primary" type="button">Save Day Changes</button>
+            </div>
+          </div>
+
+          <div class="admin-tab-panel hidden" data-admin-panel="clients">
+            <div class="manage-heading"><strong>Client History</strong><small>Search by name, phone or notes to view each client’s previous and upcoming bookings. Notes are saved per booking. Bookings without a phone number are listed separately.</small></div>
+            <label>Find a client<input id="clientSearch" type="search" autocomplete="off" placeholder="Name, phone or notes"></label>
+            <button type="button" id="clientBack" class="admin-outline" hidden>All clients</button>
+            <section id="clientEditor" aria-labelledby="clientNoteTitle" hidden>
+              <strong id="clientNoteTitle"></strong>
+              <label>Client notes (administrator only)<textarea id="clientNoteText" rows="5" maxlength="2000"></textarea></label>
+              <button type="button" class="admin-dark" id="clientSave">Save notes</button>
+              <button type="button" class="admin-outline" id="clientCancel">Cancel</button>
+              <p id="clientNoteStatus" role="status"></p>
+            </section>
+            <p id="clientSummary" tabindex="-1" role="status"></p>
+            <div id="clientList" class="appointment-list"></div>
+          </div>
+
+          <div id="manualBookingPanel" class="admin-tab-panel hidden" data-admin-panel="manual-booking">
+            <div class="manage-heading"><strong>Manually Add Booking</strong><small>Record an appointment received by WhatsApp, phone or in person. It is confirmed immediately and reserves the selected time.</small></div>
+            <form id="manualBookingForm">
+              <div class="range-grid">
+                <label for="bookingDate">Appointment date<input id="bookingDate" type="date" required></label>
+                <label for="bookingDuration">Duration<select id="bookingDuration" required><option value="30" selected>30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label>
+                <label for="bookingStart">Available start time<select id="bookingStart" required><option value="">Choose time</option></select></label>
+                <label for="bookingBuffer">Buffer<select id="bookingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+              </div>
+              <p id="manualBookingAvailability" class="admin-help manual-booking-availability" role="status"></p>
+              <label for="bookingService">Service<input id="bookingService" type="text" maxlength="200" placeholder="Massage service"></label>
+              <div class="range-grid">
+                <label for="bookingClient">Client name<input id="bookingClient" type="text" maxlength="120" autocomplete="off" placeholder="Optional"></label>
+                <label for="bookingPhone">Client phone<input id="bookingPhone" type="tel" maxlength="60" autocomplete="off" placeholder="Optional"></label>
+              </div>
+              <label for="bookingNotes">Client notes<textarea id="bookingNotes" rows="3" maxlength="2000" placeholder="Optional · visible to administrators only"></textarea></label>
+              <button id="addBookingBtn" class="admin-primary full-button" type="submit">Save Confirmed Booking</button>
+              <p id="manualBookingStatus" class="save-message" role="status" aria-live="polite"></p>
+              <button id="manualBookingBack" class="admin-outline full-button" type="button">View Bookings</button>
+            </form>
+          </div>
+
+          <div class="admin-tab-panel hidden" data-admin-panel="bookings">
+            <button class="admin-primary full-button manual-booking-entry" type="button" data-open-manual-booking>+ Add Booking</button>
+            <section class="booking-totals" aria-labelledby="bookingTotalsTitle">
+              <div class="manage-heading"><strong id="bookingTotalsTitle">Booking Totals</strong><small>Grouped by appointment date, not the date the request was made. Time blocks are excluded.</small></div>
+              <div class="range-grid booking-period-controls">
+                <label for="bookingTotalsYear">Year<select id="bookingTotalsYear"></select></label>
+                <label for="bookingTotalsMonth">Month<select id="bookingTotalsMonth"></select></label>
+              </div>
+              <p id="bookingTotalsStatus" class="admin-help" role="status">Loading booking totals…</p>
+              <div id="bookingTotalsContent" hidden>
+                <h4 id="bookingMonthHeading" class="totals-heading"></h4>
+                <div class="booking-total-cards">
+                  <div><span>Confirmed</span><strong id="bookingMonthConfirmed">0</strong></div>
+                  <div><span>Completed</span><strong id="bookingMonthCompleted">0</strong></div>
+                  <div class="booking-total-highlight"><span>Booking total</span><strong id="bookingMonthTotal">0</strong></div>
+                  <div><span>Pending</span><strong id="bookingMonthPending">0</strong></div>
+                  <div><span>Cancelled</span><strong id="bookingMonthCancelled">0</strong></div>
+                </div>
+                <h4 id="bookingYearHeading" class="totals-heading"></h4>
+                <div class="booking-totals-table-wrap" tabindex="0" aria-label="Monthly booking totals">
+                  <table class="booking-totals-table">
+                    <thead><tr><th scope="col">Month</th><th scope="col">Confirmed</th><th scope="col">Completed</th><th scope="col">Total</th><th scope="col">Pending</th><th scope="col">Cancelled</th></tr></thead>
+                    <tbody id="bookingTotalsRows"></tbody>
+                    <tfoot id="bookingTotalsYearRow"></tfoot>
+                  </table>
+                </div>
+                <p class="admin-help">Booking total = confirmed + completed. Pending and cancelled requests are shown separately.</p>
+              </div>
+            </section>
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Pending Website Requests</strong><small>Confirming a request applies your default buffer and immediately removes the range from public availability.</small></div>
+            <div id="pendingRequests" class="appointment-list"></div>
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Upcoming Confirmed Appointments</strong><small>Client details stay private in the admin dashboard.</small></div>
+            <div id="upcomingAppointments" class="appointment-list"></div>
+          </div>
+
+          <div class="admin-tab-panel hidden" data-admin-panel="location">
+            <div class="manage-heading"><strong>Daily Location</strong><small>All appointments take place exclusively in Parkmore, Sandton.</small></div>
+            <div class="range-grid">
+              <label for="dailyLocationChoice">Location for <span id="dailyLocationDateLabel">selected date</span>
+                <select id="dailyLocationChoice"><option value="Parkmore, Sandton">Parkmore, Sandton</option></select>
+              </label>
+            </div>
+            <button id="saveDailyLocationBtn" class="admin-primary full-button" type="button">Save Daily Location</button>
+            <p id="dailyLocationStatus" class="admin-help" role="status">Parkmore, Sandton is the location for all appointments.</p>
+          </div>
+
+          <div class="admin-tab-panel hidden" data-admin-panel="settings">
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Booking Rules</strong><small>These rules are applied to the public website automatically.</small></div>
+            <div class="range-grid">
+              <label>Default buffer<select id="settingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+              <label>Minimum notice<select id="settingNotice"><option value="0">No minimum</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="720">12 hours</option><option value="1440">24 hours</option></select></label>
+              <label>Advance booking<input id="settingAdvance" type="number" min="1" max="365" value="60"><small>Maximum days clients may book ahead.</small></label>
+            </div>
+            <button id="saveSettingsBtn" class="admin-primary full-button" type="button">Save Booking Rules</button>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Pending Booking Alerts</strong><small>Get a branded popup and chime when a new website request arrives while this app is open. Browser/device notifications are also shown when permission is granted.</small></div>
+            <div class="alert-settings-card">
+              <div class="alert-settings-copy">
+                <strong id="alertStatusTitle">Booking alerts are off</strong>
+                <small id="alertStatusText">Enable alerts once on this device to allow notifications and the booking chime.</small>
+              </div>
+              <div class="alert-settings-actions">
+                <button id="enableAlertsBtn" class="admin-primary" type="button">Enable Booking Alerts</button>
+                <button id="toggleAlertSoundBtn" class="admin-outline" type="button">Mute Sound</button>
+                <button id="testAlertBtn" class="admin-outline" type="button">Test Alert</button>
+              </div>
+            </div>
+
+            <div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Administrator Access</strong><small>Database permissions now use the schedule_admins table, so additional authorised accounts can be added later without rewriting policies.</small></div>
+            <p class="admin-help">The initial administrator remains <strong>infocampbellweb@gmail.com</strong>. Add another account in Supabase Authentication first, then add its email to <code>schedule_admins</code>.</p><div class="admin-divider"></div>
+            <div class="manage-heading"><strong>Activity History</strong><small>See recent schedule and booking changes without adding another main navigation tab.</small></div>
+            <button id="viewHistoryBtn" class="admin-outline full-button" type="button">View Activity History</button>
+          </div>
+
+          <div class="admin-tab-panel hidden" data-admin-panel="history">
+            <div class="manage-heading"><strong>Activity History</strong><small>Recent schedule, booking, holiday and settings changes.</small></div>
+            <button id="backToSettingsBtn" class="admin-outline full-button" type="button">← Back to More</button>
+            <div class="admin-divider"></div>
+            <button id="undoDayBtn" class="admin-outline full-button" type="button">Undo Last Change for Selected Date</button>
+            <div id="historyList" class="history-list"></div>
+          </div>
+
+          <p id="saveMessage" class="save-message" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookingAlertPopup" class="booking-alert-popup hidden" role="alertdialog" aria-live="assertive" aria-labelledby="bookingAlertTitle">
+    <div class="booking-alert-icon" aria-hidden="true">🔔</div>
+    <div class="booking-alert-content">
+      <span class="booking-alert-kicker">NEW BOOKING REQUEST</span>
+      <strong id="bookingAlertTitle">Pending booking</strong>
+      <span id="bookingAlertDetails"></span>
+      <div class="booking-alert-actions">
+        <button id="viewBookingAlertBtn" class="admin-primary" type="button">View Booking</button>
+        <button id="dismissBookingAlertBtn" class="admin-outline" type="button">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js?v=20261223manual"></script>
+</body>
+</html>
