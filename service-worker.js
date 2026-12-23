@@ -1,10 +1,20 @@
-const CACHE_NAME = "massage-by-ash-root-20261223restored";
+const CACHE_NAME = "massage-by-ash-root-20261223lotus1";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./assets/css/styles.css?v=20261223matte",
   "./assets/js/main.js?v=20261223studio",
   "./assets/css/legal.css?v=20261223matte",
+  "./assets/css/ash-layout.css?v=1",
+  "./logo.webp",
+  "./hero-desktop.webp",
+  "./hero-mobile.webp",
+  "./assets/fonts/CormorantGaramond_400Regular.woff",
+  "./assets/fonts/CormorantGaramond_400Regular_Italic.woff",
+  "./assets/fonts/CormorantGaramond_700Bold.woff",
+  "./assets/fonts/Montserrat_400Regular.woff",
+  "./assets/fonts/Montserrat_400Regular_Italic.woff",
+  "./assets/fonts/Montserrat_700Bold.woff",
   "./styles.css",
   "./app.js",
   "./supabase-config.js",
