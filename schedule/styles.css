@@ -606,32 +606,13 @@ a{color:inherit}
 .hours-item span{color:#47504a;font-size:9px}
 .holiday-hours em{color:#d7a927;font-style:normal}
 
-/* Contact strip */
+/* Website link on the signed-out schedule screen. */
 .contact-strip{
   margin-top:13px;
-  min-height:98px;
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
+  display:flex;
   align-items:center;
-  gap:18px;
-  padding:17px 110px;
-  border-radius:12px;
-  background:linear-gradient(90deg,rgba(3,38,28,.72),rgba(8,18,14,.78));
-  box-shadow:0 12px 34px rgba(0,0,0,.2);
-  backdrop-filter:blur(8px);
-}
-.contact-copy h2{
-  margin:0;
-  color:#efd483;
-  font-family:"Great Vibes",cursive;
-  font-size:35px;
-  font-weight:400;
-  line-height:1;
-}
-.contact-copy p{
-  margin:5px 0 0;
-  color:rgba(255,255,255,.78);
-  font-size:9px;
+  justify-content:center;
+  padding:8px 12px;
 }
 .contact-button{
   min-height:58px;
@@ -651,17 +632,12 @@ a{color:inherit}
 }
 .contact-button small{font-size:9px;font-weight:700}
 .contact-button strong{font-size:12px}
-.whatsapp-button{
-  color:#fff;
-  border:1.5px solid #f0d477;
-  background:linear-gradient(180deg,#075f44,#034934);
-}
 .website-button{
   color:#17130a;
   border:1.5px solid #ffe39a;
   background:linear-gradient(180deg,#f6d875,#dba938);
 }
-.whatsapp-mark,.globe-mark{
+.globe-mark{
   font-size:25px;
   font-weight:700;
 }
@@ -929,7 +905,6 @@ input:focus,textarea:focus{
   .hours-item:nth-child(6){
     border-top:1px solid #d9dbd9;
   }
-  .contact-strip{padding-inline:50px}
   .admin-grid{grid-template-columns:1fr}
 }
 @media(max-width:700px){
@@ -975,11 +950,7 @@ input:focus,textarea:focus{
   }
   .hours-item{border-left:0;border-top:1px solid #d7d9d7}
   .hours-item:nth-child(even){border-right:1px solid #d7d9d7}
-  .contact-strip{
-    grid-template-columns:1fr;
-    padding:20px 24px;
-    text-align:center;
-  }
+  .contact-strip{padding:8px 12px;text-align:center}
   .contact-button{width:100%;max-width:360px;margin:0 auto}
   .brand-divider{width:82vw}
   .admin-slots{grid-template-columns:repeat(3,1fr)}
