@@ -1,11 +1,10 @@
-const CACHE_NAME = "massage-by-ash-root-20261223noir";
+const CACHE_NAME = "massage-by-ash-root-20261223restored";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./assets/css/styles.css?v=20261223matte",
-  "./assets/css/editorial.css?v=20261223noir",
-  "./assets/js/main.js?v=20261223matte",
-  "./assets/css/legal.css?v=20261223noir",
+  "./assets/js/main.js?v=20261223studio",
+  "./assets/css/legal.css?v=20261223matte",
   "./styles.css",
   "./app.js",
   "./supabase-config.js",

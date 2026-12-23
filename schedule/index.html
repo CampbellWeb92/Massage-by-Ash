@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=20261223brand">
   <link rel="icon" type="image/png" href="images/app-icon-192.png?v=20261223brand">
   <link rel="apple-touch-icon" href="images/app-icon-192.png?v=20261223brand">
-  <link rel="stylesheet" href="styles.css?v=20261223studio">
+  <link rel="stylesheet" href="styles.css?v=20261223counts">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -98,8 +98,6 @@
       </aside>
     </section>
 
-      
-
     <section class="contact-strip">
       <a class="contact-button website-button" href="https://massagebyash.co.za" target="_blank" rel="noopener">
         <span class="globe-mark" aria-hidden="true">◎</span>
@@ -174,7 +172,6 @@
 
         <section class="manage-panel">
           <section id="studioHome" class="admin-tab-panel hidden" data-admin-panel="home"></section>
- <section class="admin-tab-panel hidden" data-admin-panel="wait" id="waitPanel"></section>
  <div id="adminDateContext"><p class="modal-kicker">Editing</p>
           <h3 id="adminSelectedDateLabel"></h3>
           <div id="autoHoursInfo" class="auto-hours-info"></div></div>
@@ -332,32 +329,17 @@
             <div id="upcomingAppointments" class="appointment-list"></div>
           </div>
 
-          <div id="dashboardTotals" class="admin-tab-panel hidden" data-admin-panel="totals"><div class="studioBox"><h3>Income by appointment date</h3><label>Choose a date<input type="date" id="reportDate"></label><div id="report"></div><button class="admin-primary" id="excel">Export year to Excel</button></div>
+          <div id="dashboardTotals" class="admin-tab-panel hidden" data-admin-panel="totals">
             <section class="booking-totals" aria-labelledby="bookingTotalsTitle">
-              <div class="manage-heading"><strong id="bookingTotalsTitle">Booking Totals</strong><small>Grouped by appointment date, not the date the request was made. Time blocks are excluded.</small></div>
+              <div class="manage-heading"><strong id="bookingTotalsTitle">Booking Totals</strong><small>Confirmed and completed bookings by appointment date.</small></div>
               <div class="range-grid booking-period-controls">
                 <label for="bookingTotalsYear">Year<select id="bookingTotalsYear"></select></label>
                 <label for="bookingTotalsMonth">Month<select id="bookingTotalsMonth"></select></label>
               </div>
               <p id="bookingTotalsStatus" class="admin-help" role="status">Loading booking totals…</p>
-              <div id="bookingTotalsContent" hidden>
-                <h4 id="bookingMonthHeading" class="totals-heading"></h4>
-                <div class="booking-total-cards">
-                  <div><span>Confirmed</span><strong id="bookingMonthConfirmed">0</strong></div>
-                  <div><span>Completed</span><strong id="bookingMonthCompleted">0</strong></div>
-                  <div class="booking-total-highlight"><span>Booking total</span><strong id="bookingMonthTotal">0</strong></div>
-                  <div><span>Pending</span><strong id="bookingMonthPending">0</strong></div>
-                  <div><span>Cancelled</span><strong id="bookingMonthCancelled">0</strong></div>
-                </div>
-                <h4 id="bookingYearHeading" class="totals-heading"></h4>
-                <div class="booking-totals-table-wrap" tabindex="0" aria-label="Monthly booking totals">
-                  <table class="booking-totals-table">
-                    <thead><tr><th scope="col">Month</th><th scope="col">Confirmed</th><th scope="col">Completed</th><th scope="col">Total</th><th scope="col">Pending</th><th scope="col">Cancelled</th></tr></thead>
-                    <tbody id="bookingTotalsRows"></tbody>
-                    <tfoot id="bookingTotalsYearRow"></tfoot>
-                  </table>
-                </div>
-                <p class="admin-help">Booking total = confirmed + completed. Pending and cancelled requests are shown separately.</p>
+              <div id="bookingTotalsContent" hidden aria-live="polite">
+                <div class="countTile"><span id="bookingMonthHeading"></span><strong id="bookingMonthTotal"></strong></div>
+                <div class="countTile"><span>All-time bookings</span><strong id="bookingAllTotal"></strong></div>
               </div>
             </section>
           </div>
@@ -373,7 +355,7 @@
             <p id="dailyLocationStatus" class="admin-help" role="status">Parkmore, Sandton is the location for all appointments.</p>
           </div>
 
-          <div id="dashboardSettings" class="admin-tab-panel hidden" data-admin-panel="settings"><div class="tools"><button data-admin-link="totals">Income &amp; totals</button><button data-admin-link="wait">Waiting list</button><button data-admin-link="bookings">All bookings</button></div>
+          <div id="dashboardSettings" class="admin-tab-panel hidden" data-admin-panel="settings"><div class="tools"><button data-admin-link="totals">Booking totals</button><button data-admin-link="bookings">All bookings</button></div>
             <div class="manage-heading"><strong>More</strong></div>
             <div class="settings-links">
               <button class="admin-primary" type="button" data-admin-link="notifications">🔔 Notifications</button>
@@ -468,6 +450,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261223studio"></script><script src="studio.js?v=1"></script>
+  <script src="app.js?v=20261223counts"></script><script src="studio.js?v=3"></script>
 </body>
 </html>

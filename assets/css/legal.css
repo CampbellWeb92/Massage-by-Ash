@@ -211,19 +211,3 @@ body {
 /* Match the public matte-gold finish. */
 body{background:radial-gradient(ellipse at top,#14271f 0,#111211 46%,#080909 100%)}
 .eyebrow{color:#dcc6a2}
-
-
-/* Dark botanical editorial treatment for all legal pages. */
-body{background:radial-gradient(ellipse at top,#142d1f,#080c0a 70%);color:#f2e6d7}
-.legal-header{background:#0a1710;border-bottom:1px solid #c2a77c55;padding:13px 18px}
-.legal-header a{display:inline-flex;justify-content:center}
-.legal-header img{width:clamp(108px,15vw,142px)}
-.legal-main{max-width:900px;padding-top:clamp(38px,7vw,82px)}
-.legal-main h1{color:#f2e6d7}
-.legal-card{border:1px solid #c2a77c55;background:#101c15;border-radius:24px;box-shadow:0 12px 35px #0004}
-.legal-card h2{color:#dcc6a2}
-.legal-card p,.legal-card li,.intro{color:#d0d4c9}
-.back{background:#c2a77c;color:#102118;text-transform:none;font-size:.88rem;letter-spacing:0}
-.back:hover{background:#dcc6a2}
-.legal-footer{background:#070c09;border-color:#c2a77c44;color:#e4d6c0}
-@media(max-width:600px){.legal-card{padding:24px 18px;border-radius:16px}}

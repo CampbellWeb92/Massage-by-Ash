@@ -12,7 +12,7 @@ INSTALL
 
 GET STARTED
 Home shows the next confirmed client, pending requests, today's schedule,
-30-minute openings and expected revenue. Select Privacy to cover the screen.
+30-minute openings. Select Privacy to cover the screen.
 Privacy is a visual cover. Use Log Out to end your session.
 
 Calendar switches between day, week and month. Choose a date to manage its
@@ -21,9 +21,7 @@ are protected. For a range with a booking inside it, block the gaps separately.
 Deleting an appointment gives you eight seconds to undo before it is removed.
 
 Book lets you choose a previous name and phone number, select a treatment,
-change the buffer and add extras. For a custom service, include the price
-in the name, for example Massage R950. Use Payment for a price override.
-A repeat count includes the first visit, up to 52. Monthly visits use the
+change the buffer and add extras. A repeat count includes the first visit, up to 52. Monthly visits use the
 last day in shorter months when necessary. All dates must be available.
 Once confirmed, visits are separate. Cancel or delete each independently.
 
@@ -36,18 +34,13 @@ WhatsApp opens a draft. Review it and press Send yourself. A message alone
 does not confirm, cancel or move an appointment. Location uses Parkmore,
 Sandton. Add exact directions to the draft when needed.
 
-More contains Waiting list and Income & totals. Waiting list entries stay
-until you remove them. Use Payment on a booking to record the total,
-required deposit, deposit received and other amounts received. Enter
-cumulative amounts. Do not include the deposit in other payments.
-Reports count confirmed and completed appointments by appointment date.
-Historical payments were not inferred. Check earlier add-ons, custom prices
-and deposits manually. Choose a date to export the corresponding year.
-Store exported files privately.
+Open More and select Booking totals. Choose the year and month to see the
+monthly count. The all-time count covers all dates. Both count confirmed
+and completed appointments only. Blocks and cancelled or pending requests
+are excluded. Edit and Reschedule are available on the booking cards.
 
 ALERTS
-Open Alerts. Choose 30 or 60 minutes, daily summary at 07:00 and/or the
-08:00 reminder for deposits due on visits in the next 48 hours. Save.
+Open Alerts. Choose 30 or 60 minutes and/or the daily summary at 07:00. Save.
 These choices apply to the shared schedule in South African time.
 Enable Background Push on each intended phone and allow notifications.
 Use Test Background Push and check the phone while the app is closed.

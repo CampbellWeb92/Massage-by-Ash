@@ -1223,15 +1223,6 @@ input:focus,textarea:focus{
 .booking-total-cards strong{font-size:1.6rem;color:#064936;font-variant-numeric:tabular-nums}
 .booking-total-cards .booking-total-highlight{background:#064936;border-color:#d4af37}
 .booking-total-highlight span,.booking-total-highlight strong{color:#fff}
-.booking-totals-table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--border,#e2dfd7);border-radius:12px}
-.booking-totals-table{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}
-.booking-totals-table th,.booking-totals-table td{padding:9px 7px;text-align:center;white-space:nowrap;border-bottom:1px solid #e6eae6}
-.booking-totals-table th:first-child{text-align:left}
-.booking-totals-table thead,.booking-totals-table tfoot{background:#064936;color:#fff}
-.booking-totals-table tfoot td,.booking-totals-table tfoot th{font-weight:700;border:0}
-.booking-totals-table .selected-month{background:#f9f0d7}
-.booking-totals-table .total-column{font-weight:700}
-.booking-totals-table tbody .total-column{color:#064936}
 .booking-totals [hidden]{display:none!important}
 @media(max-width:480px){.booking-total-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-total-highlight{grid-column:span 2}}
 
@@ -1334,7 +1325,7 @@ input:focus,textarea:focus{
 #adminModal .forest small,#adminModal .forest p{color:#f4dfb8}
 #adminModal .metrics{display:grid;grid-template-columns:repeat(3,1fr)}
 #adminModal .metrics button{height:100%;min-height:72px;padding:6px}
-#adminModal #studioHome,#adminModal #waitPanel,#agenda,.studio form,#alertPrefs{display:grid;gap:10px;min-width:0}
+#adminModal #studioHome,#agenda,.studio form,#alertPrefs{display:grid;gap:10px;min-width:0}
 #adminModal .hidden{display:none!important}
 #adminModal .appointment-card{border-radius:18px;background:#fff;gap:8px;padding:14px;min-width:0;overflow-wrap:anywhere}
 #adminModal .appointment-card>.tools{grid-column:1/-1;margin:2px 0}
@@ -1343,7 +1334,6 @@ input:focus,textarea:focus{
 [data-state="pending"]{--accent:#c39730}
 [data-state="completed"]{--accent:#3875bd}
 [data-state="cancelled"]{--accent:#bd414b}
-[data-state="deposit"]{--accent:#8751b6}
 [data-state="block"]{--accent:#747d7c}
 #adminModal .appointment-card[data-state],#adminModal #agenda [data-state]{border-left:5px solid var(--accent)!important}
 #legend,.dots{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;font-size:11px}
@@ -1352,9 +1342,6 @@ input:focus,textarea:focus{
 #adminCalendarGrid .dots{position:absolute;bottom:4px;left:1px;right:1px;gap:2px}
 #adminCalendarGrid .dots i{width:5px;height:5px;margin:0}
 #adminCalendarGrid .day-status{display:none}
-#report table{border-collapse:collapse;width:100%;font-size:14px}
-#report th,#report td{text-align:right;padding:10px 2px;border-bottom:1px solid #e2e8df}
-#report th:first-child{text-align:left}
 #adminModal input[type=checkbox]{width:20px;min-height:20px;accent-color:#105340}
 dialog.studio{margin:auto;width:min(420px,94vw);max-height:88dvh;overflow:auto;padding:22px}
 dialog.studio::backdrop{background:#011914ad;backdrop-filter:blur(6px)}
@@ -1367,3 +1354,15 @@ dialog.shield::backdrop{background:#062c24}
 #studioHome .studioBox .tools{max-height:175px;overflow:auto}
 #inbox .studioBox{max-height:280px;overflow:auto}
 @media(max-width:650px){#adminModal .appointment-card{grid-template-columns:minmax(0,1fr)!important}#adminModal .appointment-card>.status-pill{justify-self:start}#adminModal .manage-panel{padding:10px!important}#adminModal .tools button{padding:8px;font-size:13px}#adminModal .admin-top h2{font-size:22px}}
+#adminModal [data-state="moved"]{--accent:#8541b7}
+#adminModal [data-state="pending"]{--accent:#d77c28}
+#adminModal #studioHome>.forest+.tools button:first-child{background:#114c3a;color:white}
+.studio .editPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.studio .editPair label,.studio form>*{min-width:0}
+.ashNotice{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#09372c;border:1px solid #c9ac73;color:white;font-weight:600;z-index:99999;padding:14px 20px;border-radius:14px;width:max-content;max-width:90vw;pointer-events:none}
+
+#bookingTotalsContent:not([hidden]){display:grid;gap:12px;margin-top:16px}
+.countTile{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid #d6e1d9;border-radius:16px;background:#f3f7f4;color:#104637;font-weight:600}
+.countTile strong{font:600 32px/1.1 Georgia,serif;color:inherit;font-variant-numeric:tabular-nums}
+.countTile:last-child{background:#093d31;color:#fff}
+.countTile:last-child strong{color:#ebd19c}

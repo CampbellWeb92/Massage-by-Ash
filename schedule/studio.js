@@ -19,7 +19,7 @@ const Studio = (() => {
     completed: "Completed",
     cancelled: "Cancelled",
     block: "Blocked",
-    deposit: "Deposit due",
+    moved: "Rescheduled",
   };
   let records = new Map(),
     alerts = [],
@@ -35,8 +35,6 @@ const Studio = (() => {
     resetForm();
     document.querySelectorAll("dialog.studio").forEach((d) => d.close());
     $("studioHome").replaceChildren();
-    $("waitPanel").replaceChildren();
-    $("report").replaceChildren();
     $("inbox").replaceChildren();
   }
   async function load(gen) {
@@ -45,7 +43,7 @@ const Studio = (() => {
       for (let i = 0; ; i += 500) {
         const { data, error } = await db
           .from("ash_studio")
-          .select("key,value")
+          .select("key,value").or("key.eq.alerts,key.like.client-*,key.like.move-*")
           .order("key")
           .range(i, i + 499);
         if (error) throw error;
@@ -54,7 +52,7 @@ const Studio = (() => {
       }
       const { data, error } = await db
         .from("ash_alerts")
-        .select("*")
+        .select("*").in("category",["visit","daily"])
         .order("created_at", { ascending: false })
         .limit(60);
       if (error) throw error;
@@ -66,7 +64,7 @@ const Studio = (() => {
       if (gen === appointmentsLoadGeneration) {
         ready = false;
         message(
-          "Client flags and payment data unavailable. Reconnect before making changes.",
+          "Client flags unavailable. Reconnect before making changes.",
           true,
         );
       }
@@ -118,6 +116,8 @@ const Studio = (() => {
       if (!submit) return;
       const b = e.submitter;
       if (b) b.disabled = true;
+      d.querySelector("button[type=button]").disabled = true;
+      d.oncancel = (event) => event.preventDefault();
       try {
         await submit(Object.fromEntries(new FormData(d.firstChild)));
         d.close();
@@ -126,6 +126,8 @@ const Studio = (() => {
       } catch (err) {
         d.querySelector("[role=alert]").textContent = err.message;
         if (b) b.disabled = false;
+        d.querySelector("button[type=button]").disabled = false;
+        d.oncancel = null;
       }
     };
     d.showModal();
@@ -137,83 +139,14 @@ const Studio = (() => {
       0,
     );
   }
-  function bill(a) {
-    const p = {
-      total: price(a.service),
-      due: a.client_type === "new" ? 500 : 0,
-      deposit: 0,
-      paid: 0,
-      method: "",
-      ...get("pay-" + a.id),
-    };
-    p.received = p.deposit + p.paid;
-    p.left = Math.max(0, p.total - p.received);
-    p.need = Math.max(0, p.due - p.received);
-    p.label = !p.total
-      ? "Set price"
-      : !p.left
-        ? "Paid"
-        : p.received
-          ? "Part paid"
-          : "Unpaid";
-    return p;
-  }
   function status(a) {
-    return a.kind === "manual_block"
-      ? "block"
-      : ready && ["confirmed", "pending"].includes(a.status) && bill(a).need
-        ? "deposit"
-        : a.status;
-  }
-  function payment(a) {
-    const p = bill(a);
-    const field = (k, label) =>
-      "<label>" +
-      label +
-      '<input required name="' +
-      k +
-      '" type="number" min="0" max="1000000" step="0.01" value="' +
-      p[k] +
-      '"></label>';
-    modal(
-      "Payment · " + (a.client_name || a.day),
-      "<p>" +
-        E(a.service) +
-        "</p>" +
-        field("total", "Total price (R)") +
-        field("due", "Deposit required (R)") +
-        field("deposit", "Deposit received (R)") +
-        field("paid", "Other payments received (R)") +
-        '<label>Payment method<select name="method">' +
-        ["", "Cash", "EFT", "Card", "Mixed"]
-          .map(
-            (m) =>
-              '<option value="' +
-              m +
-              '" ' +
-              (p.method === m ? "selected" : "") +
-              ">" +
-              (m || "Choose method") +
-              "</option>",
-          )
-          .join("") +
-        "</select></label><output></output>",
-      async (f) => {
-        for (const k of ["total", "due", "deposit", "paid"])
-          f[k] = Number(f[k]);
-        if (f.due > f.total || f.deposit + f.paid > f.total + 0.00001)
-          throw Error("Check the price and payment amounts.");
-        if (f.deposit + f.paid && !f.method)
-          throw Error("Choose how the client paid.");
-        await save("pay-" + a.id, f);
-      },
-    );
-    const form = document.querySelector("dialog.studio[open] form");
-    form.oninput = () =>
-      (form.querySelector("output").textContent =
-        "Balance " +
-        money(form.total.value - form.deposit.value - form.paid.value));
-    form.oninput();
+    if (
+      a.kind === "booking" &&
+      ["pending", "confirmed"].includes(a.status) &&
+      get("move-" + a.id).to === stamp(a)
+    )
+      return "moved";
+    return a.kind === "manual_block" ? "block" : a.status;
   }
   function whatsapp(a, choice = 0) {
     const n = whatsappNumber(a.client_phone);
@@ -227,14 +160,6 @@ const Studio = (() => {
     const drafts = [
       ["Confirm", "your booking for " + what + " is confirmed."],
       ["Reminder", "a friendly reminder about " + what + "."],
-      [
-        "Request deposit",
-        "please send " +
-          (bill(a).need ? money(bill(a).need) : "the agreed deposit") +
-          " to secure " +
-          what +
-          ".",
-      ],
       [
         "Location",
         "your booking for " +
@@ -284,29 +209,343 @@ const Studio = (() => {
     };
     select.onchange();
   }
+  function openEditor(a, moving) {
+    const initial = a.start_time.slice(0, 5),
+      end = a.end_time.slice(0, 5);
+    const duration =
+      Number(a.duration_minutes) || timeToMinutes(end) - timeToMinutes(initial);
+    const old = {
+      day: a.day,
+      start: initial,
+      duration,
+      buffer: Number(a.buffer_minutes || 0),
+    };
+    const canMove = ["confirmed", "pending"].includes(a.status);
+    const field = (title, key, value, limit, type = "text") =>
+      "<label>" +
+      title +
+      '<input autocomplete="off" type="' +
+      type +
+      '" name="' +
+      key +
+      '" maxlength="' +
+      limit +
+      '" value="' +
+      E(value || "") +
+      '"></label>';
+    const details =
+      field("Client", "client_name", a.client_name, 120) +
+      field("WhatsApp number", "client_phone", a.client_phone, 60, "tel") +
+      field("Service", "service", a.service, 200) +
+      '<label>Private notes<textarea name="client_notes" maxlength="2000">' +
+      E(a.client_notes || "") +
+      "</textarea></label>";
+    const timing =
+      '<label>Appointment date<input type="date" required name="day" value="' +
+      E(a.day) +
+      '"></label><div class="editPair"><label>Duration (min)<select name="duration">' +
+      [...new Set([30, 60, 90, 120, duration])]
+        .map(
+          (n) =>
+            "<option " +
+            (n === duration ? "selected" : "") +
+            ">" +
+            n +
+            "</option>",
+        )
+        .join("") +
+      '</select></label><label>Buffer (min)<select name="buffer">' +
+      [...new Set([0, 15, 30, 45, 60, old.buffer])]
+        .map(
+          (n) =>
+            "<option " +
+            (n === old.buffer ? "selected" : "") +
+            ">" +
+            n +
+            "</option>",
+        )
+        .join("") +
+      '</select></label></div><label>Available start<select name="start" required></select></label><output></output>';
+    const d = modal(
+      moving ? "Reschedule booking" : "Edit booking",
+      "<p>" +
+        E(a.client_name || "Appointment") +
+        " · " +
+        E(prettyDate(a.day)) +
+        " · " +
+        initial +
+        "–" +
+        end +
+        "</p>" +
+        (moving ? timing : details) +
+        "<small>" +
+        (moving
+          ? "Only this visit will change. The client will not be messaged automatically."
+          : "Phone numbers link client history.") +
+        "</small>",
+      async (f) => {
+        let patch = {};
+        if (moving) {
+          if (!canMove || !available().includes(f.start))
+            throw Error("Choose an available start time.");
+          if (blocked(a))
+            return Promise.reject(
+              Error("Check the client flag before moving this booking."),
+            );
+          const mins = timeToMinutes(f.start) + Number(f.duration);
+          patch = {
+            day: f.day,
+            start_time: f.start,
+            end_time: minutesToTime(mins),
+            duration_minutes: +f.duration,
+            buffer_minutes: +f.buffer,
+            blocked_until_time: minutesToTime(mins + Number(f.buffer)),
+          };
+          if (
+            f.day === old.day &&
+            f.start === initial &&
+            +f.duration === duration &&
+            +f.buffer === old.buffer
+          )
+            throw Error("Choose a new date, time, duration or buffer.");
+        } else {
+          for (const k of [
+            "client_name",
+            "client_phone",
+            "service",
+            "client_notes",
+          ])
+            patch[k] = f[k].trim();
+          if (!patch.service) throw Error("Enter a service name.");
+          if (
+            patch.client_phone !== a.client_phone &&
+            patch.client_phone &&
+            !whatsappNumber(patch.client_phone)
+          )
+            throw Error("Check the phone number.");
+          if (
+            canMove &&
+            patch.client_phone !== a.client_phone &&
+            blocked({ ...a, ...patch })
+          )
+            throw Error("Choose an unblocked client.");
+        }
+        let query = db
+          .from("appointments")
+          .update(patch)
+          .eq("id", a.id)
+          .eq("status", a.status);
+        if (a.updated_at) query = query.eq("updated_at", a.updated_at);
+        const { data, error } = await query.select("id").maybeSingle();
+        if (error || !data)
+          throw Error(
+            error?.code === "23P01"
+              ? "That time is taken. Choose another time."
+              : "Could not save. Refresh the schedule and check for changes.",
+          );
+        const changed = { ...a, ...patch };
+        appointments = appointments.map((x) => (x.id === a.id ? changed : x));
+        let result = moving ? "Appointment updated." : "Booking details saved.";
+        if (moving) {
+          try {
+            await save("move-" + a.id, { from: stamp(a), to: stamp(changed) });
+          } catch {
+            result += " Could not save the rescheduled label.";
+          }
+        }
+        try {
+          await Promise.all([
+            loadPublicData(),
+            loadAppointments(),
+            loadHistory(),
+          ]);
+          if (moving && screen === "day") {
+            adminSelectedDate = patch.day;
+            adminViewDate = startOfMonth(parseISODate(patch.day));
+            await loadAdminDraft();
+            renderAdmin();
+          }
+          if (screen === "clients") selectedClient = clientKey(changed);
+        } catch {
+          result += " Refresh to see all changes.";
+        }
+        message(result);
+        toast(result);
+      },
+      moving ? "Save new time" : "Save changes",
+    );
+    if (!moving) return;
+    const form = d.firstChild,
+      fields = form.elements;
+    function available() {
+      const key = fields.day.value,
+        len = Number(fields.duration.value),
+        buffer = Number(fields.buffer.value);
+      if (!key || key < today() || getDayData(key).wholeDay) return [];
+      return allSlotsForDay(key).filter((t) => {
+        if (key === today() && t < clock()) return false;
+        const start = timeToMinutes(t),
+          finish = start + len,
+          until = finish + buffer;
+        if (finish > getDayCloseMinutes(key) || until > 1439) return false;
+        const overlaps = (s, e) =>
+          start < timeToMinutes(e) && until > timeToMinutes(s);
+        return (
+          !(getDayData(key).blockedSlots || []).some(
+            (v) => timeToMinutes(v) >= start && timeToMinutes(v) < until,
+          ) &&
+          !getBlocks(key).some(
+            (b) => b.id !== a.id && overlaps(b.startTime, b.endTime),
+          ) &&
+          !appointments.some(
+            (b) =>
+              b.id !== a.id &&
+              b.day === key &&
+              active(b) &&
+              overlaps(b.start_time, b.blocked_until_time || b.end_time),
+          )
+        );
+      });
+    }
+    function update() {
+      const previous = fields.start.value || initial,
+        slots = available();
+      fields.start.replaceChildren(
+        new Option(
+          slots.length ? "Select a start" : "No openings on this date",
+          "",
+        ),
+        ...slots.map((v) => new Option(v, v)),
+      );
+      fields.start.value = slots.includes(previous) ? previous : "";
+      d.querySelector(".admin-primary").disabled = !slots.length;
+      d.querySelector("output").textContent = fields.start.value
+        ? "Ends at " +
+          minutesToTime(
+            timeToMinutes(fields.start.value) + Number(fields.duration.value),
+          )
+        : "Choose a date and time.";
+    }
+    fields.day.min = today();
+    form.onchange = update;
+    update();
+  }
+  function toast(text) {
+    const el = document.createElement("div");
+    el.className = "ashNotice";
+    el.setAttribute("role", "status");
+    el.textContent = text;
+    document.querySelector(".ashNotice")?.remove();
+    document.body.append(el);
+    setTimeout(() => el.remove(), 4300);
+  }
+  function blockFromHome() {
+    const d = modal(
+      "Block time",
+      '<label>Date<input type="date" name="day" required min="' +
+        today() +
+        '" value="' +
+        today() +
+        '"></label><label>Length<select name="blockMinutes"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Rest of day</option></select></label><label>Start<select required name="start"></select></label><output></output>',
+      async (f) => {
+        if (!slots().includes(f.start))
+          throw Error("Choose an available start.");
+        const start = timeToMinutes(f.start),
+          finish = +f.blockMinutes
+            ? start + Number(f.blockMinutes)
+            : getDayCloseMinutes(f.day);
+        const { error } = await db
+          .from("appointments")
+          .insert({
+            day: f.day,
+            start_time: f.start,
+            end_time: minutesToTime(finish),
+            blocked_until_time: minutesToTime(finish),
+            duration_minutes: finish - start,
+            buffer_minutes: 0,
+            kind: "manual_block",
+            status: "confirmed",
+            service: "Manual block",
+            client_name: "",
+            client_phone: "",
+            client_type: "",
+            client_notes: "",
+            public_note: "",
+            source: "admin",
+          });
+        if (error)
+          throw Error("That time could not be blocked. Refresh and try again.");
+        toast(
+          "Blocked " +
+            prettyDate(f.day) +
+            " · " +
+            f.start +
+            "–" +
+            minutesToTime(finish),
+        );
+        await Promise.all([loadPublicData(), loadAppointments()]);
+      },
+      "Block time",
+    );
+    const fields = d.firstChild.elements;
+    function slots() {
+      const key = fields.day.value;
+      if (!key || key < today()) return [];
+      const length = +fields.blockMinutes.value,
+        close = getDayCloseMinutes(key);
+      return allSlotsForDay(key).filter((t) => {
+        const start = timeToMinutes(t),
+          end = length ? start + length : close;
+        return (
+          (key !== today() || t >= clock()) &&
+          end > start &&
+          end <= close &&
+          !manualBookingConflicts(key, t, minutesToTime(end))
+        );
+      });
+    }
+    function update() {
+      const ts = slots(),
+        prev = fields.start.value;
+      fields.start.replaceChildren(...ts.map((t) => new Option(t, t)));
+      if (ts.includes(prev)) fields.start.value = prev;
+      d.querySelector(".admin-primary").disabled = !ts.length;
+      d.querySelector("output").textContent = ts.length
+        ? "Ends at " +
+          minutesToTime(
+            +fields.blockMinutes.value
+              ? timeToMinutes(fields.start.value) + Number(fields.blockMinutes.value)
+              : getDayCloseMinutes(fields.day.value),
+          )
+        : "No openings. Try another date or a shorter block.";
+    }
+    d.firstChild.onchange = update;
+    update();
+  }
+
   function decorate(card, a) {
     card.dataset.state = status(a);
     if (a.kind !== "booking") return;
-    const p = bill(a),
-      flag = get(contact(a)).flag;
+    const flag = get(contact(a)).flag;
     const info = document.createElement("small");
     info.className = "bill";
     info.textContent = ready
       ? [
           flag || "",
-          p.need && active(a) ? "Deposit due " + money(p.need) : "",
-          p.label,
-          p.total ? money(p.left) + " left" : "",
+          status(a) === "moved" ? "Rescheduled" : "",
         ]
           .filter(Boolean)
           .join(" · ")
-      : "Payments unavailable";
+      : "Client flags unavailable";
     card.firstElementChild.append(info);
     card.append(
       row(
         btn("WhatsApp", () => whatsapp(a)),
-        btn("Payment", () => payment(a)),
         btn("Rebook", () => rebook(a)),
+        btn("Edit", () => openEditor(a, false)),
+        ...(["pending", "confirmed"].includes(a.status)
+          ? [btn("Reschedule", () => openEditor(a, true))]
+          : []),
       ),
     );
   }
@@ -315,12 +554,16 @@ const Studio = (() => {
       last = done[0] || rows[0],
       k = contact(last),
       p = get(k);
+    const counts = new Map();
+    for (const a of done) {
+      const service = a.service.split(" · ")[0];
+      counts.set(service, (counts.get(service) || 0) + 1);
+    }
+    const most = [...counts].sort((a, b) => b[1] - a[1])[0];
     const el = box(
       "<strong>" +
         done.length +
-        " visits · " +
-        money(rows.reduce((sum, a) => sum + bill(a).received, 0)) +
-        " received</strong><p>Last visit · " +
+        " visits</strong><p>Last visit · " +
         (done.length ? prettyDate(last.day) : "None completed") +
         "</p><p>" +
         E(p.flag || "") +
@@ -332,6 +575,11 @@ const Studio = (() => {
         E(p.notes || "") +
         "</p>",
     );
+    if (most) {
+      const desc = document.createElement("p");
+      desc.textContent = "Most booked · " + most[0] + " (" + most[1] + ")";
+      el.append(desc);
+    }
     el.append(
       row(
         btn("Rebook last", () => rebook(last)),
@@ -633,7 +881,7 @@ const Studio = (() => {
     if (next)
       head.append(
         row(
-          btn("Running late", () => whatsapp(next, 7)),
+          btn("Running late", () => whatsapp(next, 6)),
           btn("View day", () => go(next.day)),
         ),
       );
@@ -650,7 +898,7 @@ const Studio = (() => {
     if (!ready)
       host.prepend(
         box(
-          "<strong>Payments and client flags unavailable. Reconnect to try again.</strong>",
+          "<strong>Client flags unavailable. Reconnect to try again.</strong>",
         ),
       );
     const stats = row(
@@ -660,15 +908,16 @@ const Studio = (() => {
         $("bookingSearch").value = "";
         activateAdminTab("bookings");
       }),
-      btn(
-        ready
-          ? money(list.reduce((n, a) => n + bill(a).total, 0)) + " expected"
-          : "Income offline",
-        () => activateAdminTab("totals"),
-      ),
+      btn("Booking totals", () => activateAdminTab("totals")),
     );
     stats.classList.add("metrics");
-    host.append(stats);
+    host.append(
+      row(
+        btn("+ Add booking", () => go(today(), "manual-booking")),
+        btn("Block time", blockFromHome),
+      ),
+      stats,
+    );
     const free = manualBookingStarts(day, 30, 0).filter((t) => t > clock());
     const panel = box("<strong>Available today · 30 min</strong>");
     if (free.length)
@@ -679,7 +928,6 @@ const Studio = (() => {
     host.append(
       panel,
       row(
-        btn("Waiting list", () => activateAdminTab("wait")),
         btn("All bookings", () => {
           $("bookingStatusFilter").value = "all";
           activateAdminTab("bookings");
@@ -826,181 +1074,6 @@ const Studio = (() => {
         calendar();
       }),
   );
-  function income() {
-    const day = $("reportDate").value || today(),
-      week = shift(day, -((parseISODate(day).getDay() + 6) % 7)),
-      all = bookings().filter(active);
-    const lastMonth = shift(day.slice(0, 7) + "-01", -1).slice(0, 7),
-      month = day.slice(0, 7);
-    const periods = [
-      ["Day", (a) => a.day === day],
-      ["Week", (a) => a.day >= week && a.day < shift(week, 7)],
-      ["Month", (a) => a.day.startsWith(month)],
-      ["Previous month", (a) => a.day.startsWith(lastMonth)],
-      ["Year", (a) => a.day.startsWith(day.slice(0, 4))],
-    ];
-    const popular = new Map();
-    const rows = periods
-      .map(([title, test]) => {
-        const subset = all.filter(test);
-        if (title === "Month")
-          for (const a of subset) {
-            const k = a.service.split(" · ")[0];
-            popular.set(k, (popular.get(k) || 0) + 1);
-          }
-        return (
-          "<tr><th>" +
-          title +
-          "</th>" +
-          ["received", "left"]
-            .map(
-              (k) =>
-                "<td>" +
-                money(subset.reduce((n, a) => n + bill(a)[k], 0)) +
-                "</td>",
-            )
-            .join("") +
-          "</tr>"
-        );
-      })
-      .join("");
-    $("report").innerHTML = ready
-      ? "<table><thead><tr><th>Period</th><th>Received</th><th>Due</th></tr></thead><tbody>" +
-        rows +
-        "</tbody></table><p>Most booked this month · " +
-        [...popular]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 3)
-          .map(([k, n]) => E(k) + " × " + n)
-          .join(", ") +
-        "</p><small>Confirmed and completed visits only. Unpriced visits contribute R0. Historical add-ons may need manual entry.</small>"
-      : "Payments unavailable";
-  }
-  $("reportDate").value = today();
-  $("reportDate").onchange = income;
-  $("excel").onclick = async () => {
-    if (!ready) return;
-    $("excel").disabled = true;
-    try {
-      if (!window.ExcelJS)
-        await new Promise((resolve, reject) => {
-          const s = document.createElement("script");
-          s.src = "exceljs.min.js";
-          s.onload = resolve;
-          s.onerror = reject;
-          document.head.append(s);
-        });
-      const year = ($("reportDate").value || today()).slice(0, 4),
-        wb = new ExcelJS.Workbook(),
-        sheet = wb.addWorksheet(year, {
-          views: [{ state: "frozen", ySplit: 1 }],
-        });
-      sheet.addRow([
-        "Visit date",
-        "Service",
-        "Status",
-        "Price",
-        "Deposit received",
-        "Other payments",
-        "Received",
-        "Balance",
-        "Method",
-      ]);
-      for (const a of bookings().filter(
-        (a) => active(a) && a.day.startsWith(year),
-      )) {
-        const p = bill(a);
-        sheet.addRow([
-          a.day,
-          a.service,
-          a.status,
-          p.total,
-          p.deposit,
-          p.paid,
-          p.received,
-          p.left,
-          p.method,
-        ]);
-      }
-      sheet.columns.forEach((c, i) => {
-        c.width = i === 1 ? 52 : 20;
-        if (i >= 3 && i <= 7) c.numFmt = '"R" #,##0.00';
-      });
-      sheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
-      sheet.getRow(1).fill = {
-        type: "pattern",
-        pattern: "solid",
-        fgColor: { argb: "FF104535" },
-      };
-      sheet.autoFilter = "A1:I1";
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([await wb.xlsx.writeBuffer()], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        }),
-      );
-      a.download = "Ash-Income-" + year + ".xlsx";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    } catch {
-      alert("Excel export could not load. Reconnect and retry.");
-    } finally {
-      $("excel").disabled = false;
-    }
-  };
-  function waitlist() {
-    const host = $("waitPanel");
-    host.replaceChildren(
-      box(
-        "<h3>Waiting list</h3><p>Contact a client when a time opens. Remove them once booked.</p>",
-      ),
-      btn("+ Add client", () =>
-        modal(
-          "Waiting list",
-          '<label>Name<input name="client_name" required maxlength="120"></label><label>Phone<input name="client_phone" type="tel" required maxlength="60"></label><label>Preferred date<input name="day" type="date" required value="' +
-            today() +
-            '"></label><label>Request<textarea name="notes" maxlength="600"></textarea></label>',
-          async (f) => {
-            if (!whatsappNumber(f.client_phone))
-              throw Error("Enter a valid phone number.");
-            await save("wait-" + crypto.randomUUID(), f);
-          },
-        ),
-      ),
-    );
-    for (const [key, a] of [...records]
-      .filter(([k]) => k.startsWith("wait-"))
-      .sort((a, b) => a[1].day.localeCompare(b[1].day))) {
-      const el = box(
-        "<strong>" +
-          E(a.client_name) +
-          " · " +
-          E(a.day) +
-          "</strong><p>" +
-          E(a.notes) +
-          "</p>",
-      );
-      el.append(
-        phoneLink(a.client_phone),
-        row(
-          btn("Book", () => {
-            adminSelectedDate = a.day;
-            rebook({ ...a, service: "", duration_minutes: 30 });
-          }),
-          btn("Remove", async () => {
-            if (confirm("Remove this waiting list entry?"))
-              try {
-                await save(key, null);
-                waitlist();
-              } catch (e) {
-                alert(e.message);
-              }
-          }),
-        ),
-      );
-      host.append(el);
-    }
-  }
   function inbox() {
     const items = alerts
       .map((a) => [a.created_at, a.body])
@@ -1038,14 +1111,12 @@ const Studio = (() => {
     const el = $("alertPrefs"),
       prefs = get("alerts");
     el.innerHTML =
-      '<h3>Schedule reminders</h3><p>South African time · All registered push devices</p><label>Before a confirmed appointment<select id="lead"><option value="0">Off</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label><input id="daily" type="checkbox"> 07:00 daily summary</label><label><input id="deposit" type="checkbox"> 08:00 deposits due within 48 hours</label><small>Custom sounds play while the app is open. Your phone controls background sounds.</small>';
+      '<h3>Schedule reminders</h3><p>South African time · All registered push devices</p><label>Before a confirmed appointment<select id="lead"><option value="0">Off</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label><label><input id="daily" type="checkbox"> 07:00 daily summary</label><small>Custom sounds play while the app is open. Your phone controls background sounds.</small>';
     $("lead").value = prefs.lead || "0";
     $("daily").checked = !!prefs.daily;
-    $("deposit").checked = !!prefs.deposit;
     for (const [k, label] of Object.entries({
       visit: "Appointment",
       daily: "Summary",
-      deposit: "Deposit",
     })) {
       const s = document.createElement("select");
       s.id = k + "Sound";
@@ -1053,7 +1124,7 @@ const Studio = (() => {
         s.add(new Option(t, t));
       s.value =
         prefs[k + "Sound"] ||
-        { daily: "bells", deposit: "crystal", visit: "marimba" }[k];
+        { daily: "bells", visit: "marimba" }[k];
       s.onchange = () =>
         new Audio("tones/" + s.value + ".wav").play().catch(() => {});
       el.append(label + " tone", s);
@@ -1064,9 +1135,8 @@ const Studio = (() => {
           const v = {
             lead: $("lead").value,
             daily: $("daily").checked,
-            deposit: $("deposit").checked,
           };
-          for (const k of ["visitSound", "dailySound", "depositSound"])
+          for (const k of ["visitSound", "dailySound"])
             v[k] = $(k).value;
           await save("alerts", v);
           alert(
@@ -1128,14 +1198,10 @@ const Studio = (() => {
     }
     if (name === "notifications") preferences();
     if (name === "home") home();
-    if (name === "wait") waitlist();
-    if (name === "totals") income();
     if (name === "day" || name === "manual-booking") calendar();
   }
   function refresh() {
     if (screen === "home") home();
-    if (screen === "wait") waitlist();
-    if (screen === "totals") income();
     if (screen === "notifications") inbox();
     if (adminDraft) calendar();
     preview();
@@ -1144,7 +1210,7 @@ const Studio = (() => {
     dismissBookingAlert();
     const d = modal(
       "Privacy mode",
-      "<p>Your schedule, client details and income are hidden.</p>",
+      "<p>Your schedule and client details are hidden.</p>",
     );
     d.classList.add("shield");
     d.querySelector("button").textContent = "Show schedule";

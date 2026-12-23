@@ -1,10 +1,10 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261223studio";
+const CACHE_NAME = "massage-by-ash-schedule-20261223counts";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./studio.js?v=1",
-  "./styles.css?v=20261223studio",
-  "./app.js?v=20261223studio",
+  "./studio.js?v=3",
+  "./styles.css?v=20261223counts",
+  "./app.js?v=20261223counts",
   "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261223brand",
   "./images/app-icon-192.png",
@@ -67,6 +67,7 @@ self.addEventListener("push", event => {
   try { payload = event.data?.json() || {}; } catch (_) {}
   const isTest = !payload.appointmentId && /test/i.test(String(payload.title || ""));
   const appointmentId = payload.appointmentId || payload.data?.appointmentId || null;
+  if(payload.category && !["visit","daily"].includes(payload.category))return;
   if(payload.category){
     event.waitUntil(Promise.all([self.registration.showNotification('Massage by Ash • Schedule',{body:payload.body,tag:payload.category,data:{reminder:true}}),self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>c.postMessage({type:'ASH_ALERT',category:payload.category})))]));return;
   }

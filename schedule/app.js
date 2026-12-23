@@ -1023,22 +1023,6 @@ function actionButton(text,fn){const b=document.createElement('button');b.type='
 function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
 function renderDayAppointments(){const w=$('dayAppointments');if(!w)return;w.innerHTML='';const rows=selectedDayAppointments();if(!rows.length){w.innerHTML='<div class="empty-state compact">No bookings or time blocks on this date.</div>';return;}rows.forEach(a=>w.appendChild(appointmentCard(a)));}
 const bookingMonths=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const bookingStatuses=['confirmed','completed','pending','cancelled'];
-const emptyBookingCounts=()=>({confirmed:0,completed:0,pending:0,cancelled:0,total:0});
-function summariseBookingYear(rows,year) {
-  const months=Array.from({length:12},emptyBookingCounts);
-  const totals=emptyBookingCounts();
-  for(const row of rows) {
-    if(row.kind!=='booking' || !bookingStatuses.includes(row.status) || typeof row.day!=='string') continue;
-    const match=/^(\d{4})-(\d{2})-\d{2}$/.exec(row.day);
-    if(!match || Number(match[1])!==Number(year)) continue;
-    const month=Number(match[2])-1;
-    if(month<0 || month>11) continue;
-    months[month][row.status]++; totals[row.status]++;
-    if(row.status==='confirmed'||row.status==='completed'){months[month].total++;totals.total++;}
-  }
-  return {months,totals};
-}
 function renderBookingTotals() {
   const yearSelect=$('bookingTotalsYear'), monthSelect=$('bookingTotalsMonth'), content=$('bookingTotalsContent'), status=$('bookingTotalsStatus');
   if(!yearSelect||!monthSelect||!content||!status) return;
@@ -1060,15 +1044,12 @@ function renderBookingTotals() {
   }
   yearSelect.disabled=false; monthSelect.disabled=false; content.hidden=false;
   const year=Number(yearSelect.value),month=Number(monthSelect.value);
-  const {months,totals}=summariseBookingYear(appointments,year);
-  const selected=months[month-1];
+  const prefix=year+'-'+String(month).padStart(2,'0')+'-';
+  const counted=appointments.filter(a=>a.kind==='booking'&&['confirmed','completed'].includes(a.status));
   $('bookingMonthHeading').textContent=bookingMonths[month-1]+' '+year;
-  $('bookingYearHeading').textContent='Year total · '+year+' · '+totals.total+(totals.total===1?' booking':' bookings');
-  for(const key of ['confirmed','completed','total','pending','cancelled']) $('bookingMonth'+key[0].toUpperCase()+key.slice(1)).textContent=String(selected[key]);
-  const renderRow=(label,counts,active=false)=>'<tr'+(active?' class="selected-month"':'')+'><th scope="row">'+label+'</th>'+['confirmed','completed','total','pending','cancelled'].map(key=>'<td'+(key==='total'?' class="total-column"':'')+'>'+counts[key]+'</td>').join('')+'</tr>';
-  $('bookingTotalsRows').innerHTML=months.map((counts,i)=>renderRow(bookingMonths[i],counts,i===month-1)).join('');
-  $('bookingTotalsYearRow').innerHTML=renderRow('Year total',totals);
-  status.textContent=totals.total+totals.pending+totals.cancelled===0?'No booking records for this year.':'';
+  $('bookingMonthTotal').textContent=String(counted.filter(a=>a.day?.startsWith(prefix)).length);
+  $('bookingAllTotal').textContent=String(counted.length);
+  status.textContent='';
 }
 $('bookingTotalsYear')?.addEventListener('change',renderBookingTotals);
 $('bookingTotalsMonth')?.addEventListener('change',renderBookingTotals);
@@ -1183,7 +1164,7 @@ qsa('.sticker-choice').forEach(btn=>btn.addEventListener('click',()=>{
 $('viewHistoryBtn')?.addEventListener('click',()=>activateAdminTab('history'));
 $('backToSettingsBtn')?.addEventListener('click',()=>activateAdminTab('settings'));
 function activateAdminTab(tabName,{scroll=true}={}){
-  const subpage=['location','notifications','history','wait','bookings','totals'].includes(tabName);
+  const subpage=['location','notifications','history','bookings','totals'].includes(tabName);
   const activeTab=subpage?'settings':tabName;
   qsa('[data-admin-tab]').forEach(button=>{
     const active=button.dataset.adminTab===activeTab;
