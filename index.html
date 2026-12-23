@@ -117,6 +117,19 @@
 
 </head>
 <body>
+  <!-- Display-only logo palette: retain original artwork, letterforms, detail and transparency. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
+    <defs>
+      <filter id="ashMatteLogo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 -5 0 -0.30" result="goldMask"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0.1196 0.3484 0.0520 0 0.34  0.1219 0.3551 0.0530 0 0.22  0.1104 0.3216 0.0480 0 0.095  0 0 0 1 0" result="matteGold"/>
+        <feComposite in="SourceGraphic" in2="goldMask" operator="out" result="nonGold"/>
+        <feComposite in="matteGold" in2="goldMask" operator="in" result="recolouredGold"/>
+        <feComposite in="nonGold" in2="recolouredGold" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+      </filter>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="announcement-bar">
@@ -126,7 +139,7 @@
   <div class="topbar" id="site-navigation">
     <div class="brand">
       <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
-        <img src="logo.webp" width="640" height="427" alt="Massage by Ash logo">
+        <img src="logo.webp" width="640" height="427" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)">
       </a>
     </div>
 
@@ -603,7 +616,7 @@
       <div class="gallery-shell" id="gallery" aria-roledescription="carousel" aria-label="Private appointment setting gallery" tabindex="0">
         <div class="gallery-viewport">
           <div class="gallery-track" id="galleryTrack">
-            
+           
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/1.webp"><img src="1.webp" width="899" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="white" draggable="false"></picture></button></figure>
                         <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/11.webp"><img src="11.webp" width="909" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="white 2" draggable="false"></picture></button></figure>
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/2.webp"><img src="2.webp" width="1080" height="1073" loading="lazy" fetchpriority="low" decoding="async" alt="gold" draggable="false"></picture></button></figure>
@@ -620,7 +633,7 @@
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/14.webp"><img src="14.webp" width="1080" height="768" loading="lazy" fetchpriority="low" decoding="async" alt="pink 4" draggable="false"></picture></button></figure>
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/gallery-new-1.webp"><img src="gallery-new-1.jpg" width="912" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="new 1" draggable="false"></picture></button></figure>
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/gallery-new-2.webp"><img src="gallery-new-2.jpg" width="1200" height="879" loading="lazy" fetchpriority="low" decoding="async" alt="new 2" draggable="false"></picture></button></figure>
-            <figure class="gallery-slide" aria-hidden="false"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image"><picture class="mobile-photo"><img src="ashgold.webp" width="862" height="680" loading="lazy" fetchpriority="low" decoding="async" alt="Gold gallery photograph 1" draggable="false"></picture></button></figure>
+             <figure class="gallery-slide" aria-hidden="false"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image"><picture class="mobile-photo"><img src="ashgold.webp" width="862" height="680" loading="lazy" fetchpriority="low" decoding="async" alt="Gold gallery photograph 1" draggable="false"></picture></button></figure>
             <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><img src="ashgold2.webp" width="862" height="1127" loading="lazy" fetchpriority="low" decoding="async" alt="Gold gallery photograph 2" draggable="false"></picture></button></figure>
 
                         <figure class="gallery-slide" aria-hidden="true"><button type="button" class="gallery-image-trigger" aria-haspopup="dialog" aria-controls="galleryLightbox" aria-label="Enlarge gallery image" tabindex="-1"><picture class="mobile-photo"><source media="(max-width: 540px)" srcset="assets/mobile/black1.webp"><img src="black1.jpg" width="923" height="1200" loading="lazy" fetchpriority="low" decoding="async" alt="black 1" draggable="false"></picture></button></figure>
