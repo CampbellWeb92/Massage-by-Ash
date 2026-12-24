@@ -655,12 +655,25 @@
   };
 
   menuToggle?.addEventListener("click", () => {
-    setMobileMenuState(menuToggle.getAttribute("aria-expanded") !== "true");
+    const open = menuToggle.getAttribute("aria-expanded") !== "true";
+    setMobileMenuState(open);
+    if (open && !mobileMenuQuery.matches) {
+      mainNavigation?.querySelector(".nav-extra a")?.focus({ preventScroll: true });
+    }
   });
+
+  // Close the desktop list when focus or a pointer moves outside it.
+  const closeExtraLinks = (event) => {
+    if (mobileMenuQuery.matches || !mainNavigation?.classList.contains("is-open")) return;
+    if (menuToggle?.contains(event.target) || mainNavigation.querySelector(".nav-extra")?.contains(event.target)) return;
+    setMobileMenuState(false);
+  };
+  document.addEventListener("pointerdown", closeExtraLinks);
+  document.addEventListener("focusin", closeExtraLinks);
 
   mainNavigation?.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => {
-      if (mobileMenuQuery.matches) setMobileMenuState(false);
+      setMobileMenuState(false);
     });
   });
 
@@ -671,7 +684,7 @@
   });
 
   const resetMenuForViewport = () => {
-    if (!mobileMenuQuery.matches) setMobileMenuState(false);
+    setMobileMenuState(false);
   };
 
   if (typeof mobileMenuQuery.addEventListener === "function") {

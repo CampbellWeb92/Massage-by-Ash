@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=20261223matte">
-  <link rel="stylesheet" href="assets/css/ash-layout.css?v=1">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=3">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Massage by Ash | Private Appointments in Parkmore">
@@ -112,7 +112,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="assets/js/schedule-config.js" defer></script>
-  <script src="assets/js/main.js?v=20261223studio" defer></script>
+  <script src="assets/js/main.js?v=20261224simple" defer></script>
 
 </head>
 <body class="public-site">
@@ -163,16 +163,22 @@
     </button>
 
     <nav class="nav" id="mainNavigation" aria-label="Main navigation">
-      <a href="#philosophy">About</a>
-      <a href="#rates-and-services">Rates</a>
-      <a href="#services-not-offered">Services Not Offered</a>
-      <a href="#before-you-book">Before You Book</a>
-      <a href="#hours">Hours</a>
-      <a href="#location">Location</a>
-      <a href="#payment">Payment</a>
-      <a href="#faq">FAQ</a>
-      <a href="#gallery-showcase">Gallery</a>
-      <a class="nav-book" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></svg>Book Now</a>
+      <div class="nav-side">
+        <a href="#philosophy">About</a>
+        <a href="#rates-and-services">Rates</a>
+      </div>
+      <div class="nav-extra">
+        <a href="#services-not-offered">Services Not Offered</a>
+        <a href="#before-you-book">Before You Book</a>
+        <a href="#hours">Hours</a>
+        <a href="#location">Location</a>
+        <a href="#payment">Payment</a>
+      </div>
+      <div class="nav-side">
+        <a href="#faq">FAQ</a>
+        <a href="#gallery-showcase">Gallery</a>
+        <a class="nav-book" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></svg>Book Now</a>
+      </div>
     </nav>
   </div>
 
@@ -182,7 +188,6 @@
 
   <div class="modal-overlay" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription" hidden>
     <div class="modal-box card" tabindex="-1">
-      <span class="flourish" aria-hidden="true"><svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg></span>
       <span class="eyebrow">Adults Only</span>
       <h2 id="ageGateTitle">18+ <em>Verification</em></h2>
       <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm that you are 18 or older to continue.</p>
@@ -207,13 +212,17 @@
         <a class="btn btn-gold" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.7a9.4 9.4 0 0 1-13.9 8.4L2 21.7l1.6-5.5a9.5 9.5 0 1 1 17.9-4.5Z"/><path stroke-width=".4" fill="currentColor" d="M8.2 6.3c.4 0 .7.1.9.6l1 2.3c.1.4 0 .6-.3 1l-.7.8q-.2.2 0 .6 1.2 2.2 3.8 3.2.4.2.6-.1l1.2-1.4q.3-.3.8-.1l2.4 1.2c.4.2.4.4.3.8-.3 1.6-1.7 2.4-3.2 2.3-3.4-.4-6.7-3.2-8.2-6.1C5.7 9.2 6 7.5 7.4 6.5q.3-.2.8-.2Z"/></svg>Book on WhatsApp</a>
       </div>
     </div>
-    <span class="flourish" aria-hidden="true"><svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg></span>
+    <div class="curve" aria-hidden="true"><svg class="silhouette" width="1440" height="56" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M-2 2 Q720 104 1442 2V58H-2Z" fill="var(--deep)"/>
+      <path d="M-2 2 Q720 104 1442 2" fill="none" stroke="var(--gold)" stroke-opacity=".62" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg></div>
   </header>
 
   <main id="main-content">
     <section class="section" id="philosophy">
       <div class="container">
         <div class="philosophy-card card">
+          <svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg>
           <div class="title-group">
             <span class="eyebrow">My Philosophy</span>
             <h2 class="section-title">Relaxed, refreshed <em>&amp; cared for</em></h2>
@@ -328,36 +337,32 @@
     </section>
 
     <section class="section" id="before-you-book">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Before You Book</span>
-        <h2 class="section-title">Everything you <em>need to know</em></h2>
-        <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
-      </div>
-      <div class="container before-grid">
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3m-4.5 4v3"/><circle cx="12" cy="14" r=".65"/></svg>
-          <h3>Private &amp; Appointment Only</h3><p>All visits must be arranged in advance. The exact address is shared only after the booking is confirmed.</p>
-        </article>
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 6 5.5Q6.3 4.5 8 4.5h8q1.7 0 2 1l2 5.5M4 11h16a2 2 0 0 1 2 2v4.5H2V13a2 2 0 0 1 2-2Zm0 6.5V20h3v-2.5m10 0V20h3v-2.5M5.5 14.3H8m8 0h2.5M2 9h2M20 9h2"/></svg>
-          <h3>Secure Parking</h3><p>Secure, private parking is available for scheduled clients.</p>
-        </article>
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.4c0 5-4.2 9-9.5 9a10 10 0 0 1-4.7-1.1L2 21l1.6-5.1a8.6 8.6 0 0 1-1.1-4.5C2.5 6.5 6.7 2.5 12 2.5s9.5 4 9.5 8.9Z"/><path d="M7.5 9.5h9m-9 4H14"/></svg>
-          <h3>WhatsApp Communication</h3><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered.</p>
-        </article>
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C8.8 6.5 5 11.4 5 14.4a7 7 0 1 0 14 0Q19 12 17 9m-8.5 5.5q.1 2.8 3.2 3.4M18 2v5m-2.5-2.5h5"/></svg>
-          <h3>Health &amp; Hygiene</h3><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p>
-        </article>
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2c2.8 2.1 6 3.3 9 3.5 0 8-2 12.6-9 16.5C5 18.1 3 13.5 3 5.5c3-.2 6.2-1.4 9-3.5Zm0 13.4-3.5-3.5c-2.1-2.5 1.6-5.1 3.5-2.4 1.9-2.7 5.6-.1 3.5 2.4Z"/></svg>
-          <h3>Respectful Boundaries</h3><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p>
-        </article>
-        <article class="before-card card">
-          <svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
-          <h3>Clear Booking Details</h3><p>Rates, expectations, deposit requirements and appointment details are confirmed before arrival. Video and voice calls are not available.</p>
-        </article>
+      <div class="container spread">
+        <div class="container center section-heading-block">
+          <span class="eyebrow">Before You Book</span>
+          <h2 class="section-title">Everything you <em>need to know</em></h2>
+          <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
+        </div>
+        <div class="container before-grid">
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3m-4.5 4v3"/><circle cx="12" cy="14" r=".65"/></svg>Private &amp; Appointment Only</h3></summary><p>All visits must be arranged in advance. The exact address is shared only after the booking is confirmed.</p>
+          </details>
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 6 5.5Q6.3 4.5 8 4.5h8q1.7 0 2 1l2 5.5M4 11h16a2 2 0 0 1 2 2v4.5H2V13a2 2 0 0 1 2-2Zm0 6.5V20h3v-2.5m10 0V20h3v-2.5M5.5 14.3H8m8 0h2.5M2 9h2M20 9h2"/></svg>Secure Parking</h3></summary><p>Secure, private parking is available for scheduled clients.</p>
+          </details>
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.4c0 5-4.2 9-9.5 9a10 10 0 0 1-4.7-1.1L2 21l1.6-5.1a8.6 8.6 0 0 1-1.1-4.5C2.5 6.5 6.7 2.5 12 2.5s9.5 4 9.5 8.9Z"/><path d="M7.5 9.5h9m-9 4H14"/></svg>WhatsApp Communication</h3></summary><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered.</p>
+          </details>
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C8.8 6.5 5 11.4 5 14.4a7 7 0 1 0 14 0Q19 12 17 9m-8.5 5.5q.1 2.8 3.2 3.4M18 2v5m-2.5-2.5h5"/></svg>Health &amp; Hygiene</h3></summary><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p>
+          </details>
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2c2.8 2.1 6 3.3 9 3.5 0 8-2 12.6-9 16.5C5 18.1 3 13.5 3 5.5c3-.2 6.2-1.4 9-3.5Zm0 13.4-3.5-3.5c-2.1-2.5 1.6-5.1 3.5-2.4 1.9-2.7 5.6-.1 3.5 2.4Z"/></svg>Respectful Boundaries</h3></summary><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p>
+          </details>
+          <details class="before-card card">
+            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Clear Booking Details</h3></summary><p>Rates, expectations, deposit requirements and appointment details are confirmed before arrival. Video and voice calls are not available.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -632,33 +637,35 @@
     </section>
 
     <section class="section" id="faq">
-      <div class="container center section-heading-block">
-        <span class="eyebrow">Frequently Asked Questions</span>
-        <h2 class="section-title">Helpful booking <em>answers</em></h2>
-        <p class="section-intro">Quick answers to the most common questions before requesting an appointment.</p>
-      </div>
-      <div class="container faq-list">
-        <details class="faq-item card">
-          <summary>How do I confirm an appointment?</summary><p>Complete the booking form and continue to WhatsApp. Your appointment is confirmed only after it has been accepted and any required deposit has cleared.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>Is a deposit required?</summary><p>Yes. A non-refundable R500 deposit is required for all new clients. It secures the appointment and is deducted from the calculated total. The remaining balance is paid in person.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>Where is the location?</summary><p><strong>Parkmore, Sandton</strong>, conveniently located near the Benmore Gardens Shopping Centre.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>What happens if I arrive late?</summary><p>Late arrival may shorten your appointment so that later bookings are not delayed. Please send a WhatsApp message as soon as possible if you are running late.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>Can I reschedule?</summary><p>A cancelled booking may be moved to the next suitable available slot by prior arrangement. Deposits are non-refundable, and rescheduling remains subject to availability.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>What payment methods are accepted?</summary><p>Cash, instant EFT and PayShap are accepted. Deposit is payable by instant EFT and PayShap only. Payment is required before the appointment begins.</p>
-        </details>
-        <details class="faq-item card">
-          <summary>When is the exact address provided?</summary><p>The exact address is shared only after your appointment has been accepted and confirmed.</p>
-        </details>
+      <div class="container spread">
+        <div class="container center section-heading-block">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2 class="section-title">Helpful booking <em>answers</em></h2>
+          <p class="section-intro">Quick answers to the most common questions before requesting an appointment.</p>
+        </div>
+        <div class="container faq-list">
+          <details class="faq-item card">
+            <summary>How do I confirm an appointment?</summary><p>Complete the booking form and continue to WhatsApp. Your appointment is confirmed only after it has been accepted and any required deposit has cleared.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>Is a deposit required?</summary><p>Yes. A non-refundable R500 deposit is required for all new clients. It secures the appointment and is deducted from the calculated total. The remaining balance is paid in person.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>Where is the location?</summary><p><strong>Parkmore, Sandton</strong>, conveniently located near the Benmore Gardens Shopping Centre.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>What happens if I arrive late?</summary><p>Late arrival may shorten your appointment so that later bookings are not delayed. Please send a WhatsApp message as soon as possible if you are running late.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>Can I reschedule?</summary><p>A cancelled booking may be moved to the next suitable available slot by prior arrangement. Deposits are non-refundable, and rescheduling remains subject to availability.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>What payment methods are accepted?</summary><p>Cash, instant EFT and PayShap are accepted. Deposit is payable by instant EFT and PayShap only. Payment is required before the appointment begins.</p>
+          </details>
+          <details class="faq-item card">
+            <summary>When is the exact address provided?</summary><p>The exact address is shared only after your appointment has been accepted and confirmed.</p>
+          </details>
+        </div>
       </div>
     </section>
 
