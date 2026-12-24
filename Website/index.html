@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css?v=20261223matte">
-  <link rel="stylesheet" href="assets/css/ash-layout.css?v=3">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=4">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Massage by Ash | Private Appointments in Parkmore">
@@ -144,93 +144,79 @@
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="announcement-bar">
-    <p>Massage by Ash · Adults 18+ · Private appointments only</p>
-  </div>
-
-  <div class="topbar" id="site-navigation">
-    <div class="brand">
-      <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
-        <img src="logo.webp" width="240" height="245" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)">
-      </a>
+  <header id="hero">
+    <div class="announcement-bar">
+      <p>Massage by Ash · Adults 18+ · Private appointments only</p>
     </div>
 
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNavigation" aria-label="Open navigation menu">
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-      <span aria-hidden="true"></span>
-    </button>
-
-    <nav class="nav" id="mainNavigation" aria-label="Main navigation">
-      <div class="nav-side">
-        <a href="#philosophy">About</a>
-        <a href="#rates-and-services">Rates</a>
+    <div class="topbar" id="site-navigation">
+      <div class="brand">
+        <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
+          <img src="logo.webp" width="240" height="245" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)">
+        </a>
       </div>
-      <div class="nav-extra">
-        <a href="#services-not-offered">Services Not Offered</a>
-        <a href="#before-you-book">Before You Book</a>
-        <a href="#hours">Hours</a>
-        <a href="#location">Location</a>
-        <a href="#payment">Payment</a>
-      </div>
-      <div class="nav-side">
-        <a href="#faq">FAQ</a>
-        <a href="#gallery-showcase">Gallery</a>
-        <a class="nav-book" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></svg>Book Now</a>
-      </div>
-    </nav>
-  </div>
 
-  <div class="sparkles" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
+      <nav class="nav" id="mainNavigation" aria-label="Main navigation">
+        <div class="nav-side">
+          <a href="#philosophy">About</a>
+          <a href="#rates-and-services">Rates</a>
+        </div>
+        <div class="nav-visit">
+          <a href="#before-you-book">Before You Book</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNavigation" aria-label="Open navigation menu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+          <div class="nav-extra">
+            <a href="#services-not-offered">Services Not Offered</a>
+            <a href="#hours">Hours</a>
+            <a href="#location">Location</a>
+            <a href="#payment">Payment</a>
+          </div>
+        </div>
+        <div class="nav-side">
+          <a href="#faq">FAQ</a>
+          <a href="#gallery-showcase">Gallery</a>
+          <a class="nav-book" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="M8 14h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1"/></svg>Book Now</a>
+        </div>
+      </nav>
+    </div>
 
-  <div class="modal-overlay" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription" hidden>
-    <div class="modal-box card" tabindex="-1">
-      <span class="eyebrow">Adults Only</span>
-      <h2 id="ageGateTitle">18+ <em>Verification</em></h2>
-      <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm that you are 18 or older to continue.</p>
-      <div class="modal-actions">
-        <button class="btn btn-gold" id="ageGateEnter" type="button">I am 18 or older</button>
-        <button class="btn btn-outline" id="ageGateExit" type="button">Exit</button>
+    <div class="sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="modal-overlay" id="ageGateModal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDescription" hidden>
+      <div class="modal-box card" tabindex="-1">
+        <span class="eyebrow">Adults Only</span>
+        <h2 id="ageGateTitle">18+ <em>Verification</em></h2>
+        <p id="ageGateDescription">This rates and services website contains content intended for adults. Please confirm that you are 18 or older to continue.</p>
+        <div class="modal-actions">
+          <button class="btn btn-gold" id="ageGateEnter" type="button">I am 18 or older</button>
+          <button class="btn btn-outline" id="ageGateExit" type="button">Exit</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <header class="hero" id="hero">
-    <picture class="hero-media" aria-hidden="true">
-      <source media="(max-width: 768px)" srcset="hero-mobile.webp">
-      <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="hero-inner">
-      <span class="eyebrow">Parkmore · Sandton</span>
-      <h1>Massage <em>by Ash</em></h1>
-      <p class="hero-tagline"><span>Pure Relaxation</span> <span class="dot">•</span> <span>Professional Service</span> <span class="dot">•</span> <span>Private Appointments</span></p>
-      <div class="hero-actions">
-        <a class="btn btn-outline" href="#rates-and-services">View Rates<svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
-        <a class="btn btn-gold" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.7a9.4 9.4 0 0 1-13.9 8.4L2 21.7l1.6-5.5a9.5 9.5 0 1 1 17.9-4.5Z"/><path stroke-width=".4" fill="currentColor" d="M8.2 6.3c.4 0 .7.1.9.6l1 2.3c.1.4 0 .6-.3 1l-.7.8q-.2.2 0 .6 1.2 2.2 3.8 3.2.4.2.6-.1l1.2-1.4q.3-.3.8-.1l2.4 1.2c.4.2.4.4.3.8-.3 1.6-1.7 2.4-3.2 2.3-3.4-.4-6.7-3.2-8.2-6.1C5.7 9.2 6 7.5 7.4 6.5q.3-.2.8-.2Z"/></svg>Book on WhatsApp</a>
+    <div class="hero">
+      <picture class="hero-media" aria-hidden="true">
+        <source media="(max-width: 768px)" srcset="hero-mobile.webp">
+        <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero-inner">
+        <span class="eyebrow"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Parkmore · Sandton</span>
+        <h1>Massage <em>by Ash</em></h1>
+        <p class="hero-tagline"><span>Pure Relaxation</span> <span class="dot">•</span> <span>Professional Service</span> <span class="dot">•</span> <span>Private Appointments</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-outline" href="#rates-and-services">View Rates<svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn btn-gold" href="#booking"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.7a9.4 9.4 0 0 1-13.9 8.4L2 21.7l1.6-5.5a9.5 9.5 0 1 1 17.9-4.5Z"/><path stroke-width=".4" fill="currentColor" d="M8.2 6.3c.4 0 .7.1.9.6l1 2.3c.1.4 0 .6-.3 1l-.7.8q-.2.2 0 .6 1.2 2.2 3.8 3.2.4.2.6-.1l1.2-1.4q.3-.3.8-.1l2.4 1.2c.4.2.4.4.3.8-.3 1.6-1.7 2.4-3.2 2.3-3.4-.4-6.7-3.2-8.2-6.1C5.7 9.2 6 7.5 7.4 6.5q.3-.2.8-.2Z"/></svg>Book on WhatsApp</a>
+        </div>
       </div>
     </div>
-    <div class="curve" aria-hidden="true"><svg class="silhouette" width="1440" height="56" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M-2 2 Q720 104 1442 2V58H-2Z" fill="var(--deep)"/>
-      <path d="M-2 2 Q720 104 1442 2" fill="none" stroke="var(--gold)" stroke-opacity=".62" stroke-width="1" vector-effect="non-scaling-stroke"/>
-    </svg></div>
   </header>
 
   <main id="main-content">
-    <section class="section" id="philosophy">
-      <div class="container">
-        <div class="philosophy-card card">
-          <svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg>
-          <div class="title-group">
-            <span class="eyebrow">My Philosophy</span>
-            <h2 class="section-title">Relaxed, refreshed <em>&amp; cared for</em></h2>
-          </div>
-          <p>Massage by Ash offers private, appointment-only massage services in Parkmore, Sandton. Each visit is arranged to provide a calm, welcoming and discreet experience where you can step away from daily stress and leave feeling refreshed.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="rates-and-services">
       <div class="container center section-heading-block">
         <span class="eyebrow">Rates &amp; Services</span>
@@ -312,57 +298,72 @@
       <p class="loyalty">GFE add-on: +R300 for all clients.</p>
     </section>
 
-    <section class="section" id="services-not-offered">
+    <section class="section" id="philosophy">
       <div class="container">
-        <div class="info-card card warning-card">
+        <div class="philosophy-card card">
+          <svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg>
           <div class="title-group">
-            <span class="eyebrow danger-text">Non-Negotiable</span>
-            <h2 class="section-title">Services Services <em>Not Offered</em></h2>
+            <span class="eyebrow">My Philosophy</span>
+            <h2 class="section-title">Relaxed, refreshed <em>&amp; cared for</em></h2>
           </div>
-          <ul class="list">
-            <li class="danger">Unprotected oral (OWO)</li>
-            <li class="danger">Bareback</li>
-            <li class="danger">Rubbing, sliding or genital contact without protection</li>
-            <li class="danger">Greek / anal play and rimming</li>
-            <li class="danger">Golden showers and scat fetishes</li>
-            <li class="danger">Spitting</li>
-            <li class="danger">Rough or aggressive play</li>
-            <li class="danger">Fingering, fisting and toys</li>
-            <li class="danger">Threesomes / couples</li>
-          </ul>
+          <p>Massage by Ash offers private, appointment-only massage services in Parkmore, Sandton. Each visit is arranged to provide a calm, welcoming and discreet experience where you can step away from daily stress and leave feeling refreshed.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="before-you-book">
-      <div class="container spread">
-        <div class="container center section-heading-block">
-          <span class="eyebrow">Before You Book</span>
-          <h2 class="section-title">Everything you <em>need to know</em></h2>
-          <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
+    <div class="container guest-info">
+      <section class="section" id="services-not-offered">
+        <div class="container">
+          <div class="info-card card warning-card">
+            <div class="title-group">
+              <span class="eyebrow danger-text">Non-Negotiable</span>
+              <h2 class="section-title">Services Services <em>Not Offered</em></h2>
+            </div>
+            <ul class="list">
+              <li class="danger">Unprotected oral (OWO)</li>
+              <li class="danger">Bareback</li>
+              <li class="danger">Rubbing, sliding or genital contact without protection</li>
+              <li class="danger">Greek / anal play and rimming</li>
+              <li class="danger">Golden showers and scat fetishes</li>
+              <li class="danger">Spitting</li>
+              <li class="danger">Rough or aggressive play</li>
+              <li class="danger">Fingering, fisting and toys</li>
+              <li class="danger">Threesomes / couples</li>
+            </ul>
+          </div>
         </div>
-        <div class="container before-grid">
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3m-4.5 4v3"/><circle cx="12" cy="14" r=".65"/></svg>Private &amp; Appointment Only</h3></summary><p>All visits must be arranged in advance. The exact Parkmore address is shared only after the booking is confirmed.</p>
-          </details>
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 6 5.5Q6.3 4.5 8 4.5h8q1.7 0 2 1l2 5.5M4 11h16a2 2 0 0 1 2 2v4.5H2V13a2 2 0 0 1 2-2Zm0 6.5V20h3v-2.5m10 0V20h3v-2.5M5.5 14.3H8m8 0h2.5M2 9h2M20 9h2"/></svg>Secure Parking</h3></summary><p>Secure, private parking is available for scheduled clients visiting the Parkmore location.</p>
-          </details>
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.4c0 5-4.2 9-9.5 9a10 10 0 0 1-4.7-1.1L2 21l1.6-5.1a8.6 8.6 0 0 1-1.1-4.5C2.5 6.5 6.7 2.5 12 2.5s9.5 4 9.5 8.9Z"/><path d="M7.5 9.5h9m-9 4H14"/></svg>WhatsApp Communication</h3></summary><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered.</p>
-          </details>
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C8.8 6.5 5 11.4 5 14.4a7 7 0 1 0 14 0Q19 12 17 9m-8.5 5.5q.1 2.8 3.2 3.4M18 2v5m-2.5-2.5h5"/></svg>Health &amp; Hygiene</h3></summary><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p>
-          </details>
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2c2.8 2.1 6 3.3 9 3.5 0 8-2 12.6-9 16.5C5 18.1 3 13.5 3 5.5c3-.2 6.2-1.4 9-3.5Zm0 13.4-3.5-3.5c-2.1-2.5 1.6-5.1 3.5-2.4 1.9-2.7 5.6-.1 3.5 2.4Z"/></svg>Respectful Boundaries</h3></summary><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p>
-          </details>
-          <details class="before-card card">
-            <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Clear Booking Details</h3></summary><p>Rates, expectations, deposit requirements and appointment details are confirmed before arrival. Video and voice calls are not available.</p>
-          </details>
+      </section>
+
+      <section class="section" id="before-you-book">
+        <div class="container spread">
+          <div class="container center section-heading-block">
+            <span class="eyebrow">Before You Book</span>
+            <h2 class="section-title">Everything you <em>need to know</em></h2>
+            <p class="section-intro">A clear summary of privacy, communication, health, parking and appointment expectations.</p>
+          </div>
+          <div class="container before-grid">
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3m-4.5 4v3"/><circle cx="12" cy="14" r=".65"/></svg>Private &amp; Appointment Only</h3></summary><p>All visits must be arranged in advance. The exact Parkmore address is shared only after the booking is confirmed.</p>
+            </details>
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 6 5.5Q6.3 4.5 8 4.5h8q1.7 0 2 1l2 5.5M4 11h16a2 2 0 0 1 2 2v4.5H2V13a2 2 0 0 1 2-2Zm0 6.5V20h3v-2.5m10 0V20h3v-2.5M5.5 14.3H8m8 0h2.5M2 9h2M20 9h2"/></svg>Secure Parking</h3></summary><p>Secure, private parking is available for scheduled clients visiting the Parkmore location.</p>
+            </details>
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 11.4c0 5-4.2 9-9.5 9a10 10 0 0 1-4.7-1.1L2 21l1.6-5.1a8.6 8.6 0 0 1-1.1-4.5C2.5 6.5 6.7 2.5 12 2.5s9.5 4 9.5 8.9Z"/><path d="M7.5 9.5h9m-9 4H14"/></svg>WhatsApp Communication</h3></summary><p>Bookings are handled through WhatsApp from a valid South African mobile number. Private, withheld and international numbers cannot be answered.</p>
+            </details>
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2C8.8 6.5 5 11.4 5 14.4a7 7 0 1 0 14 0Q19 12 17 9m-8.5 5.5q.1 2.8 3.2 3.4M18 2v5m-2.5-2.5h5"/></svg>Health &amp; Hygiene</h3></summary><p>The space is prepared with cleanliness and comfort in mind. Please do not attend if you are unwell, and note that this is a drug-free zone.</p>
+            </details>
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2c2.8 2.1 6 3.3 9 3.5 0 8-2 12.6-9 16.5C5 18.1 3 13.5 3 5.5c3-.2 6.2-1.4 9-3.5Zm0 13.4-3.5-3.5c-2.1-2.5 1.6-5.1 3.5-2.4 1.9-2.7 5.6-.1 3.5 2.4Z"/></svg>Respectful Boundaries</h3></summary><p>Professional boundaries and mutual respect are required. Harassment, abuse or disregard for stated rules will end the appointment.</p>
+            </details>
+            <details class="before-card card">
+              <summary><h3><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Clear Booking Details</h3></summary><p>Rates, expectations, deposit requirements and appointment details are confirmed before arrival. Video and voice calls are not available.</p>
+            </details>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section visit-section" aria-label="Hours and location">
       <div class="container hours-location-grid">

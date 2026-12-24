@@ -1,11 +1,11 @@
-const CACHE_NAME = "massage-by-ash-root-20261224simple3";
+const CACHE_NAME = "massage-by-ash-root-20261224emerald4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./assets/css/styles.css?v=20261223matte",
   "./assets/js/main.js?v=20261224simple",
   "./assets/css/legal.css?v=20261223matte",
-  "./assets/css/ash-layout.css?v=3",
+  "./assets/css/ash-layout.css?v=4",
   "./logo.webp",
   "./hero-desktop.webp",
   "./hero-mobile.webp",
