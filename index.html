@@ -120,6 +120,16 @@
       margin-top: 0;
       padding-top: clamp(30px, 4vw, 50px);
     }
+
+    /* Round Back to Top button on phones and tablets */
+    @media (max-width: 950px) {
+      #backToTop {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        right: max(12px, env(safe-area-inset-right));
+      }
+    }
   </style>
 </head>
 <body class="public-site">

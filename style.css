@@ -3165,13 +3165,3 @@ a.btn {
   .gallery-slide img,.gallery-slide::before{transition:none}
   .gallery-slide:hover img,.gallery-slide:active img{transform:none}
 }
-
-/* Full circular Back to Top button */
-@media (max-width: 950px) {
-    #backToTop {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        right: max(12px, env(safe-area-inset-right));
-    }
-}
