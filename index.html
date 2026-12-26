@@ -130,6 +130,12 @@
         right: max(12px, env(safe-area-inset-right));
       }
     }
+    /* Keep booking inside the expanded mobile menu. */
+    @media (max-width: 900px) {
+      #site-navigation #mainNavigation:not(.is-open) a.nav-book {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="public-site">
