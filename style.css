@@ -403,7 +403,7 @@ a {
 .info-card {
   width: min(900px, 100%);
   margin-inline: auto;
-  padding: clamp(30px, 5vw, 52px);
+  padding: clamp(30px, 4vw, 50px) 0 var(--section-space);
 }
 
 .philosophy-card {

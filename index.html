@@ -114,6 +114,13 @@
   <script src="assets/js/schedule-config.js" defer></script>
   <script src="assets/js/main.js?v=20261224simple" defer></script>
 
+  <style>
+    /* Keep the Philosophy card clear of the hero image. */
+    #hero + #philosophy {
+      margin-top: 0;
+      padding-top: clamp(30px, 4vw, 50px);
+    }
+  </style>
 </head>
 <body class="public-site">
   <svg class="line-symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -217,6 +224,19 @@
     </div>
   </header>
 
+      <section class="section" id="philosophy">
+      <div class="container">
+        <div class="philosophy-card card">
+          <svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg>
+          <div class="title-group">
+            <span class="eyebrow">My Philosophy</span>
+            <h2 class="section-title">Relaxed, refreshed <em>&amp; cared for</em></h2>
+          </div>
+          <p>Massage by Ash offers private, appointment-only massage services in Parkmore, Sandton. Each visit is arranged to provide a calm, welcoming and discreet experience where you can step away from daily stress and leave feeling refreshed.</p>
+        </div>
+      </div>
+    </section>
+
   <main id="main-content">
     <section class="section" id="rates-and-services">
       <div class="container center section-heading-block">
@@ -296,19 +316,6 @@
         </article>
       </div>
 
-    </section>
-
-    <section class="section" id="philosophy">
-      <div class="container">
-        <div class="philosophy-card card">
-          <svg class="lotus" viewBox="0 0 92 56" aria-hidden="true" focusable="false"><use href="#lotus-line"/></svg>
-          <div class="title-group">
-            <span class="eyebrow">My Philosophy</span>
-            <h2 class="section-title">Relaxed, refreshed <em>&amp; cared for</em></h2>
-          </div>
-          <p>Massage by Ash offers private, appointment-only massage services in Parkmore, Sandton. Each visit is arranged to provide a calm, welcoming and discreet experience where you can step away from daily stress and leave feeling refreshed.</p>
-        </div>
-      </div>
     </section>
 
     <div class="container guest-info">
