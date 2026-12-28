@@ -267,7 +267,7 @@ function renderPublic() {
 }
 
 function openModal(id) { $(id).classList.remove('hidden'); document.body.style.overflow='hidden'; }
-function closeModal(id) { $(id).classList.add('hidden'); if(!document.querySelector('.modal:not(.hidden)')) document.body.style.overflow=''; }
+function closeModal(id) { if(id==='adminModal')window.FansAdmin?.deactivateGallery(); $(id).classList.add('hidden'); if(!document.querySelector('.modal:not(.hidden)')) document.body.style.overflow=''; }
 qsa('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
 qsa('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m) closeModal(m.id);}));
 
@@ -1196,7 +1196,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
   if(tabName==='totals')renderBookingTotals();
   if(tabName==='location')renderAdmin();
   if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
-  if(tabName==='fans')window.FansAdmin?.refresh();
+  if(tabName==='fans')window.FansAdmin?.refresh();else window.FansAdmin?.deactivateGallery();
   Studio.tab(tabName);
   if(scroll)window.requestAnimationFrame(()=>{
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');
@@ -1225,7 +1225,10 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelect
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn')?.classList.remove('hidden');});
 $('installBtn')?.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').classList.add('hidden');});
 window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;$('installBtn')?.classList.add('hidden');});
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).catch(console.error));
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(console.error));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{});});
+}
 
 async function init(){
   renderPublic();

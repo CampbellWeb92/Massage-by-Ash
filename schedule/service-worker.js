@@ -1,14 +1,14 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261228fans-v2";
+const CACHE_NAME = "massage-by-ash-schedule-20261228fans-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./studio.js?v=3",
-  "./fans-admin.js?v=2",
-  "./fans-admin.css?v=2",
+  "./fans-admin.js?v=4",
+  "./fans-admin.css?v=4",
   "./styles.css?v=20261223counts",
-  "./app.js?v=20261228fansv2",
+  "./app.js?v=20261228fansv4",
   "./supabase-config.js?v=20261223pushnav",
-  "./manifest.webmanifest?v=20261223brand",
+  "./manifest.webmanifest?v=20261228fansv4",
   "./images/app-icon-192.png",
   "./images/app-icon-192.png?v=20261223brand",
   "./notification.wav",
@@ -44,11 +44,12 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
 
+  const path = new URL(event.request.url).pathname;
+  const fresh = event.request.mode === "navigate" || /\.(?:html|js|css|webmanifest)$/.test(path) || path.endsWith("/");
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, fresh ? {cache: "no-store"} : undefined)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+        if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
         return response;
       })
       .catch(() => caches.match(event.request))

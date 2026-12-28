@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="manifest" href="manifest.webmanifest?v=20261223brand">
+  <link rel="manifest" href="manifest.webmanifest?v=20261228fansv4">
   <link rel="icon" type="image/png" href="images/app-icon-192.png?v=20261223brand">
   <link rel="apple-touch-icon" href="images/app-icon-192.png?v=20261223brand">
   <link rel="stylesheet" href="styles.css?v=20261223counts">
-  <link rel="stylesheet" href="fans-admin.css?v=2">
+  <link rel="stylesheet" href="fans-admin.css?v=4">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -383,18 +383,19 @@
           <div class="admin-tab-panel hidden fans-admin-panel" data-admin-panel="fans">
   <button class="admin-outline" type="button" data-admin-link="settings">← More</button>
   <div class="manage-heading"><strong>Exclusive Fans Gallery</strong><small>R100 · 30-day access · WhatsApp only</small></div>
-  <button class="admin-outline full-button" type="button" id="fansRefresh">Refresh gallery</button>
+  <div class="fans-admin-actions"><button class="admin-outline" type="button" id="fansRefresh">Refresh gallery</button><button class="admin-outline" type="button" id="fansRefreshApp">Check for app updates</button></div>
   <p id="fansAdminStatus" role="status" class="admin-help">Open gallery management to load data.</p>
+  <button class="admin-primary full-button" type="button" id="fansJumpPhotos">Manage photos</button>
   <div class="admin-divider" id="fansRequestsAnchor"></div>
   <div class="manage-heading"><strong>Gallery requests <span id="fansPendingCount"></span></strong><small>Payment and code-recovery requests from the website. Verify payment or identity in WhatsApp before approving.</small></div>
   <div id="fansRequests" aria-live="polite"><p class="admin-help">Loading requests…</p></div>
   <div class="admin-divider"></div>
-  <div class="manage-heading"><strong>Approve verified payment</strong><small>Check your bank before approving. Renewal extends remaining active access by 30 days.</small></div>
+  <div class="manage-heading"><strong id="fansPaymentHeading">Approve verified R100 payment</strong><small id="fansPaymentMode">A new payment gives 30 days of access. An active renewal extends the existing expiry; a revoked or expired renewal starts a new 30-day period.</small></div>
   <form id="fansPaymentForm">
     <label>Name<input id="fansMemberName" required maxlength="100"></label>
     <label>WhatsApp number<input id="fansMemberPhone" required type="tel" placeholder="+27..."></label>
-    <label>Unique bank payment reference<input id="fansPaymentRef" required maxlength="150"></label>
-    <button class="admin-primary full-button" type="submit">Approve R100 &amp; generate code</button>
+    <label>Unique bank transaction ID / payment reference<input id="fansPaymentRef" required maxlength="150" placeholder="New transaction ID from bank statement"></label><p class="admin-help">Use a different verified transaction ID for each R100 payment. If the member was revoked but their old paid period is still valid, use Restore access instead.</p>
+    <button id="fansApprovePayment" class="admin-primary full-button" type="submit">Approve R100 &amp; generate code</button><button id="fansCancelPayment" class="admin-outline full-button" type="button" hidden>Cancel selected membership / request</button><p id="fansPaymentMessage" class="save-message" role="status"></p>
   </form>
   <div id="fansCodeBox" hidden>
     <strong>New reusable 30-day access code</strong><p><code id="fansCode"></code></p>
@@ -409,12 +410,29 @@
   <p id="fansRevenue" class="admin-help"></p><p id="fansMemberSummary" class="admin-help"></p>
   <label>Search members<input id="fansMemberSearch" type="search" placeholder="Name or number"></label>
   <label>Status<select id="fansMemberFilter"><option value="all">All members</option><option>Active</option><option>Expired</option><option>Revoked</option></select></label>
-  <div id="fansMembers"></div>
+  <p id="fansMemberActionStatus" class="save-message" role="status"></p><div id="fansMembers"></div>
   <div class="admin-divider"></div>
-  <div class="manage-heading"><strong>Upload gallery photos</strong><small>Automatically creates watermarked WebP images, private thumbnails and permanently blurred public previews.</small></div>
-  <form id="fansUploadForm"><label>Select photos<input id="fansFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" multiple required></label>
-  <button class="admin-primary full-button" type="submit">Watermark &amp; upload</button></form>
-  <p class="admin-help" id="fansPhotoSummary"></p><div class="fans-admin-photos" id="fansPhotoList"></div>
+  <div class="manage-heading" id="fansPhotosAnchor"><strong>Manage gallery photos</strong><small>Only you, as the signed-in administrator, can see these clear watermarked previews. Tap a photograph to see it full-screen.</small></div>
+  <form id="fansUploadForm">
+    <label class="fans-upload-label">Choose photos to add<input id="fansFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" multiple></label>
+    <div id="fansUploadQueue" class="fans-upload-queue" hidden>
+      <div class="fans-admin-actions fans-upload-header"><strong id="fansUploadCount">0 selected</strong><button type="button" class="admin-outline" id="fansClearUploads">Clear selection</button></div>
+      <div id="fansUploadPreviews" class="fans-upload-previews"></div>
+    </div>
+    <button id="fansUploadButton" class="admin-primary full-button" type="submit" disabled>Watermark &amp; upload</button>
+    <p id="fansUploadStatus" class="save-message" role="status"></p>
+  </form>
+  <div class="fans-grid-toolbar">
+    <strong id="fansPhotoSummary" class="admin-help">Loading photographs…</strong>
+    <div class="fans-admin-actions"><button class="admin-outline" type="button" id="fansReloadPhotos">Refresh photos</button><button class="admin-outline" type="button" id="fansJumpLatest">Latest photo</button><button class="admin-outline" type="button" id="fansToggleSelect" aria-pressed="false">Select multiple</button></div>
+  </div>
+  <div class="fans-admin-actions fans-bulk-bar" id="fansBulkBar" hidden>
+    <strong id="fansSelectedCount">0 selected</strong>
+    <button class="admin-outline" type="button" id="fansClearSelected">Clear</button>
+    <button class="admin-outline fans-danger" type="button" id="fansDeleteSelected" disabled>Delete selected</button>
+  </div>
+  <p id="fansPhotoStatus" class="save-message" role="status"></p>
+  <div class="fans-admin-photos" id="fansPhotoList" aria-label="Private gallery photographs"></div>
 </div>
 
           <div class="admin-tab-panel hidden" data-admin-panel="notifications"><div id="alertPrefs" class="studioBox"></div><div id="inbox"></div>
@@ -487,6 +505,19 @@
     </div>
   </div>
 
+  <dialog id="fansAdminViewer" class="fans-admin-viewer" aria-label="Private gallery photo preview">
+    <div class="fans-viewer-inner">
+      <header class="fans-viewer-header"><strong id="fansViewerCounter">Photograph</strong><button class="fans-viewer-close" id="fansViewerClose" type="button" aria-label="Close photo preview">×</button></header>
+      <div class="fans-viewer-stage">
+        <button class="fans-viewer-arrow fans-viewer-prev" id="fansViewerPrev" type="button" aria-label="Previous photograph">‹</button>
+        <img id="fansViewerImage" alt="Private watermarked gallery photograph" draggable="false" hidden>
+        <p id="fansViewerStatus" role="status">Loading photograph…</p>
+        <button class="fans-viewer-arrow fans-viewer-next" id="fansViewerNext" type="button" aria-label="Next photograph">›</button>
+      </div>
+      <footer class="fans-viewer-footer"><button class="fans-viewer-action" id="fansViewerBack" type="button">Back to gallery</button><button class="fans-viewer-action fans-viewer-delete" id="fansViewerDelete" type="button">Delete this photo</button></footer>
+    </div>
+  </dialog>
+
   <div id="fansAlertPopup" class="fans-alert-popup hidden" role="status">
     <strong>New Fans Gallery request</strong>
     <p id="fansAlertDetails">A customer has submitted a request.</p>
@@ -494,6 +525,6 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261228fansv2"></script><script src="studio.js?v=3"></script><script src="fans-admin.js?v=2"></script>
+  <script src="app.js?v=20261228fansv4"></script><script src="studio.js?v=3"></script><script src="fans-admin.js?v=4"></script>
 </body>
 </html>

@@ -1,4 +1,79 @@
-MASSAGE BY ASH — FANS GALLERY V2
+MASSAGE BY ASH — V4 PRIVATE ADMIN PHOTO MANAGER
+================================================
+The existing Supabase project already permits an authorised schedule admin to
+read private gallery thumbnails and full photographs. NO SQL or database change
+is required for this version. No existing photo or membership was modified.
+
+After publishing the complete ZIP contents to the existing GitHub Pages root,
+refresh the schedule app and open More > Fans Gallery > Manage photos.
+- Clear watermarked thumbnails use the signed-in administrator's private Storage
+  session. They load on demand while scrolling, with up to four requests at a time.
+- Tap a thumbnail for a full-screen image, next/previous arrows and a delete button.
+- Select multiple to choose photos, then confirm deletion. Only the selected
+  metadata and matching thumbnail/full/blurred-preview objects are removed.
+- Choose photos to see a local staging preview before uploading. Remove unwanted
+  files, add additional files, or clear the selection. Successful uploads are
+  removed from the queue; failed files remain for retry.
+- The Latest photo button jumps to the last gallery photo.
+- Existing R100 paid memberships, renewal/restore/delete controls and notification
+  workflow remain unchanged. Public visitors still receive blurred previews only.
+
+LIVE PERMISSION CHECK: the signed-in admin role could access all 196 private
+thumbnails and 196 private full images at the time of testing; unauthorised
+visitors could access zero private storage objects. No private image content was
+copied into the ZIP or viewed during this check. A simulated 205-photo UI test
+verified lazy loading, fallback to full-size images for missing thumbs, viewer
+navigation, exact selected-photo deletion, upload staging and private blob cleanup.
+The complete ZIP has versioned assets to refresh installed PWA caches. Test on your
+actual phone once GitHub publishes the updated files.
+
+MASSAGE BY ASH — FANS GALLERY V3 MEMBERSHIP UPDATE
+===================================================
+R100 for 30 days • Renew revoked memberships • Restore access • Delete member
+
+The existing Booking Schedule Supabase project has ALREADY been upgraded and
+verified. Do not run another SQL script or create another project. The included
+FANS-GALLERY-MEMBERSHIP-UPDATE.sql is a copy of the applied migration.
+
+IMPORTANT: Publish the CONTENTS of the main Massage-by-Ash-main folder to the
+existing GitHub Pages publishing root. The current public schedule site already
+showed R100 before this revision, so a displayed R150 label on the installed app
+is likely a cached older version. This package version-bumps the service worker,
+forces fresh HTML/JS/CSS on network requests and adds Check for app updates.
+After publishing, close and reopen the schedule app. If necessary visit
+https://massagebyash.co.za/schedule/?fans=1 in your browser and refresh, then open
+the installed app again. Do not erase all app data or push registrations unless
+necessary.
+
+MORE > FANS GALLERY > MEMBERS
+* Renew R100: selects the member and brings the payment form into view. Verify a
+  NEW R100 received payment and enter its unique bank transaction ID. Revoked or
+  expired membership begins a new 30-day paid period. Active membership extends
+  by another 30 days. A new reusable code is generated.
+* Restore access: for a revoked member whose paid membership has not expired.
+  This restores the remainder of the existing paid period with a replacement
+  code. No payment is recorded and the expiry date stays unchanged.
+* Reset access code: replace the code for an active membership.
+* Revoke: lock gallery access immediately.
+* Delete member: permanently remove membership, invalidate codes and sessions,
+  and dismiss its pending requests. Historic payment receipts/revenue remain
+  for reporting, with the deleted member ID removed. Previously loaded images
+  cannot be remotely erased.
+
+A payment that was already approved must not be counted twice. When a customer
+uses the same recipient reference for another NEW payment, use the distinct
+transaction ID from your bank instead. When reviewing a pending request, the
+app links that request to the approval even if you enter this different bank ID.
+
+LIVE TEST: restore, revoked renewal, duplicate rejection, replacement-code login,
+delete and retained revenue were verified inside a rolled-back transaction.
+No live membership was changed or deleted, and no test payment remained.
+Existing photos and production payment data were preserved.
+The app UI was also tested using simulated data; publish the website and check
+the actual installed app after release. Existing notification functionality stays
+in place; no background notification was triggered by the membership test.
+
+REFERENCE — FANS GALLERY V2
 =================================
 R100 for 30 days • Reusable access code • Request notifications
 
@@ -17,7 +92,7 @@ The live Booking Schedule Supabase project has already been upgraded:
   The existing background Web Push sender is reused via a protected one-time
   dispatch ticket. The new service worker routes Fans Gallery notifications to the
   requests panel. The previous booking notification function was not replaced.
-- Nine existing uploaded images and all current member/payment records were retained.
+- Existing uploaded images and all current member/payment records were retained.
 
 NEXT STEPS — YOUR GITHUB WEBSITE
 --------------------------------

@@ -6,3 +6,52 @@
 .fans-alert-popup strong{color:#e4d1a5}.fans-alert-popup p{margin:8px 0 12px}.fans-admin-actions a.admin-outline{align-content:center;text-align:center;text-decoration:none;flex:1;padding:8px 10px;font-size:.75rem}
 
 .dashboard-tab{position:relative}.dashboard-tab #fansMoreBadge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;font-size:10px;padding:0 4px}
+
+.fans-danger{border-color:#ba625a!important;color:#ffc2b9!important}.fans-danger:hover{background:#5b2925!important;color:#fff!important}.fans-admin-panel [hidden]{display:none!important}.fans-admin-panel .save-message{white-space:normal;overflow-wrap:anywhere}
+
+/* Private photo management. Watermarked blobs are obtained only via the admin's authenticated Storage session. */
+.fans-admin-photos{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fans-admin-photo{display:flex;flex-direction:column;gap:7px;padding:8px;position:relative;overflow:hidden}
+.fans-admin-photo .fans-photo-preview{position:relative;display:grid;place-items:center;background:#101b15;border:1px solid #c2a56c55;border-radius:7px;overflow:hidden;aspect-ratio:3/4;padding:0;width:100%;min-height:0;cursor:pointer}
+.fans-admin-photo .fans-photo-preview img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;display:block;margin:0;pointer-events:none;user-select:none}
+.fans-photo-preview .fans-photo-loading{position:absolute;top:50%;left:50%;width:90%;transform:translate(-50%,-50%);color:#d8e3d9;font-size:.75rem;text-align:center}
+.fans-photo-preview.loaded .fans-photo-loading{display:none}
+.fans-photo-preview[aria-busy="true"]{opacity:.88}
+.fans-admin-photo .fans-photo-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px;min-width:0}
+.fans-admin-photo .fans-photo-heading strong{font-size:.82rem;color:inherit}
+.fans-admin-photo .fans-admin-actions{margin-top:0;gap:4px}
+.fans-admin-photo .fans-admin-actions button{min-height:36px;font-size:.72rem}
+.fans-photo-select{display:flex!important;align-items:center;justify-content:center;gap:4px;font-size:.72rem;padding:3px;border-radius:5px}
+.fans-photo-select input{margin:0!important;width:18px!important;height:18px!important;min-height:0!important;accent-color:#bda36a}
+.fans-admin-photo.selected{outline:2px solid #bda36a;background:#bda36a19}
+.fans-grid-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.fans-grid-toolbar .fans-admin-actions{flex:1;justify-content:flex-end}
+.fans-grid-toolbar .fans-admin-actions button{flex:0 1 auto;min-height:40px}
+.fans-bulk-bar{position:sticky;top:0;background:var(--paper,#f3f5f1);padding:10px;border:1px solid #bca26a77;border-radius:8px;z-index:12;align-items:center;margin-bottom:10px}
+.fans-bulk-bar strong{flex:1;font-size:.85rem}
+.fans-bulk-bar button{flex:0 1 auto}
+.fans-upload-queue{border:1px solid #bca26a55;border-radius:10px;padding:10px;margin:10px 0}
+.fans-upload-header{justify-content:space-between;align-items:center;margin-bottom:8px}
+.fans-upload-header button{flex:0 1 auto}
+.fans-upload-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;max-height:46vh;overflow:auto}
+.fans-upload-tile{border:1px solid #bca26a55;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fans-upload-tile img{width:100%;aspect-ratio:1;object-fit:contain;background:#18231c;border-radius:4px;display:block}
+.fans-upload-tile span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem}
+.fans-upload-tile button{padding:5px;min-height:32px;font-size:.72rem}
+.fans-admin-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#090c0a;color:#f7f5ee;overflow:hidden}
+.fans-admin-viewer:not([open]){display:none}
+.fans-admin-viewer::backdrop{background:#080b08e8}
+.fans-viewer-inner{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+.fans-viewer-header,.fans-viewer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#15251d;color:#f7f5ee;flex:none}
+.fans-viewer-header strong{font-size:14px;color:#e5d4ac}
+.fans-viewer-close,.fans-viewer-arrow,.fans-viewer-action{border:1px solid #bda36a88;border-radius:8px;color:#f7f5ee;background:#22382a;cursor:pointer;font-size:14px;min-height:42px;min-width:42px;padding:8px 14px}
+.fans-viewer-close{font-size:28px;line-height:1;padding:0}
+.fans-viewer-stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:#080b09}
+.fans-viewer-stage img{width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;min-height:0;min-width:0}
+.fans-viewer-stage p{position:absolute;max-width:75%;text-align:center;font-size:14px;color:#dcdbc9;padding:12px;background:#101b15; border-radius:8px}
+.fans-viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;font-size:30px;padding:0;min-width:46px;min-height:46px;background:#18291fd9}
+.fans-viewer-prev{left:10px}.fans-viewer-next{right:10px}
+.fans-viewer-delete{border-color:#c46f66;color:#ffcec7;background:#4d2624}
+.fans-viewer-arrow:disabled,.fans-viewer-action:disabled{opacity:.4;cursor:default}
+.fans-admin-viewer [hidden],.fans-admin-panel [hidden]{display:none!important}
+@media(max-width:520px){.fans-admin-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fans-admin-photo{padding:6px}.fans-admin-photo .fans-admin-actions button{min-height:35px;padding:4px 6px}.fans-viewer-footer{padding:10px}.fans-viewer-action{flex:1;padding:8px;font-size:13px}.fans-viewer-arrow{min-width:40px;min-height:44px}}
