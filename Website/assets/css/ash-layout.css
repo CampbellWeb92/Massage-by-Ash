@@ -1439,3 +1439,64 @@
   #backToTop { width: 24px; height: 44px }
   .footer-inner { gap: 12px }
 }
+
+/* Consistent spacing between public homepage sections. */
+.public-site {
+  --section-gap: clamp(24px, 3vw, 48px);
+  --section-inset: clamp(24px, 3vw, 44px);
+}
+.public-site #hero + #philosophy,
+.public-site #hero + #main-content { margin-top: var(--section-gap); }
+.public-site #hero + #philosophy { padding-top: 0; }
+.public-site #philosophy,
+.public-site #rates-and-services,
+.public-site #before-you-book,
+.public-site #services-not-offered { padding-block: 0; }
+.public-site #philosophy + #before-you-book,
+.public-site #before-you-book + #main-content,
+.public-site #main-content > .section + .section,
+.public-site #main-content > .section + .guest-info,
+.public-site #main-content > .guest-info + .section { margin-top: var(--section-gap); }
+.public-site .guest-info { margin-bottom: 0; }
+.public-site .visit-section,
+.public-site #booking,
+.public-site #faq,
+.public-site #gallery-showcase { padding-block: var(--section-inset); }
+.public-site .section-heading-block { margin-bottom: clamp(18px, 2.2vw, 32px); }
+.public-site #before-you-book .spread .section-heading-block { padding-top: 0; }
+@media (max-width: 900px) {
+  .public-site .guest-info { row-gap: var(--section-gap); }
+  .public-site .guest-info #before-you-book { padding-top: 0; }
+}
+
+/* Centre the boundaries panel independently of adjacent content. */
+.public-site .guest-info:has(> #services-not-offered:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.public-site .guest-info > #services-not-offered {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  justify-self: center;
+}
+.public-site .guest-info #services-not-offered .title-group,
+.public-site .guest-info #services-not-offered .section-title {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-inline: auto;
+}
+.public-site .guest-info #services-not-offered .eyebrow {
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+.public-site .guest-info #services-not-offered .list {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+.public-site .guest-info > #before-you-book { grid-column: 1 / -1; }
+.public-site .guest-info:has(> #before-you-book) { grid-template-columns: minmax(0, 1fr); }
