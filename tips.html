@@ -12,10 +12,16 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/legal.css?v=20261223matte">
-  <link rel="stylesheet" href="assets/css/ash-layout.css?v=4">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=10">
 
   <style>
-    .glitter { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+    /* Keep the sparkles visible in the spaces around the text. */
+    .glitter { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; opacity: .7; }
+    .legal-header, .legal-main, .legal-footer { position: relative; z-index: 1; }
+    .eyebrow, .legal-main h1, .legal-main p, .appreciation, .legal-footer {
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
     .sparkle { position: absolute; width: 3px; height: 3px; background: #c4a46d; border-radius: 50%; box-shadow: 0 0 8px #c4a46d; animation: twinkle 4s infinite alternate; }
     @keyframes twinkle { 0%, 100% { opacity: .1; transform: scale(.5); } 50% { opacity: .8; transform: scale(1.2); } }
     .tips-card { text-align: center; }

@@ -520,7 +520,7 @@
   .hero .hero-tagline { gap: 3px }
 }
 
-/* Four photo cards across a wide display, two on a phone. */
+/* Four cards on wide screens, two on tablets and one per row on phones. */
 #rates-and-services { padding-block: clamp(32px,2.95vw,49px) var(--section-space) }
 #rates-and-services .section-heading-block { margin-bottom: clamp(22px,1.95vw,30px) }
 #rates-and-services .eyebrow { margin-bottom: 8px }
@@ -651,36 +651,26 @@
   #rates-and-services .eyebrow { font-size: .61rem; letter-spacing: .19em; margin-bottom: 6px }
   #rates-and-services .section-title { font-size: clamp(1.72rem,7.8vw,2.55rem); margin-bottom: 6px }
   #rates-and-services .section-intro { font-size: clamp(.766rem,3.23vw,.88rem); line-height: 1.55; padding-inline: 8px }
-  .service-card {
-    --photo-height: clamp(150px,42vw,233px);
-    --inset: clamp(10px,3vw,17px);
-    border-radius: 13px;
-  }
-  .service-image img { height: calc(var(--photo-height) + 16px); object-position: 50% 50% }
-  .service-image::after {
-    background: linear-gradient(transparent 3%,rgba(3,20,15,.1) calc(var(--photo-height) - 85px),rgba(3,20,15,.85) calc(var(--photo-height) - 34px),rgb(3,27,20) calc(var(--photo-height) + 15px));
-  }
-  .service-image .badge { inset: 9px auto auto 9px; font-size: .53rem; padding: 4px 9px }
-  .service-content { margin-top: calc(var(--photo-height) - 57px); padding-bottom: 11px }
-  .service-card:nth-child(even) .price-item, .service-card:nth-child(even) .addon-row { padding-right: max(0px, 29px - var(--gutter) - var(--inset)) }
-  .service-content h3 { font-size: clamp(1.22rem,5.53vw,1.6rem); line-height: 1.06; margin-bottom: 7px }
-  .service-content .sub { font-size: clamp(.705rem,2.96vw,.82rem); min-height: 3.04em; margin-bottom: 11px }
-  .service-card:nth-child(n+3) .sub { min-height: 4.56em }
-  .price-item, .addon-row { min-height: 62px; grid-template-columns: 1fr auto; gap: 2px; padding-block: 8px }
-  .price-amount, .addon-row strong { font-size: 1.288rem; justify-self: start }
-  .price-duration { font-size: .723rem }
-  .book-cue { grid-column: 2; grid-row: 1/3; font-size: .7rem }
-  .price-item[aria-disabled] { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; padding-block: 6px; gap: 1px }
-  .price-item[aria-disabled] > * { grid-area: auto; justify-self: start }
-  .price-item[aria-disabled] .price-amount { font-size: .72rem }
-  .price-item[aria-disabled] .book-cue { font-size: .645rem }
-  .extra-note { font-size: .685rem; line-height: 1.54; margin-top: 5px }
 }
-@media (max-width:369px) {
-  .service-card { --inset: 9px }
-  .price-duration { font-size: .69rem }
-  .price-amount, .addon-row strong { font-size: 1.205rem }
-  .book-cue { font-size: .65rem }
+@media (max-width: 768px), (max-width: 950px) and (max-height: 520px) and (pointer: coarse) {
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+    gap: clamp(16px, 4.8vw, 24px);
+  }
+  .service-card {
+    --photo-height: clamp(185px, 56vw, 300px);
+    --inset: clamp(16px, 5vw, 26px);
+  }
+  .service-content { margin-top: calc(var(--photo-height) - 46px) }
+  .service-content h3 { min-height: 0; font-size: clamp(1.6rem, 7.4vw, 2.1rem) }
+  .service-content .sub { margin-bottom: 14px }
+  .service-option-link {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(6px, 2vw, 14px);
+  }
+  .price-duration { font-size: .84rem; white-space: normal }
+  .service-option-link .book-cue, .extra-note { font-size: .8rem }
 }
 /* Service boundaries */
 #services-not-offered { padding-block: 0 }
@@ -700,7 +690,7 @@
   background: #171312;
   border-color: transparent;
 }
-.danger-text { color: #f2aaa4 }
+.danger-text { color: var(--danger) }
 .list {
   display: block;
   column-count: 2;
@@ -974,7 +964,6 @@
 }
 .field .calendar-date-value { font-size: .9rem; letter-spacing: 0 }
 .field-help { font-size: .76rem; line-height: 1.5; color: var(--muted) }
-.field-help.field-error { color: #ffaaa2 }
 .choice-pill, .time-choice, .booking-service-choice { border-radius: 10px; font-size: .85rem }
 .choice-pill { padding-inline: 8px }
 .booking-service-choice { padding: 13px; column-gap: 10px; grid-template-columns: minmax(0, 1fr) auto }

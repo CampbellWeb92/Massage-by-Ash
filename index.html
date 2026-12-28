@@ -19,8 +19,8 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="preload" as="script" href="assets/js/age-gate.js?v=1">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261223matte">
-  <link rel="stylesheet" href="assets/css/ash-layout.css?v=9-refined">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261229">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=10">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Massage by Ash | Private Appointments in Parkmore">
@@ -137,6 +137,19 @@
         display: none !important;
       }
     }
+    
+  /* Desktop section spacing */
+  .public-site {
+    --section-gap: 80px;
+  }
+
+  /* Mobile section spacing */
+  @media (max-width: 768px) {
+    .public-site {
+      --section-gap: 48px;
+    }
+  }
+
   </style>
 </head>
 <body class="public-site">
@@ -295,15 +308,15 @@
                 <li>A R500 deposit via instant EFT or PayShap is required for all new clients to secure a booking.<br>The outstanding balance is paid in person.<br><b>Please confirm correct payment details before making a payment.</b></li>
                 </ul>
 
-<p style="color: #e05252;">
+<p class="danger">
     The deposit is non-refundable. If you cancel, your appointment can be moved to the next suitable available slot.
 </p>
 
-<p style="color: #4caf50;">
+<p class="success">
     If I need to cancel, your deposit will be refunded in full via PayShap after your refund details are received.
 </p>
 
-<p style="color: #e05252;">
+<p class="danger">
     Appointments may be cancelled without refund if you are disrespectful, disregard the stated rules and boundaries, or provide false booking information.
 </p>
 
