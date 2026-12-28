@@ -88,7 +88,7 @@ async function process(file,index){
     const {error}=await db.from('mba_fans_photos').insert({id,sort_order:index});if(error)throw error;
   }catch(e){await Promise.allSettled([db.storage.from(PRIVATE).remove(['full/'+id+'.webp','thumb/'+id+'.webp']),db.storage.from(PREVIEW).remove([id+'.webp'])]);throw e;}
 }
-$('fansPaymentForm').onsubmit=e=>{e.preventDefault();try{const p=phone($('fansMemberPhone').value),n=$('fansMemberName').value.trim(),r=$('fansPaymentRef').value.trim();if(!confirm('Confirm that you have verified receipt of R150 in your bank account?'))return;issue(p,n,'approve',r);}catch(e){msg(err(e));}};
+$('fansPaymentForm').onsubmit=e=>{e.preventDefault();try{const p=phone($('fansMemberPhone').value),n=$('fansMemberName').value.trim(),r=$('fansPaymentRef').value.trim();if(!confirm('Confirm that you have verified receipt of R100 in your bank account?'))return;issue(p,n,'approve',r);}catch(e){msg(err(e));}};
 $('fansUploadForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const files=Array.from($('fansFiles').files);if(!files.length)return;busy=true;let done=0;const errors=[];
   try{await admin();const max=photos.reduce((n,p)=>Math.max(n,p.sort_order),-1);for(const f of files){msg('Watermarking and uploading '+(done+errors.length+1)+' / '+files.length+'…');try{await process(f,max+1+done);done++;}catch(e){errors.push(f.name+': '+err(e));}}$('fansFiles').value='';await refresh();msg('Uploaded '+done+' of '+files.length+'. '+(errors.length?'Failed: '+errors.join('; '):'All photos watermarked.'));
   }catch(e){msg(err(e));}finally{busy=false;}
