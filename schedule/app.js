@@ -1164,7 +1164,7 @@ qsa('.sticker-choice').forEach(btn=>btn.addEventListener('click',()=>{
 $('viewHistoryBtn')?.addEventListener('click',()=>activateAdminTab('history'));
 $('backToSettingsBtn')?.addEventListener('click',()=>activateAdminTab('settings'));
 function activateAdminTab(tabName,{scroll=true}={}){
-  const subpage=['location','notifications','history','bookings','totals'].includes(tabName);
+  const subpage=['location','notifications','history','bookings','totals','fans'].includes(tabName);
   const activeTab=subpage?'settings':tabName;
   qsa('[data-admin-tab]').forEach(button=>{
     const active=button.dataset.adminTab===activeTab;
@@ -1187,6 +1187,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
   if(tabName==='totals')renderBookingTotals();
   if(tabName==='location')renderAdmin();
   if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
+  if(tabName==='fans')window.FansAdmin?.refresh();
   Studio.tab(tabName);
   if(scroll)window.requestAnimationFrame(()=>{
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');

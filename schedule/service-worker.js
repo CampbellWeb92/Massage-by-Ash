@@ -1,10 +1,12 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261223counts";
+const CACHE_NAME = "massage-by-ash-schedule-20261228fans";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./studio.js?v=3",
+  "./fans-admin.js?v=1",
+  "./fans-admin.css?v=1",
   "./styles.css?v=20261223counts",
-  "./app.js?v=20261223counts",
+  "./app.js?v=20261228fans",
   "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261223brand",
   "./images/app-icon-192.png",
