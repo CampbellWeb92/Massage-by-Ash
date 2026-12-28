@@ -1,12 +1,12 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261228fans";
+const CACHE_NAME = "massage-by-ash-schedule-20261228fans-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./studio.js?v=3",
-  "./fans-admin.js?v=1",
-  "./fans-admin.css?v=1",
+  "./fans-admin.js?v=2",
+  "./fans-admin.css?v=2",
   "./styles.css?v=20261223counts",
-  "./app.js?v=20261228fans",
+  "./app.js?v=20261228fansv2",
   "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261223brand",
   "./images/app-icon-192.png",
@@ -69,6 +69,11 @@ self.addEventListener("push", event => {
   try { payload = event.data?.json() || {}; } catch (_) {}
   const isTest = !payload.appointmentId && /test/i.test(String(payload.title || ""));
   const appointmentId = payload.appointmentId || payload.data?.appointmentId || null;
+  if(payload.category==="fans"){
+    const icon=new URL("images/app-icon-192.png",self.registration.scope).href;
+    event.waitUntil(self.registration.showNotification("Massage by Ash — Fans Gallery",{body:payload.body||"A gallery request is waiting. Open the app for details.",icon,badge:icon,tag:"mba-fans-request",data:{fans:true}}));
+    return;
+  }
   if(payload.category && !["visit","daily"].includes(payload.category))return;
   if(payload.category){
     event.waitUntil(Promise.all([self.registration.showNotification('Massage by Ash • Schedule',{body:payload.body,tag:payload.category,data:{reminder:true}}),self.clients.matchAll({type:'window'}).then(cs=>cs.forEach(c=>c.postMessage({type:'ASH_ALERT',category:payload.category})))]));return;
@@ -90,6 +95,12 @@ self.addEventListener("notificationclick", event => {
   event.notification.close();
   const appointmentId = event.notification.data?.appointmentId || null;
   const scope = new URL(self.registration.scope);
+  if(event.notification.data?.fans){
+    event.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(async clients=>{
+      for(const client of clients){const url=new URL(client.url);if(url.origin===scope.origin&&url.pathname.startsWith(scope.pathname)&&"focus" in client){await client.focus();client.postMessage({type:"OPEN_FANS_REQUESTS"});return;}}
+      return self.clients.openWindow(new URL("./?fans=1",scope).href);
+    }));return;
+  }
   if(event.notification.data?.reminder){event.waitUntil(self.clients.openWindow(new URL("./?alerts=1",scope).href));return;}
   const target = new URL("./?pending=1", scope);
   if (appointmentId) target.searchParams.set("appointment", appointmentId);

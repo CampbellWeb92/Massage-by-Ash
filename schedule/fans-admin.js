@@ -3,7 +3,7 @@ window.FansAdmin=(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const PREVIEW='mba-fans-preview',PRIVATE='mba-fans-private';
-let photos=[],members=[],payments=[],busy=false,loadEpoch=0;
+let photos=[],members=[],payments=[],requests=[],busy=false,loadEpoch=0,alertChannel=null,alertTimer=null,requestLoading=false,alertsEpoch=0,seenRequests=new Set(),popupTimer=null;
 const fmt=(v)=>new Date(v).toLocaleString('en-ZA',{timeZone:'Africa/Johannesburg'});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const button=(text,fn)=>{const b=el('button',text,'admin-outline');b.type='button';b.onclick=fn;return b;};
@@ -19,7 +19,7 @@ function memberList(){
     const box=el('article',null,'fans-admin-card');const active=!m.revoked&&Date.parse(m.expires_at)>Date.now();box.append(el('strong',m.name+' · +'+m.phone),el('p',(m.revoked?'Revoked':active?'Active':'Expired')+' · Until '+fmt(m.expires_at)));
     const controls=el('div',null,'fans-admin-actions');
     controls.append(button('Renew payment',()=>{$('fansMemberName').value=m.name;$('fansMemberPhone').value='+'+m.phone;$('fansPaymentRef').value='';$('fansPaymentRef').focus();}));
-    if(active)controls.append(button('Reset access code',()=>{if(confirm('Issue a new code and lock the previous browser session?'))issue(m.phone,m.name,'reset','');}),button('Revoke',()=>{if(confirm('Revoke this member’s gallery access?'))issue(m.phone,m.name,'revoke','');}));
+    if(active)controls.append(button('Reset access code',()=>{if(confirm('Issue a replacement code and lock all previous browser sessions?'))issue(m.phone,m.name,'reset','');}),button('Revoke',()=>{if(confirm('Revoke this member’s gallery access?'))issue(m.phone,m.name,'revoke','');}));
     box.append(controls);list.append(box);
   });
   if(!list.children.length)list.append(el('p','No matching members.','admin-help'));
@@ -41,7 +41,7 @@ function renderPhotos(){
   });
 }
 async function refresh(){
-  const epoch=++loadEpoch;try{await admin();msg('Loading gallery…');const [m,p,g]=await Promise.all([all('mba_fans_members','id,name,phone,expires_at,revoked','created_at',false),all('mba_fans_payments','id,amount,paid_at','paid_at',false),all('mba_fans_photos','id,sort_order,created_at','sort_order')]);if(epoch!==loadEpoch)return;members=m;payments=p;photos=g.sort((a,b)=>a.sort_order-b.sort_order||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));memberList();renderPhotos();msg('Gallery up to date.');}catch(e){if(epoch===loadEpoch)msg('Gallery setup or access error: '+err(e));}
+  const epoch=++loadEpoch;try{await admin();msg('Loading gallery…');const [m,p,g]=await Promise.all([all('mba_fans_members','id,name,phone,expires_at,revoked','created_at',false),all('mba_fans_payments','id,amount,paid_at','paid_at',false),all('mba_fans_photos','id,sort_order,created_at','sort_order')]);if(epoch!==loadEpoch)return;members=m;payments=p;photos=g.sort((a,b)=>a.sort_order-b.sort_order||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id));memberList();renderPhotos();await loadRequests(false);msg('Gallery up to date.');}catch(e){if(epoch===loadEpoch)msg('Gallery setup or access error: '+err(e));}
 }
 async function issue(p,n,action,ref){
   if(busy)return;busy=true;
@@ -49,8 +49,8 @@ async function issue(p,n,action,ref){
     await admin();
     if(data.code){
       const code=data.code;
-      const text='Hello '+data.name+', your Massage by Ash Fans Gallery access is active until '+fmt(data.expires_at)+' (SA time).\nYour one-time access code: '+code+'\nEnter your WhatsApp number and code at https://massagebyash.co.za/fans.html\nUse this code within 24 hours. It works once; keep this browser signed in. If you need help, WhatsApp 079 556 7346.';
-      $('fansCode').textContent=code;$('fansSendCode').href='https://wa.me/'+data.phone+'?text='+encodeURIComponent(text);$('fansCodeBox').hidden=false;$('fansCodeExpiry').textContent='Code expires '+fmt(data.code_expires_at)+' (SA time). Send now via WhatsApp; the code cannot be retrieved again.';
+      const text='Hello '+data.name+', your Massage by Ash Fans Gallery access is active until '+fmt(data.expires_at)+' (SA time).\nYour reusable access code: '+code+'\nEnter your WhatsApp number and code at https://massagebyash.co.za/fans.html\nUse the same code each time you sign in until your membership expires. If you need help, WhatsApp 079 556 7346.';
+      $('fansCode').textContent=code;$('fansSendCode').href='https://wa.me/'+data.phone+'?text='+encodeURIComponent(text);$('fansCodeBox').hidden=false;$('fansCodeExpiry').textContent='Code valid until '+fmt(data.code_expires_at)+' (SA time). Reusable while membership is active. Send via WhatsApp.';
     }else clearCode();
     $('fansPaymentRef').value='';await refresh();msg(action==='revoke'?'Access revoked.':'Saved. '+(data.code?'Send the code via WhatsApp now.':''));
   }catch(e){msg('Could not complete action: '+err(e));}finally{busy=false;}
@@ -67,6 +67,51 @@ async function removePhoto(p){
   if(busy||!confirm('Permanently delete this photograph from the gallery?'))return;busy=true;
   try{await admin();const {error}=await db.from('mba_fans_photos').delete().eq('id',p.id);if(error)throw error;const a=await db.storage.from(PRIVATE).remove(['full/'+p.id+'.webp','thumb/'+p.id+'.webp']);const b=await db.storage.from(PREVIEW).remove([p.id+'.webp']);await refresh();if(a.error||b.error)msg('Photo removed from gallery; storage cleanup failed. Delete leftover files in Supabase.');}catch(e){msg('Delete failed: '+err(e));}finally{busy=false;}
 }
+
+function showRequestAlert(rows){
+  if(!rows.length)return;
+  const popup=$('fansAlertPopup');if(!popup)return;
+  $('fansAlertDetails').textContent=rows.length===1?(rows[0].kind==='recovery'?'A code-recovery request is waiting.':'A new R100 payment request is waiting.'):rows.length+' gallery requests are waiting.';
+  popup.classList.remove('hidden');clearTimeout(popupTimer);popupTimer=setTimeout(()=>popup.classList.add('hidden'),20000);
+  if(bookingAlertsEnabled){playBookingAlertSound().catch(()=>{});if(navigator.vibrate)navigator.vibrate([160,70,160]);}
+}
+function renderRequests(){
+  const list=$('fansRequests');if(!list)return;list.replaceChildren();const pending=requests.filter(r=>r.status==='pending');
+  $('fansPendingCount').textContent='('+pending.length+' pending)';
+  for(const id of ['fansBadge','fansMoreBadge']){const badge=$(id);badge.textContent=String(pending.length);badge.classList.toggle('hidden',!pending.length);}
+  if(!pending.length){list.append(el('p','No pending gallery requests.','admin-help'));return;}
+  for(const r of pending){
+    const box=el('article',null,'fans-admin-card');box.append(el('strong',(r.kind==='payment'?'Payment request · R100':'Access-code recovery')+' — '+r.name),el('p','+'+r.phone+' · '+fmt(r.created_at)));
+    if(r.kind==='payment')box.append(el('p',r.method+' · Reference: '+r.reference));
+    const buttons=el('div',null,'fans-admin-actions');
+    const contact=el('a','WhatsApp customer','admin-outline');contact.href='https://wa.me/'+r.phone;contact.target='_blank';contact.rel='noopener';buttons.append(contact);
+    if(r.kind==='payment')buttons.append(button('Review payment',()=>{$('fansMemberName').value=r.name;$('fansMemberPhone').value='+'+r.phone;$('fansPaymentRef').value=r.reference;$('fansPaymentForm').scrollIntoView({behavior:'smooth',block:'center'});$('fansPaymentRef').focus();}));
+    else buttons.append(button('Reset code',()=>{if(confirm('Have you verified the customer’s identity and original WhatsApp number? This replaces their existing code.'))issue(r.phone,r.name,'reset','');}));
+    buttons.append(button('Dismiss request',async()=>{if(!confirm('Dismiss this request without changing the membership?'))return;try{await admin();const{error}=await db.from('mba_fans_requests').update({status:'dismissed',resolved_at:new Date().toISOString()}).eq('id',r.id).eq('status','pending');if(error)throw error;await loadRequests(false);}catch(e){msg('Could not dismiss: '+err(e));}}));
+    box.append(buttons);list.append(box);
+  }
+}
+async function loadRequests(notify=true){
+  if(requestLoading)return;requestLoading=true;const epoch=alertsEpoch;
+  try{await admin();const data=await all('mba_fans_requests','id,kind,name,phone,method,reference,status,created_at','created_at',false);
+    if(epoch!==alertsEpoch)return;requests=data;renderRequests();
+    const fresh=data.filter(r=>r.status==='pending'&&!seenRequests.has(r.id));if(notify&&fresh.length)showRequestAlert(fresh);
+    if(notify)for(const r of data)seenRequests.add(r.id);
+  }catch(e){if(epoch===alertsEpoch&&$('fansRequests'))$('fansRequests').textContent='Unable to load gallery requests. '+err(e);}
+  finally{requestLoading=false;}
+}
+function stopAlerts(){
+  alertsEpoch++;clearInterval(alertTimer);alertTimer=null;if(alertChannel&&db)db.removeChannel(alertChannel);alertChannel=null;seenRequests.clear();requests=[];clearTimeout(popupTimer);$('fansAlertPopup')?.classList.add('hidden');$('fansBadge')?.classList.add('hidden');$('fansMoreBadge')?.classList.add('hidden');$('fansRequests')?.replaceChildren();
+}
+async function startAlerts(){
+  if(alertTimer)return;await loadRequests(true);
+  if(alertTimer||!(await currentUser()))return;
+  alertChannel=db.channel('mba-fans-requests-live').on('postgres_changes',{event:'*',schema:'public',table:'mba_fans_requests'},()=>loadRequests(true)).subscribe();
+  alertTimer=setInterval(()=>loadRequests(true),20000);
+}
+$('fansViewAlert').onclick=()=>{ $('fansAlertPopup').classList.add('hidden');activateAdminTab('fans');setTimeout(()=>$('fansRequestsAnchor').scrollIntoView({behavior:'smooth',block:'start'}),100);};
+$('fansDismissAlert').onclick=()=>$('fansAlertPopup').classList.add('hidden');
+
 const logo=new Image();logo.src='../logo.webp';
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function scaled(source,max){const factor=Math.min(1,max/Math.max(source.width,source.height));const c=canvas(Math.max(1,Math.round(source.width*factor)),Math.max(1,Math.round(source.height*factor)));const ctx=c.getContext('2d');ctx.fillStyle='#151510';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(source,0,0,c.width,c.height);return c;}
@@ -95,7 +140,7 @@ $('fansUploadForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const f
 };
 $('fansRefresh').onclick=refresh;$('fansMemberFilter').onchange=memberList;$('fansMemberSearch').oninput=memberList;$('fansRevenueYear').onchange=memberList;$('fansRevenueMonth').onchange=memberList;$('fansCopyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('fansCode').textContent);msg('Access code copied.');}catch{msg('Select and copy the access code manually.');}};
 $('fansHideCode').onclick=clearCode;
-$('logoutBtn')?.addEventListener('click',()=>{loadEpoch++;clearCode();members=[];payments=[];photos=[];$('fansMembers').replaceChildren();$('fansPhotoList').replaceChildren();$('fansMemberName').value='';$('fansMemberPhone').value='';$('fansPaymentRef').value='';$('fansMemberSearch').value='';$('fansFiles').value='';});
+$('logoutBtn')?.addEventListener('click',()=>{loadEpoch++;stopAlerts();clearCode();members=[];payments=[];photos=[];$('fansMembers').replaceChildren();$('fansPhotoList').replaceChildren();$('fansMemberName').value='';$('fansMemberPhone').value='';$('fansPaymentRef').value='';$('fansMemberSearch').value='';$('fansFiles').value='';});
 const now=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit'}).formatToParts(now);$('fansRevenueYear').value=parts.find(x=>x.type==='year').value;$('fansRevenueMonth').value=parts.find(x=>x.type==='month').value;
-return {refresh,clearCode};
+return {refresh,clearCode,startAlerts,stopAlerts,loadRequests};
 })();

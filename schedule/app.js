@@ -639,6 +639,7 @@ $('dismissBookingAlertBtn')?.addEventListener('click',dismissBookingAlert);
 $('viewBookingAlertBtn')?.addEventListener('click',()=>openPendingBookings(currentAlertAppointmentId));
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type==='OPEN_PENDING_BOOKINGS') openPendingBookings(event.data.appointmentId||null);
+  if(event.data?.type==='OPEN_FANS_REQUESTS') openFansRequests();
 });
 
 document.addEventListener('pointerdown',async function primeBookingAudio(){
@@ -675,11 +676,19 @@ function subscribeAdminRealtime() {
   const historyChannel=db.channel('admin-history-live').on('postgres_changes',{event:'*',schema:'public',table:'schedule_audit'},async()=>{await loadHistory();renderHistory();}).subscribe();
   realtimeChannels.push(appointmentsChannel,historyChannel);
 }
+async function openFansRequests(){
+  const user=await currentUser();if(!user||!await isAuthorizedAdmin(user)){
+    const url=new URL(location.href);url.searchParams.set('fans','1');history.replaceState({},'',url);openModal('loginModal');return;
+  }
+  if($('adminModal')?.classList.contains('hidden'))await openAdmin();
+  activateAdminTab('fans');
+}
 async function openAdmin() {
   adminViewDate=startOfMonth(parseISODate(adminSelectedDate));
   subscribeAdminRealtime();
-  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); activateAdminTab(new URLSearchParams(location.search).has('alerts')?'notifications':'home');
-  if(new URLSearchParams(location.search).has('alerts'))window.history.replaceState({},'',location.pathname); refreshBackgroundPushStatus();
+  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); activateAdminTab(new URLSearchParams(location.search).has('fans')?'fans':new URLSearchParams(location.search).has('alerts')?'notifications':'home');
+  window.FansAdmin?.startAlerts().catch(console.error);
+  if(new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans'))window.history.replaceState({},'',location.pathname); refreshBackgroundPushStatus();
 }
 async function loadAdminDraft() {
   const src=getDayData(adminSelectedDate);
@@ -1231,7 +1240,7 @@ async function init(){
     if(existingAdmin){
       if(!pendingAlertOpenRequested)await openAdmin();
     }
-    if(!existingAdmin&&new URLSearchParams(location.search).has('alerts'))openModal('loginModal');
+    if(!existingAdmin&&(new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans')))openModal('loginModal');
     if(pendingAlertOpenRequested){
       if(existingAdmin){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
       else openModal('loginModal');

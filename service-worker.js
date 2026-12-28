@@ -1,4 +1,4 @@
-const CACHE_NAME = "massage-by-ash-root-20261228fans";
+const CACHE_NAME = "massage-by-ash-root-20261228fans-v2";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -9,8 +9,8 @@ const STATIC_ASSETS = [
   "./assets/css/ash-layout.css?v=9-refined",
   "./logo.webp",
   "./fans.html",
-  "./assets/css/fans.css?v=1",
-  "./assets/js/fans.js?v=1",
+  "./assets/css/fans.css?v=2",
+  "./assets/js/fans.js?v=2",
   "./hero-desktop.webp",
   "./hero-mobile.webp",
   "./assets/fonts/CormorantGaramond_400Regular.woff",

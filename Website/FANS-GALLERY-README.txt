@@ -1,101 +1,93 @@
-MASSAGE BY ASH — EXCLUSIVE FANS GALLERY
-=====================================
+MASSAGE BY ASH — FANS GALLERY V2
+=================================
+R100 for 30 days • Reusable access code • Request notifications
 
-This package preserves the original website and schedule app and adds:
-- fans.html (both website copies), including the menu link and link below the public gallery.
-- More > Fans Gallery in the existing schedule app.
-- R150 for 30 days of access. A renewal before expiry extends the current expiry by 30 days.
-- Instant EFT / PayShap payment instructions and WhatsApp-only proof and code recovery.
-- Private full-size WebP images and thumbnails, irreversibly blurred public previews.
-- Multi-image upload with a permanent Massage by Ash text watermark and the existing logo.
-- Member expiry, one-time code reset, revocation, photo ordering/deletion and revenue by month/year.
+WHAT CHANGED
+-------------
+The live Booking Schedule Supabase project has already been upgraded:
+- Current price R100. Existing R150 payment history and paid memberships are preserved.
+- An unredeemed existing code now works until the paid membership expiry. A code can
+  be reused after logout, a browser restart or on another device. A maximum of five
+  browser sessions per membership can remain active at once.
+- A new protected Edge Function (mba-fans-access) checks the code on the server;
+  the gallery no longer requires anonymous Auth sign-ins. Private thumbnails and
+  full photographs are checked on every image request.
+- Payment requests and code recovery requests appear in More > Fans Gallery.
+  The app shows a pending count, an in-app alert, and uses the existing sound setting.
+  The existing background Web Push sender is reused via a protected one-time
+  dispatch ticket. The new service worker routes Fans Gallery notifications to the
+  requests panel. The previous booking notification function was not replaced.
+- Nine existing uploaded images and all current member/payment records were retained.
 
-IMPORTANT: No actual exclusive photos were supplied, so the collection is initially empty.
-Do not place the exclusive original files in GitHub, the public website folders, or the
-public preview bucket. Upload via the schedule app only. Keep your private original photos
-offline in a secure backup. The processed images are resized to a maximum 1600 pixels.
+NEXT STEPS — YOUR GITHUB WEBSITE
+--------------------------------
+1. Back up your current files. Upload the CONTENTS of the main Massage-by-Ash-main
+   folder to the existing GitHub Pages publishing root. Keep your existing CNAME.
+   The older Website subfolder is also updated but the main root version includes
+   the schedule app.
+2. Wait for GitHub Pages to republish; open https://massagebyash.co.za/fans.html and
+   refresh it. Open the schedule app at https://massagebyash.co.za/schedule/ and
+   refresh it. If an earlier version persists, close the app, reopen it, and reload.
+3. You do NOT need to run SQL again for the existing Booking Schedule project.
+   The included FANS-GALLERY-UPDATE.sql is the additive migration already applied.
+   FANS-GALLERY-SETUP.sql is a complete setup for recreating the gallery in an
+   existing schedule project if ever needed. The Edge Function source is supplied
+   under supabase/functions/mba-fans-access/index.ts, without any private credentials.
+4. Check More > Fans Gallery for the R100 label and payment/forgot-code requests.
+   In More > Notifications, verify Background Push is registered and functioning.
+   In-app requests work while signed in even if device push is unavailable.
+   Use your existing app notification permission and sound settings; closed-app
+   notifications depend on your device registration, permissions and push service.
+5. Try the existing membership's WhatsApp number and original 24-character code.
+   If the original code was previously consumed/reset, select Reset access code
+   for that member and send the replacement via WhatsApp. This does NOT require
+   another payment or extend the membership. The new code works throughout the
+   remaining paid period. Keep the old code private.
 
-SETUP — use the CURRENT SUPABASE project, not a new one
------------------------------------------------------
-1. Back up the current GitHub files and Supabase database.
-2. Open your EXISTING Supabase project (the project already configured in the schedule app).
-   Open SQL Editor > New query. Paste the entire FANS-GALLERY-SETUP.sql and Run.
-   This is additive: it creates mba_fans_* tables, functions and two storage buckets.
-   It uses public.is_schedule_admin(), which must already exist from your schedule setup.
-   Do not re-run the old schedule setup or delete existing booking tables.
-3. Review all live database policies and functions BEFORE turning on anonymous sign-ins.
-   Anonymous users have the authenticated database role; the included schedule SQL
-   uses administrator checks for sensitive booking data but live policies may differ.
-   In SQL Editor, inspect:
-     select schemaname,tablename,policyname,roles,cmd,qual,with_check
-     from pg_policies where schemaname in ('public','storage') order by 1,2,3;
-   Confirm no other authenticated-only rules expose sensitive records.
-4. Supabase Authentication > Sign In / Providers > enable Anonymous sign-ins.
-   No email or SMS provider is required for this flow. Set a conservative anonymous
-   signup rate limit and review Auth abuse prevention. For a public launch,
-   configure CAPTCHA/Turnstile if needed and integrate its token into signInAnonymously;
-   the included build does not set up a CAPTCHA provider.
-   Do not enable anonymous sign-ins until step 3 has been reviewed.
-5. In Storage, check mba-fans-private is PRIVATE and mba-fans-preview is PUBLIC.
-   The preview bucket should contain only permanently blurred photos.
-6. Upload the updated main Massage-by-Ash-main folder CONTENTS to the existing GitHub Pages
-   publishing root (where index.html and CNAME already live). The older Website subfolder
-   is also given the fans page and links; the current root version is recommended.
-   Do not change your current CNAME/domain. Refresh the installed schedule app.
-7. Sign in to your schedule app as usual > More > Fans Gallery. Upload a small test batch,
-   then your full collection. Multiple files can be selected at once. For best reliability,
-   upload in batches of 20-30 on a stable connection. Test with 200+ if required.
-8. Confirm the gallery works at https://massagebyash.co.za/fans.html.
-   On the older Website-only publishing layout use the root version instead to retain
-   the existing schedule app at https://massagebyash.co.za/schedule/.
+PAYMENT AND RECOVERY
+--------------------
+Customer submits the R100 payment request on the gallery page. Their request is
+saved to the schedule app and a WhatsApp message opens with the payment details.
+They attach proof of payment and press Send. Before approval, check the actual
+incoming funds in your bank. In More > Fans Gallery select Review payment on the
+request, verify its details, then approve and send the generated code via WhatsApp.
+A unique bank reference prevents counting the same payment twice.
 
-DAILY WORKFLOW
---------------
-Customer opens the fans page, enters their name and WhatsApp number, pays R150
-using the displayed details and opens WhatsApp to send their proof of payment.
-They must attach the proof and press Send in WhatsApp; this webpage does not send
-or verify payment automatically.
+For a forgotten code, a customer submits their name and WhatsApp number, then
+continues through WhatsApp. Verify identity and choose Reset code in the request
+panel. Reset/revoke invalidates old codes and all active browser tokens. Renewal
+after expiry gives another 30 days; early renewal extends current expiry by 30 days.
+Payment requests are claims, not evidence that payment has really arrived.
 
-Check the actual received bank payment before approving. In the schedule app > More >
-Fans Gallery, enter name, international WhatsApp number and a unique bank transaction
-reference. Choose Approve R150 & generate code. Click Send code via WhatsApp, then press
-Send in WhatsApp. This avoids WhatsApp Business API and email service costs.
-The website does NOT silently send messages in the background.
+TESTING
+-------
+The updated migration was tested on a local PostgreSQL-compatible database.
+The live database migration and new Edge Function were deployed and verified:
+- Existing photos and private storage objects preserved.
+- Existing available code expiry matches membership expiry; new payments default R100.
+- A temporary test membership successfully logged in and fetched a private thumbnail
+  and full photograph through the live Edge Function.
+- Logout denied subsequent private access; same code logged in again; wrong code failed.
+- Temporary test membership was removed; no real billing record was created.
+- A transaction verified the request row and protected push-dispatch ticket could
+  be created, then rolled back without a fake request or device notification.
 
-The one-time access code is 24 characters, valid for at most 24 hours, stored hashed,
-and can only be redeemed once with the matching number. It is linked to a browser
-session, with access expiring server-side at the end of the paid period. Codes are
-shown only at issuance; if lost, verify the customer through their original WhatsApp
-number and use Reset access code to generate a replacement without extending membership.
-A replacement code revokes the previous browser session. A customer who signs out,
-clears browser data, or changes device will need a replacement. Never share codes.
+After GitHub publishes the updated site/app, test a real request and background
+push on your phone. The ZIP does not publish your GitHub files automatically, and
+device notifications were not tested end-to-end on that device.
 
-TEST BEFORE TAKING PAYMENTS
----------------------------
-A. Open the public fans page in a private browsing window: only blurred previews must
-   display. Direct public URL access to mba-fans-private must fail.
-B. Sign in to the schedule app, approve a TEST payment reference and send a code to
-   your own test number. Revenue totals include this record, so avoid entering a
-   test transaction in your live accounting data unless you will retain the test record.
-C. Redeem using the correct number and code in another browser, view thumbnails and
-   full-screen next/previous, then refresh to confirm access persists.
-D. The same one-time code must fail in a separate browser. Wrong numbers must fail.
-E. Revoke or reset access in the app; after refresh (or within 30 seconds)
-   the previous browser locks. Verify new private Storage requests fail immediately.
-F. Test expiry by setting a TEST membership's expires_at to a past date in the SQL editor;
-   it must lock. Do not modify real paid memberships.
-G. With an anonymous gallery session, make sure the schedule's private booking/admin
-   data and gallery administration actions remain inaccessible.
-H. Check mobile layout, sorting, multi-file upload, deleted photos and storage usage.
+PROTECTION
+----------
+Unblurred files remain in a private bucket. The server checks an opaque session
+token before each image transfer, and does not place a code or token in image URLs.
+Do not upload original exclusive photos to GitHub or the public preview bucket.
+No website can completely prevent screenshots or saving already-viewed images.
+Codes are personal credentials; if shared, reset them. The site retains only an
+opaque session token locally, not the access code itself. Requests store the name,
+WhatsApp number, payment method/reference and status for admin review. Avoid posting
+bank statements or proof files publicly; continue to send proof via WhatsApp only.
 
-LIMITATIONS
------------
-This ZIP does not deploy the website or run SQL in your live Supabase project.
-No live database was accessed or modified. Do the integration tests above before launch.
-No web platform can completely prevent a paid viewer saving or screenshotting an
-image they can see. The page blocks easy right-click/drag actions; watermarking is
-permanent, unblurred photos are stored privately, and access is enforced by RLS.
-Files already loaded on a legitimate device cannot be remotely erased. Browser
-sessions may be shared or compromised — the WhatsApp code and verified payment
-workflow is essential. Protect administrator credentials. Monitor Supabase storage,
-bandwidth, Auth quotas and anonymous accounts; free plan quotas are shared with bookings.
+For public launch, monitor Supabase storage, network/Edge Function usage, request
+abuse and data privacy. Spam limits and deduplication are included, but CAPTCHA or
+further abuse protection can be added if necessary. All gallery services use the
+existing project; no extra Supabase project is needed.

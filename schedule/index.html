@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="images/app-icon-192.png?v=20261223brand">
   <link rel="apple-touch-icon" href="images/app-icon-192.png?v=20261223brand">
   <link rel="stylesheet" href="styles.css?v=20261223counts">
-  <link rel="stylesheet" href="fans-admin.css?v=1">
+  <link rel="stylesheet" href="fans-admin.css?v=2">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -152,7 +152,7 @@
       </div>
 
       <div class="tools"><button data-admin-link="bookings">Bookings <span id="pendingCount">0</span></button><button data-admin-link="notifications">Alerts</button><button id="privacy">Privacy</button></div>
-<nav class="dashboard-tabs dashboard-nav" role="tablist" aria-label="Therapist dashboard"><button type="button" class="dashboard-tab" data-admin-tab="home"><span class="tab-icon">⌂</span>Home</button><button type="button" class="dashboard-tab" data-admin-tab="day"><span class="tab-icon">▦</span>Calendar</button><button type="button" class="dashboard-tab" data-admin-tab="manual-booking"><span class="tab-icon">＋</span>Book</button><button type="button" class="dashboard-tab" data-admin-tab="clients"><span class="tab-icon">♙</span>Clients</button><button type="button" class="dashboard-tab" data-admin-tab="settings"><span class="tab-icon">•••</span>More</button></nav>
+<nav class="dashboard-tabs dashboard-nav" role="tablist" aria-label="Therapist dashboard"><button type="button" class="dashboard-tab" data-admin-tab="home"><span class="tab-icon">⌂</span>Home</button><button type="button" class="dashboard-tab" data-admin-tab="day"><span class="tab-icon">▦</span>Calendar</button><button type="button" class="dashboard-tab" data-admin-tab="manual-booking"><span class="tab-icon">＋</span>Book</button><button type="button" class="dashboard-tab" data-admin-tab="clients"><span class="tab-icon">♙</span>Clients</button><button type="button" class="dashboard-tab" data-admin-tab="settings"><span class="tab-icon">•••</span>More <span id="fansMoreBadge" class="fans-request-badge hidden">0</span></button></nav>
 
       <p id="saveMessage" class="save-message dashboard-feedback" role="status" aria-live="polite"></p>
       <div class="admin-grid" id="adminGrid">
@@ -362,7 +362,7 @@
               <button class="admin-primary" type="button" data-admin-link="notifications">🔔 Notifications</button>
               <button class="admin-outline" type="button" data-admin-link="location">📍 Daily Location</button>
               <button class="admin-outline" type="button" data-admin-link="history">Activity History</button>
-              <button class="admin-outline" type="button" data-admin-link="fans">Fans Gallery</button>
+              <button class="admin-outline" type="button" data-admin-link="fans">Fans Gallery <span id="fansBadge" class="fans-request-badge hidden">0</span></button>
             </div>
             <div class="admin-divider"></div>
             <div class="manage-heading"><strong>Booking Rules</strong><small>These rules are applied to the public website automatically.</small></div>
@@ -382,25 +382,28 @@
 
           <div class="admin-tab-panel hidden fans-admin-panel" data-admin-panel="fans">
   <button class="admin-outline" type="button" data-admin-link="settings">← More</button>
-  <div class="manage-heading"><strong>Exclusive Fans Gallery</strong><small>R150 · 30-day access · WhatsApp only</small></div>
+  <div class="manage-heading"><strong>Exclusive Fans Gallery</strong><small>R100 · 30-day access · WhatsApp only</small></div>
   <button class="admin-outline full-button" type="button" id="fansRefresh">Refresh gallery</button>
   <p id="fansAdminStatus" role="status" class="admin-help">Open gallery management to load data.</p>
+  <div class="admin-divider" id="fansRequestsAnchor"></div>
+  <div class="manage-heading"><strong>Gallery requests <span id="fansPendingCount"></span></strong><small>Payment and code-recovery requests from the website. Verify payment or identity in WhatsApp before approving.</small></div>
+  <div id="fansRequests" aria-live="polite"><p class="admin-help">Loading requests…</p></div>
   <div class="admin-divider"></div>
   <div class="manage-heading"><strong>Approve verified payment</strong><small>Check your bank before approving. Renewal extends remaining active access by 30 days.</small></div>
   <form id="fansPaymentForm">
     <label>Name<input id="fansMemberName" required maxlength="100"></label>
     <label>WhatsApp number<input id="fansMemberPhone" required type="tel" placeholder="+27..."></label>
     <label>Unique bank payment reference<input id="fansPaymentRef" required maxlength="150"></label>
-    <button class="admin-primary full-button" type="submit">Approve R150 &amp; generate code</button>
+    <button class="admin-primary full-button" type="submit">Approve R100 &amp; generate code</button>
   </form>
   <div id="fansCodeBox" hidden>
-    <strong>New one-time access code</strong><p><code id="fansCode"></code></p>
+    <strong>New reusable 30-day access code</strong><p><code id="fansCode"></code></p>
     <p id="fansCodeExpiry" class="admin-help"></p>
     <a id="fansSendCode" class="admin-primary fans-code-link" target="_blank" rel="noopener">Send code via WhatsApp</a>
     <div class="fans-admin-actions"><button id="fansCopyCode" class="admin-outline" type="button">Copy code</button><button id="fansHideCode" class="admin-outline" type="button">Hide code</button></div>
   </div>
   <div class="admin-divider"></div>
-  <div class="manage-heading"><strong>Members and revenue</strong><small>Memberships created after verified WhatsApp proof of payment.</small></div>
+  <div class="manage-heading"><strong>Members and revenue</strong><small>Memberships created after verified WhatsApp proof of payment. Codes work repeatedly until the paid expiry.</small></div>
   <div class="range-grid"><label>Year<input type="number" min="2020" max="2100" id="fansRevenueYear"></label>
   <label>Month<select id="fansRevenueMonth"><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div>
   <p id="fansRevenue" class="admin-help"></p><p id="fansMemberSummary" class="admin-help"></p>
@@ -484,8 +487,13 @@
     </div>
   </div>
 
+  <div id="fansAlertPopup" class="fans-alert-popup hidden" role="status">
+    <strong>New Fans Gallery request</strong>
+    <p id="fansAlertDetails">A customer has submitted a request.</p>
+    <div class="fans-admin-actions"><button id="fansViewAlert" type="button" class="admin-primary">View requests</button><button id="fansDismissAlert" type="button" class="admin-outline">Dismiss</button></div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261228fans"></script><script src="studio.js?v=3"></script><script src="fans-admin.js?v=1"></script>
+  <script src="app.js?v=20261228fansv2"></script><script src="studio.js?v=3"></script><script src="fans-admin.js?v=2"></script>
 </body>
 </html>

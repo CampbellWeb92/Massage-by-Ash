@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10110f">
 <title>Exclusive Fans Gallery | Massage by Ash</title>
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="assets/css/fans.css?v=1">
+<link rel="stylesheet" href="assets/css/fans.css?v=2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" defer></script>
 <script src="assets/js/schedule-config.js" defer></script>
-<script src="assets/js/fans.js?v=1" defer></script>
+<script src="assets/js/fans.js?v=2" defer></script>
 </head>
 <body>
 <header class="fans-header"><a class="home-link" href="index.html#gallery-showcase">← Back to website</a><a href="index.html" aria-label="Massage by Ash home"><img class="fans-logo" src="logo.webp" alt="Massage by Ash round logo" draggable="false"></a></header>
@@ -17,7 +17,7 @@
 <p class="eyebrow">Massage by Ash • Members only</p>
 <h1>Exclusive <em>Fans Gallery</em></h1>
 <p>Discover our private collection. Unlock all photographs for 30 days with your personal access code.</p>
-<div class="price">R150 <span>/ 30 days</span></div>
+<div class="price">R100 <span>/ 30 days</span></div>
 <div class="actions"><button class="gold" id="showPay">Unlock gallery</button><button class="outline" id="showLogin">Enter access code</button></div>
 <a class="text-link" id="recover" href="https://wa.me/27795567346?text=Hello%2C%20I%20need%20help%20recovering%20my%20Fans%20Gallery%20access%20code." target="_blank" rel="noopener">Forgot your access code?</a>
 <p class="status" id="accessStatus" role="status">Checking gallery access…</p>
@@ -32,11 +32,12 @@
 <footer>© Massage by Ash · 18+ · Personal viewing only. Please do not share or reproduce photographs.</footer>
 <dialog id="ageDialog" aria-labelledby="ageTitle"><div class="dialog-inner"><p class="eyebrow">Adults only</p><h2 id="ageTitle">18+ verification</h2><p>Confirm that you are 18 years or older to continue.</p><div class="actions"><button id="ageYes" class="gold">I am 18 or older</button><a class="outline" href="index.html">Exit</a></div></div></dialog>
 <dialog id="payDialog" aria-labelledby="payTitle"><div class="dialog-inner">
-<button class="close" data-close="payDialog" aria-label="Close payment details">×</button><h2 id="payTitle">Unlock for R150</h2><p>30-day access begins once your payment has been verified.</p>
+<button class="close" data-close="payDialog" aria-label="Close payment details">×</button><h2 id="payTitle">Unlock for R100</h2><p>30-day access begins once your payment has been verified.</p>
 <div class="payment"><h3>Instant EFT</h3><dl><dt>Bank</dt><dd>GoTyme Bank</dd><dt>Account holder</dt><dd>CampbellWeb</dd><dt>Account number</dt><dd>53002704556</dd><dt>Account type</dt><dd>Current Account</dd><dt>Branch code</dt><dd>678910</dd></dl><h3>PayShap</h3><p>060 699 0845</p></div>
 <form id="payForm"><label>Your name<input id="customerName" required maxlength="100" autocomplete="name"></label><label>Your WhatsApp number (with country code)<input id="customerPhone" required type="tel" autocomplete="tel" placeholder="+27 79 123 4567"></label><label>Payment method<select id="method"><option>Instant EFT</option><option>PayShap</option></select></label><label>Bank payment reference<input id="reference" required maxlength="150" placeholder="Your unique bank reference"></label>
-<p class="muted">After payment, open WhatsApp and attach your proof of payment. We will send your one-time code to your WhatsApp number once approved. No email required.</p><button class="gold wide" type="submit">Send payment confirmation via WhatsApp</button><p id="payError" role="status"></p></form></div></dialog>
-<dialog id="loginDialog" aria-labelledby="loginTitle"><div class="dialog-inner"><button class="close" data-close="loginDialog" aria-label="Close access code form">×</button><h2 id="loginTitle">Enter your access code</h2><form id="loginForm"><label>WhatsApp number<input id="loginPhone" type="tel" required placeholder="+27..." autocomplete="tel"></label><label>One-time access code<input id="loginCode" type="password" required autocomplete="one-time-code" spellcheck="false" maxlength="50"></label><p class="muted">Use the code sent to your WhatsApp. Each code works once and expires within 24 hours. Keep this browser signed in to retain access.</p><button type="submit" id="unlock" class="gold wide">Unlock my gallery</button><p id="loginError" role="status"></p></form><a class="text-link" id="recoverLogin" href="https://wa.me/27795567346" target="_blank" rel="noopener">Request a replacement code via WhatsApp</a></div></dialog>
+<p class="muted">After paying R100, submit your request to Ash’s schedule app and attach your proof of payment in WhatsApp. Your reusable access code will be sent via WhatsApp once approved.</p><button id="submitPayment" class="gold wide" type="submit">Submit payment request &amp; open WhatsApp</button><a class="text-link" id="payWhatsApp" hidden target="_blank" rel="noopener">Open WhatsApp again</a><p id="payError" role="status"></p></form></div></dialog>
+<dialog id="loginDialog" aria-labelledby="loginTitle"><div class="dialog-inner"><button class="close" data-close="loginDialog" aria-label="Close access code form">×</button><h2 id="loginTitle">Enter your access code</h2><form id="loginForm"><label>WhatsApp number<input id="loginPhone" type="tel" required placeholder="+27..." autocomplete="tel"></label><label>30-day access code<input id="loginCode" type="password" required autocomplete="current-password" spellcheck="false" maxlength="50"></label><p class="muted">Use the same code every time you log in during your paid 30-day membership. Enter the WhatsApp number you used when paying.</p><button type="submit" id="unlock" class="gold wide">Unlock my gallery</button><p id="loginError" role="status"></p></form><a class="text-link" id="recoverLogin" href="https://wa.me/27795567346" target="_blank" rel="noopener">Request a replacement code via WhatsApp</a></div></dialog>
+<dialog id="recoveryDialog" aria-labelledby="recoveryTitle"><div class="dialog-inner"><button class="close" data-close="recoveryDialog" aria-label="Close">×</button><h2 id="recoveryTitle">Recover your access code</h2><p>Send a recovery request to Ash and continue in WhatsApp. Your existing membership expiry will not change.</p><form id="recoveryForm"><label>Your name<input id="recoveryName" required maxlength="100" autocomplete="name"></label><label>Registered WhatsApp number<input id="recoveryPhone" type="tel" required autocomplete="tel" placeholder="+27..."></label><button id="submitRecovery" type="submit" class="gold wide">Request replacement code</button><p id="recoveryError" role="status"></p><a id="recoveryWhatsApp" class="text-link" hidden target="_blank" rel="noopener">Open WhatsApp again</a></form></div></dialog>
 <dialog id="viewer" class="viewer" aria-label="Full-screen gallery photograph"><div class="viewer-bar"><span id="viewerCounter" aria-live="polite"></span><button id="viewerClose" aria-label="Close photo">×</button></div><button id="prev" class="viewer-arrow left" aria-label="Previous photograph">‹</button><img id="viewerImage" alt="Exclusive gallery photograph" draggable="false"><button id="next" class="viewer-arrow right" aria-label="Next photograph">›</button><p id="viewerStatus" role="status"></p></dialog>
 <noscript><p>JavaScript is required to access the private gallery.</p></noscript>
 </body></html>
