@@ -1500,3 +1500,43 @@
 }
 .public-site .guest-info > #before-you-book { grid-column: 1 / -1; }
 .public-site .guest-info:has(> #before-you-book) { grid-template-columns: minmax(0, 1fr); }
+
+/* Final public-site refinements: scoped to avoid affecting the schedule app. */
+.public-site { --section-gap: clamp(28px, 4vw, 52px); }
+.public-site .nav a { box-shadow: none; }
+.public-site .nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.public-site .section-title { text-wrap: balance; }
+.public-site .section-intro { max-width: 65ch; }
+.public-site .philosophy-card p { max-width: 65ch; margin-inline: auto; }
+.public-site #before-you-book .before-grid { align-items: stretch; gap: clamp(12px, 2vw, 22px); }
+.public-site #before-you-book .before-card { height: 100%; }
+.public-site .services-grid { align-items: stretch; }
+.public-site .service-card { border-radius: 16px; }
+.public-site .price-item, .public-site .addon-row { min-height: 48px; }
+.public-site .guest-info { display: block; }
+.public-site .guest-info > #services-not-offered { width: 100%; max-width: 760px; margin-inline: auto; }
+.public-site #services-not-offered .warning-card { text-align: center; }
+.public-site #services-not-offered .title-group { display: block; width: 100%; margin-inline: auto; }
+.public-site #services-not-offered .title-group .section-title { text-align: center; }
+.public-site #services-not-offered .title-group .eyebrow { text-align: center; justify-content: center; }
+.public-site #services-not-offered .title-group::after { content: ''; display: block; width: 72px; height: 1px; background: var(--gold); opacity: .55; margin: 0 auto 24px; }
+.public-site #services-not-offered .list { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
+.public-site .hours-location-grid { align-items: stretch; }
+.public-site .booking-step-heading { padding-bottom: 16px; border-bottom: 1px solid rgba(194,167,124,.25); margin-bottom: 20px; }
+.public-site .booking-progress li[data-state='current'] { outline: 1px solid rgba(194,167,124,.55); outline-offset: 3px; border-radius: 8px; }
+.public-site .choice-pill, .public-site .time-button-grid button, .public-site .calendar-nav { min-height: 44px; }
+.public-site .faq-item summary::after { color: var(--gold); }
+.public-site .gallery-slide { border-radius: 16px; }
+.public-site .gallery-image-trigger:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.public-site .legal-links { gap: 10px 18px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 600px) {
+  .public-site .booking-step-heading { padding-bottom: 12px; margin-bottom: 16px; }
+  .public-site .field input:not([type='checkbox']):not([type='radio']), .public-site .field textarea, .public-site .field select { font-size: 16px; }
+  .public-site .booking-step-actions { gap: 10px; }
+  .public-site .gallery-slide { border-radius: 12px; }
+  .public-site .legal-links { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-site { scroll-behavior: auto; }
+  .public-site *, .public-site *::before, .public-site *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
