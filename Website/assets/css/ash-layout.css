@@ -289,50 +289,110 @@
   .nav .nav-book .line-icon { width: 15px; height: 15px }
 }
 
-/* Verification panel */
+/* Age verification. The wide hero crop keeps both massage tables in view. */
 .modal-overlay {
   z-index: 15000;
-  padding: 15px;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   overflow-y: auto;
-  background: rgba(5,5,5,.64);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(ellipse 68% 54% at 81% 13%, rgba(13,76,55,.54), transparent 95%),
+    radial-gradient(ellipse 77% 56% at 13% 91%, rgba(8,54,40,.54), transparent 89%),
+    #060d0b;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .modal-box {
+  --gate-surface: var(--forest);
   flex-shrink: 0;
-  width: min(525px,100%);
+  width: min(90vw, 468px, 100%);
   margin: auto;
-  padding: clamp(36px,4vw,55px) clamp(25px,5vw,58px);
-  border-radius: 20px;
+  padding: 0 0 clamp(24px, 8vw, 36px);
+  border-radius: clamp(17px, 4.8vw, 24px);
   border-color: var(--line);
-  background: var(--panel);
-  box-shadow: 0 30px 85px rgba(0,0,0,.59);
+  background: var(--gate-surface);
+  box-shadow: 0 24px 72px rgba(0,0,0,.36);
 }
 .modal-box::before { content: none }
+.verification-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(101px, 32.3vw, 165px);
+  pointer-events: none;
+}
+.verification-art::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -27%;
+  -webkit-mask-image: linear-gradient(black 87%, transparent 99%);
+  mask-image: linear-gradient(black 87%, transparent 99%);
+  background:
+    linear-gradient(to bottom, rgba(2,16,11,.21), rgba(2,16,11,.31) 40%, rgba(5,37,28,.73) 69%, var(--gate-surface) 96%),
+    url("../../hero-desktop.webp") center 51% / cover no-repeat;
+}
+.verification-art img {
+  position: relative;
+  width: auto;
+  height: clamp(65px, 19.1vw, 96px);
+  object-fit: contain;
+  filter: url(#ashMatteLogo) drop-shadow(0 2px 9px rgba(0,0,0,.8));
+  transform: translateY(8%);
+}
+.modal-box .eyebrow {
+  position: relative;
+  margin: 0 0 clamp(10px, 3vw, 16px);
+  font-size: clamp(.66rem, 2.82vw, .77rem);
+  letter-spacing: .105em;
+  line-height: 1.5;
+  color: var(--gold-bright);
+}
 .modal-box h2 {
-  font-size: clamp(2.12rem, 9vw, 3.35rem);
-  color: var(--ivory);
-  font-weight: 400;
-  margin-bottom: 18px;
-  letter-spacing: -.035em;
+  position: relative;
+  margin: 0 5% clamp(15px, 4.5vw, 22px);
+  color: var(--white);
+  font: 700 clamp(1.55rem, 7.5vw, 2.42rem)/1.15 var(--body);
+  letter-spacing: -.05em;
 }
-.modal-box h2 em { color: var(--gold-bright) }
-.modal-box p { max-width: 366px; font-size: .92rem; line-height: 1.85; margin: 0 auto 31px; text-wrap: balance }
-.modal-actions { display: grid; grid-template-columns: 1.8fr 1fr; gap: 14px; max-width: 350px; margin-inline: auto }
-.modal-actions .btn { padding-inline: 9px }
-.modal-actions .btn:focus-visible { outline-width: 1px; outline-offset: 3px }
-@media (max-width:440px) {
-  .modal-box p { font-size: .875rem; text-wrap: pretty }
-  .modal-actions { grid-template-columns: 1fr; gap: 12px }
-  .modal-box { padding-block: 34px 36px }
+.modal-box h2 em { font-style: normal; color: var(--gold-bright) }
+.modal-box p {
+  width: 87.5%;
+  max-width: 25em;
+  margin: 0 auto clamp(24px, 7.2vw, 34px);
+  font-size: clamp(.82rem, 3.56vw, 1rem);
+  line-height: 1.8;
+  text-wrap: balance;
 }
-@media (max-height:500px) {
-  .modal-overlay { align-items: flex-start; padding: 8px }
-  .modal-box { padding: 24px 24px; width: min(550px,100%) }
-  .modal-box h2, .modal-box .eyebrow { margin-bottom: 7px }
-  .modal-box h2 { font-size: 2.16rem }
-  .modal-box p { font-size: .8rem; line-height: 1.5; margin-bottom: 17px; max-width: 450px }
-  .modal-actions { grid-template-columns: 1.8fr 1fr; gap: 14px }
+.modal-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(12px, 3.35vw, 17px);
+  width: 87.5%;
+  margin-inline: auto;
+}
+.modal-actions .btn {
+  min-width: 0;
+  min-height: clamp(46px, 12.2vw, 52px);
+  padding: 11px 6px;
+  font-size: clamp(.79rem, 3.42vw, .93rem);
+  letter-spacing: 0;
+}
+.modal-actions .btn-gold { background: var(--gold-bright); color: var(--deep) }
+.modal-actions .btn-gold:hover { background: var(--ivory) }
+.modal-actions .btn-outline { background: rgba(0,0,0,.08); border-color: rgba(220,198,162,.52); color: var(--white) }
+.modal-actions .btn-outline:hover { background: rgba(220,198,162,.1) }
+.modal-actions .btn:focus-visible { outline: 1px solid rgba(220,198,162,.64); outline-offset: 4px }
+@media (max-height: 500px) {
+  .modal-overlay { padding-block: 8px }
+  .modal-box { width: min(530px, 94vw, 100%); padding-bottom: 18px }
+  .verification-art { height: clamp(60px, 23vh, 98px) }
+  .verification-art img { height: clamp(46px, 16vh, 72px); transform: none }
+  .modal-box .eyebrow { margin-bottom: 6px; font-size: .65rem }
+  .modal-box h2 { font-size: 1.7rem; margin-bottom: 9px }
+  .modal-box p { font-size: .825rem; line-height: 1.55; max-width: 32em; margin-bottom: 16px }
+  .modal-actions { max-width: 344px }
+  .modal-actions .btn { min-height: 44px; font-size: .82rem }
 }
 
 /* The spa photo carries the entire title and both links. */
@@ -622,16 +682,16 @@
   .price-amount, .addon-row strong { font-size: 1.205rem }
   .book-cue { font-size: .65rem }
 }
-/* Service boundaries and payment details */
+/* Service boundaries */
 #services-not-offered { padding-block: 0 }
-:where(#services-not-offered, #payment) .info-card {
+:where(#services-not-offered) .info-card {
   padding: clamp(36px,4vw,64px) clamp(22px,5vw,72px);
   border-radius: 18px;
   border-color: var(--line);
   box-shadow: none;
 }
-:where(#services-not-offered, #payment) .info-card::before { background: none }
-:where(#services-not-offered, #payment) .section-title {
+:where(#services-not-offered) .info-card::before { background: none }
+:where(#services-not-offered) .section-title {
   margin: 0 0 30px;
   font-size: clamp(2.35rem,3.9vw,3.9rem);
   text-align: center;
@@ -671,12 +731,8 @@
   transform: rotate(45deg);
 }
 .list :is(.danger, .success)::before { border-color: currentColor }
-#payment .info-card { padding-block: 0; border: 0; border-radius: 0; background: transparent }
-#payment .list li { margin-bottom: 1.15em }
-#payment .list li:last-child { margin: 0 }
 @media (max-width:785px) {
-  :where(#services-not-offered, #payment) .section-title { font-size: clamp(2.1rem,8vw,2.9rem) }
-  #payment .info-card { padding-inline: 5px }
+  :where(#services-not-offered) .section-title { font-size: clamp(2.1rem,8vw,2.9rem) }
   .list { columns: 1; max-width: 540px; font-size: .868rem }
   .list li { padding-left: 18px }
 }
@@ -754,6 +810,21 @@
   .before-card .line-icon { width: 20px; height: 20px }
   .before-card summary::after { right: 0; font-size: 1.3rem }
   .before-card p { padding: 0 8px 20px 32px; font-size: .855rem }
+}
+
+/* Payment Methods is part of the Before You Book accordion. */
+#payment { scroll-margin-top: 18px }
+#payment .list {
+  columns: 1;
+  max-width: none;
+  margin: 0;
+  padding: 0 40px 23px 46px;
+  line-height: 1.72;
+}
+#payment .list li { margin-bottom: .85em }
+#payment .list li:last-child { margin-bottom: 0 }
+@media (max-width: 650px) {
+  #payment .list { padding: 0 0 20px 13px; font-size: .855rem }
 }
 
 /* Visiting information */
@@ -1315,7 +1386,7 @@
   .guest-info .before-grid { max-width: 570px }
 }
 
-/* Visiting, payments, booking and the gallery use a consistent emerald surface. */
+/* Visiting, booking and the gallery use a consistent emerald surface. */
 .visit-section {
   width: var(--page-width);
   margin: auto;
@@ -1326,8 +1397,8 @@
 }
 .visit-section .hours-location-grid { width: 100% }
 .visit-section .info-card { text-align: center }
-#payment .info-card { width: min(1040px,100%); padding-inline: 0 }
-#payment .section-title, .visit-section .section-title { font-size: clamp(2.25rem,3.28vw,3.55rem) }
+.visit-section + #booking { margin-top: var(--section-space) }
+.visit-section .section-title { font-size: clamp(2.25rem,3.28vw,3.55rem) }
 #booking {
   border: 0;
   background: radial-gradient(ellipse at 25% 56%,rgba(6,69,47,.62),transparent 65%),rgba(5,5,5,.24);
@@ -1365,7 +1436,6 @@
   .philosophy-card .section-title { font-size: clamp(2rem,8.4vw,2.55rem) }
   .philosophy-card p { font-size: .86rem }
   .guest-info :is(#services-not-offered,#before-you-book) .section-title { font-size: clamp(1.94rem,8.4vw,2.65rem) }
-  #payment .list { padding-inline: 4px }
   #backToTop { width: 24px; height: 44px }
   .footer-inner { gap: 12px }
 }

@@ -2,112 +2,16 @@
   "use strict";
 
   const WHATSAPP_NUMBER = "27795567346";
-  const AGE_GATE_KEY = "massageByAshAgeVerifiedSessionV4";
 
   const byId = (id) => document.getElementById(id);
 
-  // Age gate
-  const ageGate = byId("ageGateModal");
-  const enterButton = byId("ageGateEnter");
-  const exitButton = byId("ageGateExit");
-  let previouslyFocusedElement = null;
-
-  const getFocusableElements = () => {
-    if (!ageGate) return [];
-    return [...ageGate.querySelectorAll(
-      'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    )].filter((element) =>
-      !element.hasAttribute("disabled") &&
-      !element.hidden &&
-      element.getClientRects().length > 0
-    );
+  // Open the payment terms for direct links, including browser history navigation.
+  const payment = byId("payment");
+  const openPaymentFromHash = () => {
+    if (payment && window.location.hash === "#payment") payment.open = true;
   };
-
-  const openAgeGate = () => {
-    if (!ageGate) return;
-    previouslyFocusedElement = document.activeElement;
-    ageGate.hidden = false;
-    ageGate.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    window.requestAnimationFrame(() => {
-      ageGate.classList.add("is-active");
-      enterButton?.focus();
-    });
-  };
-
-  const closeAgeGate = () => {
-    if (!ageGate) return;
-    ageGate.classList.remove("is-active");
-    ageGate.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-    window.setTimeout(() => {
-      ageGate.hidden = true;
-      previouslyFocusedElement?.focus?.();
-    }, 250);
-  };
-
-  const hasVerifiedAge = () => {
-    try {
-      return window.sessionStorage.getItem(AGE_GATE_KEY) === "true";
-    } catch {
-      return false;
-    }
-  };
-
-  if (hasVerifiedAge()) {
-    if (ageGate) {
-      ageGate.hidden = true;
-      ageGate.setAttribute("aria-hidden", "true");
-    }
-  } else {
-    openAgeGate();
-  }
-
-  enterButton?.addEventListener("click", () => {
-    try {
-      window.sessionStorage.setItem(AGE_GATE_KEY, "true");
-    } catch {
-      // The gate can still close when storage is unavailable.
-    }
-    closeAgeGate();
-  });
-
-  exitButton?.addEventListener("click", () => {
-    try {
-      window.sessionStorage.removeItem(AGE_GATE_KEY);
-    } catch {
-      // Ignore storage restrictions.
-    }
-
-    if (window.history.length > 1 && document.referrer) {
-      window.history.back();
-    } else {
-      window.location.replace("about:blank");
-    }
-  });
-
-  ageGate?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      enterButton?.focus();
-      return;
-    }
-
-    if (event.key !== "Tab") return;
-    const focusable = getFocusableElements();
-    if (!focusable.length) return;
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
+  openPaymentFromHash();
+  window.addEventListener("hashchange", openPaymentFromHash);
 
   // Shared page utilities
   document.querySelectorAll("[data-current-year]").forEach((element) => {
@@ -625,6 +529,8 @@
 
   mainNavigation?.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => {
+      // Clicking the same fragment again does not fire a hashchange event.
+      if (payment && link.hash === "#payment") payment.open = true;
       setMobileMenuState(false);
     });
   });
