@@ -1,265 +1,87 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#071710">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tips &amp; Appreciation | Massage by Ash</title>
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#06452f">
+  <link rel="canonical" href="https://massagebyash.co.za/tips.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/legal.css?v=20261223matte">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=4">
 
-    <title>Tips & Appreciation | Massage by Ash</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --gold: #c4a46d;
-            --emerald: #064b36;
-            --black: #080b09;
-            --white: #f7f4ed;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100svh;
-            font-family: 'Montserrat', sans-serif;
-            color: var(--white);
-            background:
-                radial-gradient(ellipse at top, #103c2b, transparent 65%),
-                var(--black);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px 20px;
-        }
-
-        .glitter {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .sparkle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            background: var(--gold);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--gold);
-            animation: twinkle 4s infinite alternate;
-        }
-
-        @keyframes twinkle {
-            0%, 100% {
-                opacity: 0.1;
-                transform: scale(0.5);
-            }
-
-            50% {
-                opacity: 0.8;
-                transform: scale(1.2);
-            }
-        }
-
-        .container {
-            position: relative;
-            width: 100%;
-            max-width: 580px;
-            text-align: center;
-            padding: 45px 30px;
-            border: 1px solid rgba(196, 164, 109, 0.35);
-            border-radius: 18px;
-            background: rgba(8, 15, 11, 0.85);
-            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .logo {
-            width: 160px;
-            max-width: 70%;
-            height: auto;
-            margin-bottom: 25px;
-        }
-
-        .brand {
-            color: var(--gold);
-            font-size: 11px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 7vw, 52px);
-            font-weight: 500;
-            color: var(--gold);
-            margin: 20px 0 10px;
-            line-height: 1.1;
-        }
-
-        .divider {
-            width: 70px;
-            height: 1px;
-            background: var(--gold);
-            margin: 25px auto;
-        }
-
-        p {
-            font-size: 14px;
-            line-height: 1.9;
-            font-weight: 300;
-        }
-
-        .appreciation {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 25px;
-            font-style: italic;
-            color: var(--gold);
-            margin-top: 25px;
-        }
-
-        .payment-button {
-            display: block;
-            background: var(--gold);
-            color: var(--black);
-            text-decoration: none;
-            padding: 17px 25px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            margin: 30px auto 12px;
-            max-width: 320px;
-            transition: all 0.3s ease;
-        }
-
-        .payment-button:hover {
-            background: #d9bd8d;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 25px rgba(196, 164, 109, 0.25);
-        }
-
-        .secure {
-            font-size: 11px;
-            color: #b9b9b9;
-        }
-
-        .back-link {
-            display: inline-block;
-            color: var(--gold);
-            font-size: 12px;
-            text-decoration: none;
-            margin-top: 15px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        footer {
-            font-size: 10px;
-            color: #b9b9b9;
-            margin-top: 30px;
-            letter-spacing: 1px;
-        }
-
-        a:focus-visible {
-            outline: 2px solid var(--white);
-            outline-offset: 5px;
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 35px 20px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .sparkle {
-                animation: none;
-            }
-
-            .payment-button {
-                transition: none;
-            }
-        }
-    </style>
+  <style>
+    .glitter { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+    .sparkle { position: absolute; width: 3px; height: 3px; background: #c4a46d; border-radius: 50%; box-shadow: 0 0 8px #c4a46d; animation: twinkle 4s infinite alternate; }
+    @keyframes twinkle { 0%, 100% { opacity: .1; transform: scale(.5); } 50% { opacity: .8; transform: scale(1.2); } }
+    .tips-card { text-align: center; }
+    .tips-card .appreciation { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-style: italic; color: #c4a46d; margin: 25px 0; }
+    .tips-card .payment-button { display: block; width: fit-content; max-width: 100%; margin: 25px auto 12px; padding: 16px 25px; border-radius: 6px; background: #c4a46d; color: #080b09; text-decoration: none; font-weight: 600; transition: background .3s, transform .3s, box-shadow .3s; }
+    .tips-card .payment-button:hover { background: #d9bd8d; transform: translateY(-2px); box-shadow: 0 5px 25px rgba(196,164,109,.25); }
+    .tips-card .payment-button:focus-visible { outline: 2px solid #c4a46d; outline-offset: 5px; }
+    .tips-card .secure { font-size: .85em; }
+    @media (prefers-reduced-motion: reduce) { .sparkle { animation: none; opacity: .3; } .tips-card .payment-button { transition: none; } }
+  </style>
 </head>
 
-<body>
+<body class="legal-page">
+  <div class="glitter" id="glitter" aria-hidden="true"></div>
+  <!-- Display-only logo palette: retain original artwork, letterforms, detail and transparency. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
+    <defs>
+      <filter id="ashMatteLogo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 -5 0 -0.30" result="goldMask"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0.1196 0.3484 0.0520 0 0.34  0.1219 0.3551 0.0530 0 0.22  0.1104 0.3216 0.0480 0 0.095  0 0 0 1 0" result="matteGold"/>
+        <feComposite in="SourceGraphic" in2="goldMask" operator="out" result="nonGold"/>
+        <feComposite in="matteGold" in2="goldMask" operator="in" result="recolouredGold"/>
+        <feComposite in="nonGold" in2="recolouredGold" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+      </filter>
+    </defs>
+  </svg>
 
-    <div class="glitter" id="glitter" aria-hidden="true"></div>
-
-    <main class="container">
-
-        <img
-            src="../images/logo.png"
-            alt="Massage by Ash"
-            class="logo"
-            onerror="this.hidden = true"
-        >
-
-        <div class="brand">Massage by Ash</div>
-
-        <h1>Tips &amp; Appreciation</h1>
-
-        <div class="divider"></div>
-
-        <p>
-            If you have enjoyed your experience and would
+  <header class="legal-header">
+    <a href="index.html" aria-label="Return to Massage by Ash home"><img src="logo.webp" width="240" height="245" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)"></a>
+  </header>
+  <main class="legal-main">
+    <div class="legal-intro">
+      <span class="eyebrow">Massage by Ash</span>
+      <h1>Tips &amp; Appreciation</h1>
+      <p class="intro">If you have enjoyed your experience and would
             like to express your appreciation, you are
-            welcome to leave a voluntary tip.
-        </p>
-
-        <p>
+            welcome to leave a voluntary tip.</p>
+    </div>
+    <article class="legal-card tips-card">
+      <p>
             Your kindness, generosity and continued
             support are sincerely appreciated.
             Tips are never expected, but always
             received with gratitude.
         </p>
-
-        <div class="appreciation">
+      <div class="appreciation">
             Every little gesture means so much.
         </div>
-
-        <a
-            href="https://pos.snapscan.io/qr/3jYWzHWZ"
-            class="payment-button"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
+      <a class="payment-button" href="https://pos.snapscan.io/qr/3jYWzHWZ" rel="noopener noreferrer" target="_blank">
             Leave a Tip via SnapScan
         </a>
-
-        <p class="secure">
+      <p class="secure">
             Secure payments through SnapScan.
-            <br>
+            <br/>
             Choose any amount you wish to contribute.
-             <br>
+             <br/>
             Contributions to "Campbell Web" are received by Ash.
         </p>
-
-        <div class="divider"></div>
-
-        <p>
+      <p>
             Thank you for supporting Massage by Ash.
         </p>
-
-        <a href="https://massagebyash.co.za/" class="back-link">
-            &larr; Return to Website
-        </a>
-
-        <footer>
-            &copy; <span id="year"></span> Massage by Ash
-        </footer>
-
-    </main>
-
-    <script>
+    </article>
+    <a class="back" href="index.html">&larr; Return to Website</a>
+  </main>
+  <footer class="legal-footer">© <span id="year">2026</span> Massage by Ash · massagebyash.co.za</footer>
+<script>
         const glitter = document.getElementById('glitter');
 
         for (let i = 0; i < 45; i++) {
@@ -277,6 +99,5 @@
         document.getElementById('year').textContent =
             new Date().getFullYear();
     </script>
-
 </body>
 </html>
