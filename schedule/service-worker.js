@@ -1,4 +1,4 @@
-const CACHE_NAME = "massage-by-ash-schedule-20261228fans-v4";
+const CACHE_NAME = "massage-by-ash-schedule-20261229images-v5";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

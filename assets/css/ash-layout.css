@@ -289,7 +289,7 @@
   .nav .nav-book .line-icon { width: 15px; height: 15px }
 }
 
-/* Age verification. The wide hero crop keeps both massage tables in view. */
+/* Age verification uses the same image as the hero at each viewport size. */
 .modal-overlay {
   z-index: 15000;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
@@ -316,6 +316,7 @@
 }
 .modal-box::before { content: none }
 .verification-art {
+  --verification-photo: url("../../hero-desktop.webp");
   position: relative;
   display: grid;
   place-items: center;
@@ -330,7 +331,10 @@
   mask-image: linear-gradient(black 87%, transparent 99%);
   background:
     linear-gradient(to bottom, rgba(2,16,11,.21), rgba(2,16,11,.31) 40%, rgba(5,37,28,.73) 69%, var(--gate-surface) 96%),
-    url("../../hero-desktop.webp") center 51% / cover no-repeat;
+    var(--verification-photo) center 51% / cover no-repeat;
+}
+@media (max-width: 768px) {
+  .verification-art { --verification-photo: url("../../hero-mobile.webp") }
 }
 .verification-art img {
   position: relative;
@@ -551,6 +555,7 @@
   background: transparent;
 }
 .service-image img { height: calc(var(--photo-height) + 30px); object-position: 50% 48% }
+.service-image img.service-portrait { object-position: center top }
 .service-image::after {
   content: "";
   position: absolute;
@@ -1135,6 +1140,18 @@
   aspect-ratio: 1.37;
 }
 .gallery-slide::before { border-radius: inherit }
+/* Centre the complete photograph and leave room for the existing hover zoom. */
+.gallery-image-trigger {
+  background: linear-gradient(140deg, #061f19, #071411 60%, #051e18);
+}
+.gallery-image-trigger img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+}
 .gallery-slide::after { font-size: clamp(1.55rem, 2.5vw, 2.45rem); max-width: calc(100% - 40px) }
 .gallery-control {
   position: static;
