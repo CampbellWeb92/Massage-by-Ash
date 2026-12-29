@@ -739,7 +739,7 @@ function manualBookingConflicts(key,start,end){
     sm<timeToMinutes(a.blocked_until_time||a.end_time)&&em>timeToMinutes(a.start_time));
 }
 function manualBookingStarts(key,duration,buffer){
-  if(![30,60,90,120].includes(duration)||![0,15,30,45,60].includes(buffer)||getDayData(key).wholeDay) return [];
+  if(![30,60].includes(duration)||![0,15,30,45,60].includes(buffer)||getDayData(key).wholeDay) return [];
   const slots=[...new Set(allSlotsForDay(key))].sort();
   const close=slots.length?timeToMinutes(slots.at(-1)):0;
   return slots.filter(t=>{
@@ -1119,6 +1119,9 @@ async function saveManualBooking(event){
   if(!start){manualBookingMessage('Choose an available start time.',true);return;}
   if(!manualBookingStarts(day,duration,buffer).includes(start)){manualBookingMessage('That time is no longer available or would finish after closing. Choose another start time.',true);renderManualBookingOptions();return;}
   const notes=$('bookingNotes').value,service=$('bookingService').value.trim()||'Appointment',name=$('bookingClient').value.trim(),phone=$('bookingPhone').value.trim();
+  if(duration!==60 && /^Sensual Massage with FH/i.test(service)){
+    manualBookingMessage('Massage with FH is offered for one hour only.',true);return;
+  }
   if(notes.length>2000||service.length>200||name.length>120||phone.length>60){manualBookingMessage('One or more fields exceeds the maximum length.',true);return;}
   const endM=timeToMinutes(start)+duration;
   const payload={day,start_time:start,end_time:minutesToTime(endM),blocked_until_time:minutesToTime(endM+buffer),duration_minutes:duration,buffer_minutes:buffer,kind:'booking',status:'confirmed',service,client_name:name,client_phone:phone,client_type:'',client_notes:notes,public_note:'',source:'admin'};

@@ -244,7 +244,7 @@ const Studio = (() => {
       '<label>Appointment date<input type="date" required name="day" value="' +
       E(a.day) +
       '"></label><div class="editPair"><label>Duration (min)<select name="duration">' +
-      [...new Set([30, 60, 90, 120, duration])]
+      [...new Set([...(/^Sensual Massage with FH/i.test(a.service) ? [60] : [30, 60]), duration])]
         .map(
           (n) =>
             "<option " +
@@ -602,7 +602,7 @@ const Studio = (() => {
               '</select></label><label>Preferred service<input name="preference" maxlength="170" value="' +
               E(p.preference || last.service || "") +
               '"></label><label>Minutes<select name="duration">' +
-              [30, 60, 90, 120]
+              [30, 60]
                 .map(
                   (n) =>
                     "<option " +
@@ -640,9 +640,9 @@ const Studio = (() => {
     return false;
   }
   const menu = [
-    ["Sensual Massage", 30, 900],
-    ["Sensual Massage", 60, 1200],
-    ["Sensual Massage with FH", 60, 1300],
+    ["Sensual Massage", 30, 1000],
+    ["Sensual Massage", 60, 1300],
+    ["Sensual Massage with FH", 60, 1400],
     ["FH", 30, 1200],
     ["FH", 60, 1500],
   ];
@@ -700,10 +700,11 @@ const Studio = (() => {
   function applyMenu() {
     const i = $("menu").value,
       item = menu[i];
+    $("bookingDuration").querySelector('[value="30"]').disabled = item?.[0] === "Sensual Massage with FH";
     $("extras").hidden = !item;
-    $("coveredLabel").hidden = !item || Number(i) > 1;
+    $("coveredLabel").hidden = item?.[0] !== "Sensual Massage";
     if (!item) $("gfe").checked = false;
-    if (!item || Number(i) > 1) $("covered").checked = false;
+    if (item?.[0] !== "Sensual Massage") $("covered").checked = false;
     $("customService").hidden = !!item;
     $("bookingService").readOnly = !!item;
     if (item) {
@@ -717,6 +718,14 @@ const Studio = (() => {
     preview();
   }
   function pick(service, duration) {
+    if (![30, 60].includes(Number(duration)) ||
+        (Number(duration) !== 60 && /^Sensual Massage with FH/i.test(service))) {
+      $("menu").value = $("bookingService").value = $("bookingStart").value = "";
+      $("bookingDuration").value = "";
+      applyMenu();
+      $("matchInfo").textContent = "Previous duration unavailable. Choose a new treatment and duration.";
+      return;
+    }
     const i = menu.findIndex(
       ([name, mins]) =>
         duration == mins &&
@@ -825,7 +834,7 @@ const Studio = (() => {
       (x) => x[0] === m[0] && x[1] == $("bookingDuration").value,
     );
     $("menu").value = i < 0 ? "" : String(i);
-    if (i < 0) $("bookingService").value = m[0];
+    if (i < 0) $("bookingService").value = "";
     applyMenu();
   });
   $("bookingStart").addEventListener("optionsupdated", preview);

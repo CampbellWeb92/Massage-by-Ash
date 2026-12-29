@@ -49,7 +49,7 @@
         "logo": "https://massagebyash.co.za/logo.webp",
         "description": "Private, appointment-only massage services in Parkmore, Sandton.",
         "telephone": "+27 79 556 7346",
-        "priceRange": "R900-R1500",
+        "priceRange": "R1000-R1500",
         "areaServed": [
           {"@type": "Place", "name": "Parkmore"},
           {"@type": "Place", "name": "Sandton"},
@@ -378,11 +378,11 @@
             <h3>Sensual Massage</h3>
             <span class="sub">With hand/foot release</span>
             <div class="price-list">
-              <button type="button" class="price-item service-option-link" data-book-service="sensual-30" aria-label="Choose Sensual Massage for 30 minutes in the WhatsApp booking form">
-                <span class="price-duration">30 Mins</span><strong class="price-amount">R900</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-30" aria-label="Choose Sensual Massage for 30 minutes at R1000 in the WhatsApp booking form">
+                <span class="price-duration">30 Mins</span><strong class="price-amount">R1000</strong><span class="book-cue" aria-hidden="true">Book →</span>
               </button>
-              <button type="button" class="price-item service-option-link" data-book-service="sensual-60" aria-label="Choose Sensual Massage for 1 hour in the WhatsApp booking form">
-                <span class="price-duration">1 Hour</span><strong class="price-amount">R1200</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-60" aria-label="Choose Sensual Massage for 60 minutes at R1300 in the WhatsApp booking form">
+                <span class="price-duration">1 Hour</span><strong class="price-amount">R1300</strong><span class="book-cue" aria-hidden="true">Book →</span>
               </button>
             </div>
             <p class="extra-note">Covered oral can be added for R100.</p>
@@ -403,10 +403,10 @@
             <span class="sub">Covered oral included</span>
             <div class="price-list">
               <div class="price-item" aria-disabled="true">
-                <span class="price-duration">30 Mins</span><strong class="price-amount">Not available</strong><span class="book-cue">Duration too short</span>
+                <span class="price-duration">30 Mins</span><strong class="price-amount">Not offered</strong><span class="book-cue">Duration too short</span>
               </div>
-              <button type="button" class="price-item service-option-link" data-book-service="sensual-fh-60" aria-label="Choose Sensual Massage with FH for 1 hour in the WhatsApp booking form">
-                <span class="price-duration">1 Hour</span><strong class="price-amount">R1300</strong><span class="book-cue" aria-hidden="true">Book →</span>
+              <button type="button" class="price-item service-option-link" data-book-service="sensual-fh-60" aria-label="Choose Sensual Massage with FH for 60 minutes at R1400 in the WhatsApp booking form">
+                <span class="price-duration">1 Hour</span><strong class="price-amount">R1400</strong><span class="book-cue" aria-hidden="true">Book →</span>
               </button>
             </div>
           </div>
@@ -424,10 +424,10 @@
             <h3>FH</h3>
             <span class="sub">No massage included</span>
             <div class="price-list">
-              <button type="button" class="price-item service-option-link" data-book-service="fh-30" aria-label="Choose FH for 30 minutes in the WhatsApp booking form">
+              <button type="button" class="price-item service-option-link" data-book-service="fh-30" aria-label="Choose FH for 30 minutes at R1200 in the WhatsApp booking form">
                 <span class="price-duration">30 Mins</span><strong class="price-amount">R1200</strong><span class="book-cue" aria-hidden="true">Book →</span>
               </button>
-              <button type="button" class="price-item service-option-link" data-book-service="fh-60" aria-label="Choose FH for 1 hour in the WhatsApp booking form">
+              <button type="button" class="price-item service-option-link" data-book-service="fh-60" aria-label="Choose FH for 60 minutes at R1500 in the WhatsApp booking form">
                 <span class="price-duration">1 Hour</span><strong class="price-amount">R1500</strong><span class="book-cue" aria-hidden="true">Book →</span>
               </button>
             </div>
@@ -580,20 +580,19 @@
 
             <select id="service" name="service" class="form-hidden-select" tabindex="-1" aria-hidden="true">
               <option value="">Choose a service</option>
-              <option value="sensual-30" data-title="Sensual Massage" data-duration="30" data-price="900" data-covered-addon="true">Sensual Massage · 30 mins · R900</option>
-              <option value="sensual-60" data-title="Sensual Massage" data-duration="60" data-price="1200" data-covered-addon="true">Sensual Massage · 60 mins · R1200</option>
-              <option value="sensual-fh-60" data-title="Sensual Massage with FH" data-duration="60" data-price="1300">Sensual Massage with FH · 60 mins · R1300</option>
+              <option value="sensual-30" data-title="Sensual Massage" data-duration="30" data-price="1000" data-covered-addon="true">Sensual Massage · 30 mins · R1000</option>
+              <option value="sensual-60" data-title="Sensual Massage" data-duration="60" data-price="1300" data-covered-addon="true">Sensual Massage · 60 mins · R1300</option>
+              <option value="sensual-fh-60" data-title="Sensual Massage with FH" data-duration="60" data-price="1400">Sensual Massage with FH · 60 mins · R1400</option>
               <option value="fh-30" data-title="FH" data-duration="30" data-price="1200">FH · 30 mins · R1200</option>
               <option value="fh-60" data-title="FH" data-duration="60" data-price="1500">FH · 60 mins · R1500</option>
             </select>
 
             <div class="service-choice-grid" role="radiogroup" aria-label="Choose a service">
-              <button type="button" class="booking-service-choice" data-service-value="sensual-30" role="radio" aria-checked="false"><span>Sensual Massage</span><small>30 minutes</small><strong>R900</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="sensual-60" role="radio" aria-checked="false"><span>Sensual Massage</span><small>60 minutes</small><strong>R1200</strong></button>
-
-              <button type="button" class="booking-service-choice" data-service-value="sensual-fh-60" role="radio" aria-checked="false"><span>Sensual Massage with FH</span><small>60 minutes</small><strong>R1300</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="fh-30" role="radio" aria-checked="false"><span>FH</span><small>30 minutes</small><strong>R1 200</strong></button>
-              <button type="button" class="booking-service-choice" data-service-value="fh-60" role="radio" aria-checked="false"><span>FH</span><small>60 minutes</small><strong>R1 500</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="sensual-30" role="radio" aria-checked="false"><span>Sensual Massage</span><small>30 minutes</small><strong>R1000</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="sensual-60" role="radio" aria-checked="false"><span>Sensual Massage</span><small>60 minutes</small><strong>R1300</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="sensual-fh-60" role="radio" aria-checked="false"><span>Sensual Massage with FH</span><small>60 minutes</small><strong>R1400</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="fh-30" role="radio" aria-checked="false"><span>FH</span><small>30 minutes</small><strong>R1200</strong></button>
+              <button type="button" class="booking-service-choice" data-service-value="fh-60" role="radio" aria-checked="false"><span>FH</span><small>60 minutes</small><strong>R1500</strong></button>
             </div>
             <small class="field-help booking-choice-help" id="serviceHelp">Choose one service to continue.</small>
 
