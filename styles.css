@@ -1042,4 +1042,14 @@ input:focus,textarea:focus{
   .status-pill{justify-self:start}
 }
 
-
+/* Protect hero images */
+.hero-media,
+.hero-media img,
+.hero-media source {
+    pointer-events: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}

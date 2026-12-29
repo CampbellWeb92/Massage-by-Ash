@@ -245,7 +245,10 @@
     </div>
 
     <div class="hero">
-      <picture class="hero-media" aria-hidden="true">
+      <picture class="hero-media"
+         aria-hidden="true"
+         oncontextmenu="return false;"
+         ondragstart="return false;">
         <source media="(max-width: 768px)" srcset="hero-mobile.webp" width="720" height="960">
         <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
       </picture>

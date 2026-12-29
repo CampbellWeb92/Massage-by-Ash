@@ -671,3 +671,15 @@
     });
   });
 })();
+/* Protect hero image */
+document.querySelectorAll('.hero-media img').forEach(img => {
+    img.setAttribute('draggable', 'false');
+});
+
+document.querySelectorAll('.hero').forEach(hero => {
+    hero.addEventListener('contextmenu', event => {
+        if (!event.target.closest('a, button')) {
+            event.preventDefault();
+        }
+    });
+});
