@@ -18,6 +18,22 @@
     element.textContent = String(new Date().getFullYear());
   });
 
+  const stickyBar = document.querySelector(".sticky-navigation");
+  if (stickyBar) {
+    const measureNavigation = () => document.documentElement.style.setProperty(
+      "--nav-height", stickyBar.offsetHeight + "px"
+    );
+    measureNavigation();
+    if ("ResizeObserver" in window) new ResizeObserver(measureNavigation).observe(stickyBar);
+    else window.addEventListener("resize", measureNavigation);
+  }
+
+  document.querySelectorAll(".service-card .service-image").forEach(frame => {
+    for (const action of ["contextmenu", "dragstart"]) {
+      frame.addEventListener(action, event => event.preventDefault());
+    }
+  });
+
   const backToTop = byId("backToTop");
   const updateBackToTop = () => {
     if (!backToTop) return;

@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="preload" as="script" href="assets/js/age-gate.js?v=1">
   <link rel="stylesheet" href="assets/css/styles.css?v=20261229">
-  <link rel="stylesheet" href="assets/css/ash-layout.css?v=11">
+  <link rel="stylesheet" href="assets/css/ash-layout.css?v=12">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Massage by Ash | Private Appointments in Parkmore">
@@ -113,11 +113,11 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="assets/js/schedule-config.js" defer></script>
-  <script src="assets/js/main.js?v=20261228refined" defer></script>
+  <script src="assets/js/main.js?v=20261229nav" defer></script>
 
   <style>
     /* Keep the Philosophy card clear of the hero image. */
-    #hero + #philosophy {
+    #intro + #philosophy {
       margin-top: 0;
       padding-top: clamp(30px, 4vw, 50px);
     }
@@ -198,11 +198,11 @@
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header id="hero">
-    <div class="announcement-bar">
+  <div id="hero" class="announcement-bar">
       <p>Massage by Ash · Adults 18+ · Private appointments only</p>
     </div>
 
+    <div class="sticky-navigation">
     <div class="topbar" id="site-navigation">
       <div class="brand">
         <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
@@ -238,6 +238,8 @@
       </nav>
     </div>
 
+  </div>
+  <header id="intro">
     <div class="sparkles" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
@@ -339,7 +341,7 @@
             <picture class="mobile-photo">
               <source type="image/webp" media="(max-width: 768px)" srcset="assets/mobile/sensualash.webp">
               <source type="image/webp" srcset="sensual.webp">
-              <img src="sensual.jpg" width="1080" height="719" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              <img draggable="false" src="sensual.jpg" width="1080" height="719" loading="lazy" fetchpriority="low" decoding="async" alt="">
             </picture>
           </div>
           <div class="service-content">
@@ -362,7 +364,7 @@
             <picture class="mobile-photo">
               <source type="image/webp" media="(max-width: 768px)" srcset="assets/mobile/sensualfh.webp">
               <source type="image/webp" srcset="sensualfh.webp">
-              <img class="service-portrait" src="sensualfh.jpg" width="1080" height="1410" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              <img draggable="false" class="service-portrait" src="sensualfh.jpg" width="1080" height="1410" loading="lazy" fetchpriority="low" decoding="async" alt="">
             </picture>
             <span class="badge">Popular</span>
           </div>
@@ -385,7 +387,7 @@
             <picture class="mobile-photo">
               <source type="image/webp" media="(max-width: 768px)" srcset="assets/mobile/extra.webp?v=2">
               <source type="image/webp" srcset="extra.webp?v=2">
-              <img src="extra.jpg" width="1080" height="781" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              <img draggable="false" src="extra.jpg" width="1080" height="781" loading="lazy" fetchpriority="low" decoding="async" alt="">
             </picture>
           </div>
           <div class="service-content">
@@ -407,7 +409,7 @@
             <picture class="mobile-photo">
               <source type="image/webp" media="(max-width: 768px)" srcset="assets/mobile/gfe.webp?v=2">
               <source type="image/webp" srcset="gfe.webp?v=2">
-              <img class="service-portrait" src="gfe.jpg" width="1080" height="1394" loading="lazy" fetchpriority="low" decoding="async" alt="">
+              <img draggable="false" class="service-portrait" src="gfe.jpg" width="1080" height="1394" loading="lazy" fetchpriority="low" decoding="async" alt="">
             </picture>
           </div>
           <div class="service-content">

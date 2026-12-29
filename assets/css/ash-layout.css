@@ -1451,9 +1451,9 @@
   --section-gap: clamp(24px, 3vw, 48px);
   --section-inset: clamp(24px, 3vw, 44px);
 }
-.public-site #hero + #philosophy,
-.public-site #hero + #main-content { margin-top: var(--section-gap); }
-.public-site #hero + #philosophy { padding-top: 0; }
+.public-site #intro + #philosophy,
+.public-site #intro + #main-content { margin-top: var(--section-gap); }
+.public-site #intro + #philosophy { padding-top: 0; }
 .public-site #philosophy,
 .public-site #rates-and-services,
 .public-site #before-you-book,
@@ -1546,3 +1546,29 @@
   .public-site { scroll-behavior: auto; }
   .public-site *, .public-site *::before, .public-site *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Place the bar outside the hero so it can stay visible throughout the page. */
+.public-site .sticky-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #091711;
+  box-shadow: 0 1px 0 rgba(194,167,124,.22), 0 4px 14px rgba(0,0,0,.14);
+}
+html:has(.sticky-navigation) {
+  scroll-padding-top: calc(var(--nav-height, 90px) + 8px);
+}
+@media (max-width:900px) {
+  html:has(#mainNavigation.is-open) { overflow: hidden }
+  body.public-site:has(#mainNavigation.is-open) { overflow: clip }
+}
+.service-card .service-image,
+.service-card .service-image * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.service-card .service-image picture,
+.service-card .service-image img { pointer-events: none }
