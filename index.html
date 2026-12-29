@@ -151,6 +151,37 @@
   }
 
   </style>
+  <style>
+    img[src="logo.webp"], .hero-logo, .hero-media, .hero-media img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    a:has(> img[src="logo.webp"]), .verification-art, .hero {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+    .hero-actions a { -webkit-touch-callout: default; }
+  </style>
+  <script>
+    (() => {
+      function guardArtwork(event) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('.hero') && !target.closest('a, button, input, textarea, select')) {
+          event.preventDefault();
+          return;
+        }
+        if (target.closest('.verification-art, .hero-logo, img[src="logo.webp"]') || target.closest('a')?.querySelector('img[src="logo.webp"]')) {
+          event.preventDefault();
+        }
+      }
+      document.addEventListener('contextmenu', guardArtwork, true);
+      document.addEventListener('dragstart', guardArtwork, true);
+    })();
+  </script>
 </head>
 <body class="public-site">
   <svg class="line-symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +237,7 @@
     <div class="topbar" id="site-navigation">
       <div class="brand">
         <a href="#hero" aria-label="Go to the top of the Massage by Ash website">
-          <img src="logo.webp" width="640" height="427" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)">
+          <img src="logo.webp" width="640" height="427" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)" draggable="false">
         </a>
       </div>
 
@@ -245,12 +276,9 @@
     </div>
 
     <div class="hero">
-      <picture class="hero-media"
-         aria-hidden="true"
-         oncontextmenu="return false;"
-         ondragstart="return false;">
+      <picture class="hero-media" aria-hidden="true">
         <source media="(max-width: 768px)" srcset="hero-mobile.webp" width="720" height="960">
-        <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
+        <img src="hero-desktop.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async" draggable="false">
       </picture>
       <div class="hero-inner">
         <span class="eyebrow"><svg class="line-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Parkmore · Sandton</span>

@@ -9,6 +9,37 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0" defer></script>
 <script src="assets/js/schedule-config.js" defer></script>
 <script src="assets/js/fans.js?v=2" defer></script>
+  <style>
+    img[src="logo.webp"], .hero-logo, .hero-media, .hero-media img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    a:has(> img[src="logo.webp"]), .verification-art, .hero {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+    .hero-actions a { -webkit-touch-callout: default; }
+  </style>
+  <script>
+    (() => {
+      function guardArtwork(event) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('.hero') && !target.closest('a, button, input, textarea, select')) {
+          event.preventDefault();
+          return;
+        }
+        if (target.closest('.verification-art, .hero-logo, img[src="logo.webp"]') || target.closest('a')?.querySelector('img[src="logo.webp"]')) {
+          event.preventDefault();
+        }
+      }
+      document.addEventListener('contextmenu', guardArtwork, true);
+      document.addEventListener('dragstart', guardArtwork, true);
+    })();
+  </script>
 </head>
 <body>
 <header class="fans-header"><a class="home-link" href="index.html#gallery-showcase">← Back to website</a><a href="index.html" aria-label="Massage by Ash home"><img class="fans-logo" src="logo.webp" alt="Massage by Ash round logo" draggable="false"></a></header>

@@ -13,6 +13,37 @@
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/legal.css?v=20261223matte">
   <link rel="stylesheet" href="assets/css/ash-layout.css?v=4">
+  <style>
+    img[src="logo.webp"], .hero-logo, .hero-media, .hero-media img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    a:has(> img[src="logo.webp"]), .verification-art, .hero {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+    }
+    .hero-actions a { -webkit-touch-callout: default; }
+  </style>
+  <script>
+    (() => {
+      function guardArtwork(event) {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('.hero') && !target.closest('a, button, input, textarea, select')) {
+          event.preventDefault();
+          return;
+        }
+        if (target.closest('.verification-art, .hero-logo, img[src="logo.webp"]') || target.closest('a')?.querySelector('img[src="logo.webp"]')) {
+          event.preventDefault();
+        }
+      }
+      document.addEventListener('contextmenu', guardArtwork, true);
+      document.addEventListener('dragstart', guardArtwork, true);
+    })();
+  </script>
 </head>
 <body class="legal-page">
   <!-- Display-only logo palette: retain original artwork, letterforms, detail and transparency. -->
@@ -29,7 +60,7 @@
   </svg>
 
   <header class="legal-header">
-    <a href="index.html" aria-label="Return to Massage by Ash home"><img src="logo.webp" width="240" height="245" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)"></a>
+    <a href="index.html" aria-label="Return to Massage by Ash home"><img src="logo.webp" width="240" height="245" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)" draggable="false"></a>
   </header>
   <main class="legal-main">
     <div class="legal-intro">
