@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/playfair-display-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-400-italic.woff2") format("woff2");
+}
+.public-site .hero h1 {
+  font-family: "Playfair Display", var(--heading);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.015em;
+  color: #ecd5ae;
+  background: none;
+  animation: none;
+  text-shadow: 0 2px 7px rgba(0,0,0,.64);
+}
+.public-site .hero h1 em {
+  font-family: inherit;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: inherit;
+}
+.nav .nav-extra .exclusive-link { gap: .5em; }
+.nav .exclusive-link svg {
+  flex: none;
+  color: #c2a77c;
+  pointer-events: none;
+}

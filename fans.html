@@ -43,9 +43,23 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lora-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/typography.css?v=1">
+  <link rel="stylesheet" href="assets/css/website-return.css">
 </head>
 <body>
-<header class="fans-header"><a class="home-link back" href="index.html#gallery-showcase">← Back to website</a><a href="index.html" aria-label="Massage by Ash home"><img class="fans-logo" src="logo.webp" alt="Massage by Ash round logo" draggable="false"></a></header>
+  <!-- Display-only logo palette: retain original artwork, letterforms, detail and transparency. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
+    <defs>
+      <filter id="ashMatteLogo" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 -5 0 -0.30" result="goldMask"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0.1196 0.3484 0.0520 0 0.34  0.1219 0.3551 0.0530 0 0.22  0.1104 0.3216 0.0480 0 0.095  0 0 0 1 0" result="matteGold"/>
+        <feComposite in="SourceGraphic" in2="goldMask" operator="out" result="nonGold"/>
+        <feComposite in="matteGold" in2="goldMask" operator="in" result="recolouredGold"/>
+        <feComposite in="nonGold" in2="recolouredGold" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+      </filter>
+    </defs>
+  </svg>
+
+<header class="fans-header"><a class="home-link back" href="index.html#gallery-showcase">Back to website</a><a href="index.html" aria-label="Massage by Ash home"><img class="fans-logo" src="logo.webp" alt="Massage by Ash logo" style="filter:url(#ashMatteLogo)" draggable="false"></a></header>
 <main>
 <section class="intro">
 <p class="eyebrow">Massage by Ash • Members only</p>
@@ -55,7 +69,7 @@
     Unlock all photographs for 30 days with your personal access code.
     <br>
     <br>
-    <b>Explicit content available exclusivley on OnlyFans.</b></p>
+    <b>Explicit content available exclusively on OnlyFans.</b></p>
 <div class="price">R100 <span>/ 30 days</span></div>
 <div class="actions"><button class="gold" id="showPay">Unlock gallery</button><button class="outline" id="showLogin">Enter access code</button></div>
 <a class="text-link" id="recover" href="https://wa.me/27795567346?text=Hello%2C%20I%20need%20help%20recovering%20my%20Fans%20Gallery%20access%20code." target="_blank" rel="noopener">Forgot your access code?</a>
@@ -73,7 +87,7 @@
 <dialog id="payDialog" aria-labelledby="payTitle"><div class="dialog-inner">
 <button class="close" data-close="payDialog" aria-label="Close payment details">×</button><h2 id="payTitle">Unlock for R100</h2><p>30-day access begins once your payment has been verified.</p>
 <div class="payment"><h3>Instant EFT</h3><dl><dt>Bank</dt><dd>GoTyme Bank</dd><dt>Account holder</dt><dd>CampbellWeb</dd><dt>Account number</dt><dd>53002704556</dd><dt>Account type</dt><dd>Current Account</dd><dt>Branch code</dt><dd>678910</dd></dl><h3>PayShap</h3><p>060 699 0845</p></div>
-<form id="payForm"><label>Your name<input id="customerName" required maxlength="100" autocomplete="name"></label><label>Your WhatsApp number (with country code)<input id="customerPhone" required type="tel" autocomplete="tel" placeholder="+27 79 123 4567"></label><label>Payment method<select id="method"><option>Instant EFT</option><option>PayShap</option></select></label><label>Bank transaction ID / payment reference<input id="reference" required maxlength="150" placeholder="Unique transaction ID for this payment"></label>
+<form id="payForm"><label>Your name<input id="customerName" required maxlength="100" autocomplete="name"></label><label>Your WhatsApp number<input id="customerPhone" required type="tel" autocomplete="tel" placeholder="+27 79 123 4567"></label><label>Payment method<select id="method"><option>Instant EFT</option><option>PayShap</option></select></label><label>Bank transaction ID / payment reference<input id="reference" required maxlength="150" placeholder="Unique transaction ID for this payment"></label>
 <p class="muted">Use a unique transaction reference for each payment or renewal. After paying R100, submit your request to Ash’s schedule app and attach your proof of payment in WhatsApp. Your reusable access code will be sent via WhatsApp once approved.</p><button id="submitPayment" class="gold wide" type="submit">Submit payment request &amp; open WhatsApp</button><a class="text-link" id="payWhatsApp" hidden target="_blank" rel="noopener">Open WhatsApp again</a><p id="payError" role="status"></p></form></div></dialog>
 <dialog id="loginDialog" aria-labelledby="loginTitle"><div class="dialog-inner"><button class="close" data-close="loginDialog" aria-label="Close access code form">×</button><h2 id="loginTitle">Enter your access code</h2><form id="loginForm"><label>WhatsApp number<input id="loginPhone" type="tel" required placeholder="+27..." autocomplete="tel"></label><label>30-day access code<input id="loginCode" type="password" required autocomplete="current-password" spellcheck="false" maxlength="50"></label><p class="muted">Use the same code every time you log in during your paid 30-day membership. Enter the WhatsApp number you used when paying.</p><button type="submit" id="unlock" class="gold wide">Unlock my gallery</button><p id="loginError" role="status"></p></form><a class="text-link" id="recoverLogin" href="https://wa.me/27795567346" target="_blank" rel="noopener">Request a replacement code via WhatsApp</a></div></dialog>
 <dialog id="recoveryDialog" aria-labelledby="recoveryTitle"><div class="dialog-inner"><button class="close" data-close="recoveryDialog" aria-label="Close">×</button><h2 id="recoveryTitle">Recover your access code</h2><p>Send a recovery request to Ash and continue in WhatsApp. Your existing membership expiry will not change.</p><form id="recoveryForm"><label>Your name<input id="recoveryName" required maxlength="100" autocomplete="name"></label><label>Registered WhatsApp number<input id="recoveryPhone" type="tel" required autocomplete="tel" placeholder="+27..."></label><button id="submitRecovery" type="submit" class="gold wide">Request replacement code</button><p id="recoveryError" role="status"></p><a id="recoveryWhatsApp" class="text-link" hidden target="_blank" rel="noopener">Open WhatsApp again</a></form></div></dialog>

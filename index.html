@@ -181,6 +181,9 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lora-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/typography.css?v=1">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/playfair-display-500-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/playfair-display-400-italic.woff2">
+  <link rel="stylesheet" href="assets/css/hero-and-gallery.css">
 </head>
 <body class="public-site">
   <svg class="line-symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -257,7 +260,11 @@
             <a href="#hours">Hours</a>
             <a href="#location">Location</a>
             <a href="#payment">Payment Methods</a>
-            <a href="fans.html">Exclusive Fans Gallery</a>
+            <a href="fans.html" class="exclusive-link">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M3 7l5 4 4-7 4 7 5-4-2 10H5zM6 20h12"/>
+              </svg>Exclusive Fans Gallery
+            </a>
           </div>
         </div>
         <div class="nav-side">
@@ -807,27 +814,6 @@
           <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 20</span>
         </div>
       </div>
-    <div class="container center" style="margin:24px auto 0;text-align:center">
-
-  <a class="btn btn-gold" href="fans.html"
-     style="display:inline-flex;align-items:center;justify-content:center;gap:10px;">
-
-    <svg width="30" height="30" viewBox="0 0 24 24"
-         fill="currentColor"
-         aria-hidden="true"
-         style="flex-shrink:0;">
-      <path d="M2 7l5 4 5-8 5 8 5-4-3 12H5L2 7z"/>
-      <rect x="5" y="20" width="14" height="2" rx="1"/>
-      <circle cx="2" cy="6" r="1.5"/>
-      <circle cx="12" cy="2" r="1.5"/>
-      <circle cx="22" cy="6" r="1.5"/>
-    </svg>
-
-    View Exclusive Fans Gallery
-
-  </a>
-
-</div>
     </section>
   </main>
 
