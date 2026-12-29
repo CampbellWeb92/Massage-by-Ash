@@ -8,9 +8,6 @@
   <meta name="theme-color" content="#06452f">
   <link rel="canonical" href="https://massagebyash.co.za/tips.html">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular.woff" crossorigin>
-  <link rel="preload" as="font" type="font/woff" href="assets/fonts/CormorantGaramond_400Regular_Italic.woff" crossorigin>
-  <link rel="preload" as="font" type="font/woff" href="assets/fonts/Montserrat_400Regular.woff" crossorigin>
   <link rel="stylesheet" href="assets/css/legal.css?v=20261223matte">
   <link rel="stylesheet" href="assets/css/ash-layout.css?v=10">
 
@@ -25,7 +22,7 @@
     .sparkle { position: absolute; width: 3px; height: 3px; background: #c4a46d; border-radius: 50%; box-shadow: 0 0 8px #c4a46d; animation: twinkle 4s infinite alternate; }
     @keyframes twinkle { 0%, 100% { opacity: .1; transform: scale(.5); } 50% { opacity: .8; transform: scale(1.2); } }
     .tips-card { text-align: center; }
-    .tips-card .appreciation { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-style: italic; color: #c4a46d; margin: 25px 0; }
+    .tips-card .appreciation { font-family: var(--heading); font-size: 25px; font-style: italic; color: #c4a46d; margin: 25px 0; }
     .tips-card .payment-button { display: block; width: fit-content; max-width: 100%; margin: 25px auto 12px; padding: 16px 25px; border-radius: 6px; background: #c4a46d; color: #080b09; text-decoration: none; font-weight: 600; transition: background .3s, transform .3s, box-shadow .3s; }
     .tips-card .payment-button:hover { background: #d9bd8d; transform: translateY(-2px); box-shadow: 0 5px 25px rgba(196,164,109,.25); }
     .tips-card .payment-button:focus-visible { outline: 2px solid #c4a46d; outline-offset: 5px; }
@@ -63,6 +60,9 @@
       document.addEventListener('dragstart', guardArtwork, true);
     })();
   </script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunito-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lora-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/typography.css?v=1">
 </head>
 
 <body class="legal-page">

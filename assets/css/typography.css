@@ -1,0 +1,43 @@
+@font-face {
+  font-family: "Lora";
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/nunito-sans-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/nunito-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --body: "Nunito Sans", Arial, sans-serif;
+  --heading: "Lora", Georgia, serif;
+}
+body { font-family: var(--body); font-weight: 450; }
+button, input, select, textarea { font-family: var(--body); }
+h1, h2, h3 { text-wrap: balance; }
+.public-site .hero h1 { line-height: 1.06; }
+.public-site .service-content h3 { line-height: 1.18; }
+.public-site .service-content p, .legal-page .legal-card p { line-height: 1.65; }
+@media (max-width: 540px) {
+  .public-site .hero h1 { font-size: min(14vw, 4.6rem); }
+  .legal-page h1 { font-size: clamp(1.95rem, 9vw, 2.9rem); }
+}

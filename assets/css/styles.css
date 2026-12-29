@@ -832,7 +832,7 @@ a {
 
 .booking-signoff strong {
   color: var(--gold);
-  font-family: "Cormorant Garamond", serif;
+  font-family: var(--heading);
   font-size: 1.6rem;
   font-weight: 600;
 }
