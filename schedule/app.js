@@ -760,6 +760,7 @@ function renderManualBookingOptions(){
   sel.disabled=manualBookingSaving||!slots.length;
   $('addBookingBtn').disabled=manualBookingSaving||!slots.length;
   const status=$('manualBookingAvailability');
+  sel.dispatchEvent(new Event('optionsupdated'));
   if(getDayData(date).wholeDay)status.textContent='This date is blocked. Unblock it and save the Schedule changes first.';
   else if(baseAvailabilityForDay(date).closed)status.textContent='Closed on this date. To open it, set and save custom hours in Schedule first.';
   else if(!slots.length)status.textContent='No available starts for this duration and buffer. Choose another date or duration.';
@@ -1104,6 +1105,8 @@ function manualBookingMessage(text,error=false){
 function setManualBookingSaving(saving){
   manualBookingSaving=saving;hideSuggestions();
   for(const id of ['bookingDate','bookingDuration','bookingBuffer','bookingService','bookingClient','bookingPhone','bookingNotes'])$(id).disabled=saving;
+  for(const id of ['menu','gfe','covered','frequency'])$(id).disabled=saving;
+  $('visits').disabled=saving||!$('frequency').value;
   $('addBookingBtn').textContent=saving?'Saving…':'Save Confirmed Booking';
   renderManualBookingOptions();
 }
@@ -1139,7 +1142,7 @@ $('bookingDate')?.addEventListener('change',async()=>{
   const date=$('bookingDate').value;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||isoDate(parseISODate(date))!==date){manualBookingMessage('Choose a valid appointment date.',true);return;}
   adminSelectedDate=date;adminViewDate=startOfMonth(parseISODate(date));$('bookingStart').value='';
-  manualBookingMessage('');await loadAdminDraft();renderAdmin();renderBookingsPanels();
+  renderManualBookingOptions();manualBookingMessage('');await loadAdminDraft();renderAdmin();renderBookingsPanels();
 });
 $('addManualBlockBtn')?.addEventListener('click',async()=>{const start=$('manualBlockStart').value,end=$('manualBlockEnd').value,note=$('manualBlockNote').value.trim();if(!start||!end||timeToMinutes(end)<=timeToMinutes(start)){message('Choose a valid start and end time.',true);return;}if(rangeConflicts(adminSelectedDate,start,end)){message('That block overlaps an existing booking or block.',true);return;}const duration=timeToMinutes(end)-timeToMinutes(start);const {error}=await db.from('appointments').insert({day:adminSelectedDate,start_time:start,end_time:end,blocked_until_time:end,duration_minutes:duration,buffer_minutes:0,kind:'manual_block',status:'confirmed',service:'Manual block',client_name:'',client_phone:'',client_type:'',client_notes:'',public_note:note,source:'admin'});if(error){message('Could not add time block.',true);return;}await loadPublicData();await loadAppointments();renderBookingsPanels();renderAdminBookingOptions();message('Time range blocked.');});
 $('bookingDuration')?.addEventListener('change',renderAdminBookingOptions);
@@ -1185,7 +1188,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
     const active=panel.dataset.adminPanel===tabName;
     panel.classList.toggle('hidden',!active);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-hidden',String(!active));
   });
-  const showCalendar=['day','manual-booking','location'].includes(tabName);
+  const showCalendar=['day','location'].includes(tabName);
   $('adminCalendarPanel').hidden=!showCalendar;
   $('adminGrid').classList.toggle('single-panel',!showCalendar);
   $('adminDateContext').hidden=!showCalendar;
@@ -1202,7 +1205,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');
     if(tabName==='home')document.querySelector('.admin-card').scrollTop=0;
     else if(tabName==='day')$('adminCalendarPanel').scrollIntoView({block:'start'});
-    else if(tabName==='manual-booking')$('bookingDate').scrollIntoView({behavior:'auto',block:'center'});
+    else if(tabName==='manual-booking')panel.scrollIntoView({block:'start'});
     else panel?.scrollIntoView({behavior:'auto',block:'start'});
   });
 }

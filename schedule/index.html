@@ -16,8 +16,8 @@
   <link rel="manifest" href="manifest.webmanifest?v=20261228fansv4">
   <link rel="icon" type="image/png" href="images/app-icon-192.png?v=20261223brand">
   <link rel="apple-touch-icon" href="images/app-icon-192.png?v=20261223brand">
-  <link rel="stylesheet" href="styles.css?v=20261223counts">
-  <link rel="stylesheet" href="fans-admin.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=20261229sort1">
+  <link rel="stylesheet" href="fans-admin.css?v=20261229sort1">
 </head>
 <body>
   <div id="setupBanner" class="setup-banner hidden">
@@ -289,24 +289,34 @@
           </div>
 
           <div id="manualBookingPanel" class="admin-tab-panel hidden" data-admin-panel="manual-booking">
-            <div class="manage-heading"><strong>Manually Add Booking</strong><small>Record an appointment received by WhatsApp, phone or in person. It is confirmed immediately and reserves the selected time.</small></div>
-            <form id="manualBookingForm">
-              <div class="range-grid">
-                <label for="bookingDate">Appointment date<input id="bookingDate" type="date" required></label>
-                <label for="bookingDuration">Duration<select id="bookingDuration" required><option value="30" selected>30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label>
-                <label for="bookingStart">Available start time<select id="bookingStart" required><option value="">Choose time</option></select></label>
-                <label for="bookingBuffer">Buffer<select id="bookingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
-              </div>
-              <p id="manualBookingAvailability" class="admin-help manual-booking-availability" role="status"></p>
-              <div class="range-grid">
-                <div id="clientPicker"><label for="bookingClient">Client name<input id="bookingClient" type="text" maxlength="120" autocomplete="off" aria-controls="clientSuggestions" aria-expanded="false" role="combobox" aria-haspopup="dialog" placeholder="Start typing a name"></label><div id="clientSuggestions" role="dialog" aria-label="Select a returning client" hidden></div></div>
+            <div class="manage-heading"><strong>New booking</strong><small>Saving confirms the appointment and reserves the time.</small></div>
+<form id="manualBookingForm">
+  <section class="bookGroup">
+    <h4>1 · Treatment</h4>
+    <label>Choose a treatment<select id="menu"></select></label>
+    <label id="customService" for="bookingService">Custom service<input id="bookingService" type="text" maxlength="200" placeholder="Service name and price, e.g. Massage R500"></label>
+    <div id="extras" class="tools"><label><input type="checkbox" id="gfe"> GFE +R300</label><label id="coveredLabel"><input type="checkbox" id="covered"> Covered oral +R100</label></div>
+  </section>
+  <section class="bookGroup">
+    <h4>2 · Date &amp; time</h4>
+    <label for="bookingDate">Appointment date<input id="bookingDate" type="date" required></label>
+    <div class="range-grid timePair"><label for="bookingDuration">Duration<select id="bookingDuration" required><option value="30" selected>30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></label><label for="bookingBuffer">Break after<select id="bookingBuffer"><option value="0">0 min</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label></div>
+    <label for="bookingStart">Available start time<select id="bookingStart" required><option value="">Choose time</option></select></label>
+    <p id="manualBookingAvailability" class="admin-help manual-booking-availability" role="status"></p>
+  </section>
+  <section class="bookGroup">
+    <h4>3 · Client</h4>
+    <div class="range-grid"><div id="clientPicker"><label for="bookingClient">Client name<input id="bookingClient" type="text" maxlength="120" autocomplete="off" aria-controls="clientSuggestions" aria-expanded="false" role="combobox" aria-haspopup="dialog" placeholder="Start typing a name"></label><div id="clientSuggestions" role="dialog" aria-label="Select a returning client" hidden></div></div>
                 <label for="bookingPhone">Client phone<input id="bookingPhone" type="tel" maxlength="60" autocomplete="off" placeholder="Optional"></label>
               </div>
-              <div id="matchInfo"></div><label>Treatment<select id="menu"></select></label><div id="extras" class="tools"><label><input type="checkbox" id="gfe"> GFE +R300</label><label id="coveredLabel"><input type="checkbox" id="covered"> Covered oral +R100</label></div><div id="cost"></div>
- <div class="range-grid"><label>Repeat<select id="frequency"><option value="">Once</option><option value="7">Weekly</option><option value="14">Fortnightly</option><option value="month">Monthly</option></select></label><label>Total visits<input id="visits" type="number" min="1" max="52" value="1" disabled></label></div><p id="series"></p>
- <label for="bookingService">Service<input id="bookingService" type="text" maxlength="200" placeholder="Massage service"></label>
-              <label for="bookingNotes">Client notes<textarea id="bookingNotes" rows="3" maxlength="2000" placeholder="Optional · visible to administrators only"></textarea></label>
-              <button id="addBookingBtn" class="admin-primary full-button" type="submit">Save Confirmed Booking</button>
+              <div id="matchInfo"></div>
+  </section>
+  <details id="bookingExtra"><summary>Repeat visits &amp; private notes</summary>
+    <div class="range-grid"><label>Repeat<select id="frequency"><option value="">Once</option><option value="7">Weekly</option><option value="14">Fortnightly</option><option value="month">Monthly</option></select></label><label>Total visits<input id="visits" type="number" min="1" max="52" value="1" disabled></label></div><p id="series"></p>
+ <label for="bookingNotes">Client notes<textarea id="bookingNotes" rows="3" maxlength="2000" placeholder="Optional · visible to administrators only"></textarea></label>
+  </details>
+  <div id="cost" role="status"></div>
+  <button id="addBookingBtn" class="admin-primary full-button" type="submit">Save Confirmed Booking</button>
               <p id="manualBookingStatus" class="save-message" role="status" aria-live="polite"></p>
               <button id="manualBookingBack" class="admin-outline full-button" type="button">View Bookings</button>
             </form>
@@ -412,7 +422,7 @@
   <label>Status<select id="fansMemberFilter"><option value="all">All members</option><option>Active</option><option>Expired</option><option>Revoked</option></select></label>
   <p id="fansMemberActionStatus" class="save-message" role="status"></p><div id="fansMembers"></div>
   <div class="admin-divider"></div>
-  <div class="manage-heading" id="fansPhotosAnchor"><strong>Manage gallery photos</strong><small>Only you, as the signed-in administrator, can see these clear watermarked previews. Tap a photograph to see it full-screen.</small></div>
+  <div class="manage-heading" id="fansPhotosAnchor"><strong>Manage gallery photos</strong><small>Only you, as the signed-in administrator, can see these clear watermarked previews. Tap to preview. Drag the handle onto another photo to move it to that position. Gallery changes save automatically.</small></div>
   <form id="fansUploadForm">
     <label class="fans-upload-label">Choose photos to add<input id="fansFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" multiple></label>
     <div id="fansUploadQueue" class="fans-upload-queue" hidden>
@@ -424,7 +434,7 @@
   </form>
   <div class="fans-grid-toolbar">
     <strong id="fansPhotoSummary" class="admin-help">Loading photographs…</strong>
-    <div class="fans-admin-actions"><button class="admin-outline" type="button" id="fansReloadPhotos">Refresh photos</button><button class="admin-outline" type="button" id="fansJumpLatest">Latest photo</button><button class="admin-outline" type="button" id="fansToggleSelect" aria-pressed="false">Select multiple</button></div>
+    <div class="fans-admin-actions"><button class="admin-outline" type="button" id="fansReloadPhotos">Refresh photos</button><button class="admin-outline" type="button" id="fansJumpLatest">Last photo</button><button class="admin-outline" type="button" id="fansToggleSelect" aria-pressed="false">Select multiple</button></div>
   </div>
   <div class="fans-admin-actions fans-bulk-bar" id="fansBulkBar" hidden>
     <strong id="fansSelectedCount">0 selected</strong>
@@ -525,6 +535,6 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=20261228fansv4"></script><script src="studio.js?v=3"></script><script src="fans-admin.js?v=4"></script>
+  <script src="app.js?v=20261229sort1"></script><script src="studio.js?v=20261229sort1"></script><script src="fans-admin.js?v=20261229sort1"></script>
 </body>
 </html>

@@ -685,10 +685,11 @@ const Studio = (() => {
       duration = +$("bookingDuration").value,
       priceNow = price($("bookingService").value);
     $("cost").textContent = [
-      priceNow
-        ? money(priceNow)
-        : "Custom price · include R and amount in the service",
-      start ? "Ends " + minutesToTime(timeToMinutes(start) + duration) : "",
+      $("bookingDate").value ? prettyDate($("bookingDate").value) : "Choose a date",
+      start ? start + " – " + minutesToTime(timeToMinutes(start) + duration) : "Choose a start time",
+      start && +$("bookingBuffer").value ? "Reserved until " + minutesToTime(timeToMinutes(start) + duration + Number($("bookingBuffer").value)) : "",
+      priceNow ? money(priceNow) : "",
+      $("frequency").value ? $("visits").value + " visits" : "",
     ]
       .filter(Boolean)
       .join("  ·  ");
@@ -703,6 +704,7 @@ const Studio = (() => {
     $("coveredLabel").hidden = !item || Number(i) > 1;
     if (!item) $("gfe").checked = false;
     if (!item || Number(i) > 1) $("covered").checked = false;
+    $("customService").hidden = !!item;
     $("bookingService").readOnly = !!item;
     if (item) {
       $("bookingDuration").value = item[1];
@@ -756,6 +758,8 @@ const Studio = (() => {
     );
   }
   function resetForm() {
+    $("bookingExtra").open = false;
+    $("visits").min = 1;
     $("frequency").value = "";
     $("visits").value = 1;
     $("visits").disabled = true;
@@ -824,6 +828,7 @@ const Studio = (() => {
     if (i < 0) $("bookingService").value = m[0];
     applyMenu();
   });
+  $("bookingStart").addEventListener("optionsupdated", preview);
   $("manualBookingForm").addEventListener("input", preview);
   $("manualBookingForm").addEventListener("change", preview);
   nameField.addEventListener("input", () => {
@@ -874,7 +879,7 @@ const Studio = (() => {
             (mins < 1440
               ? "In " + Math.floor(mins / 60) + "h " + (mins % 60) + "m"
               : prettyDate(next.day))
-          : "Choose a free time below to book.") +
+          : "Add a booking or check your calendar.") +
         "</p>",
     );
     head.classList.add("forest");
@@ -925,10 +930,16 @@ const Studio = (() => {
         row(...free.map((t) => btn(t, () => go(day, "manual-booking", t)))),
       );
     else panel.append(document.createTextNode(" · No openings"));
+    const openings = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Free times today · 30 min (" + free.length + ")";
+    openings.className = "openings";
+    if (free.length) openings.append(summary, panel.lastElementChild);
     host.append(
-      panel,
+      ...(free.length ? [openings] : [panel]),
       row(
         btn("All bookings", () => {
+          $("bookingSearch").value = "";
           $("bookingStatusFilter").value = "all";
           activateAdminTab("bookings");
         }),

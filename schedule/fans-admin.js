@@ -132,10 +132,10 @@ function renderPhotos(){
     const heading=el('div',null,'fans-photo-heading');heading.append(el('strong','Photo '+(i+1)));
     const check=el('label',null,'fans-photo-select');const input=el('input');input.type='checkbox';input.setAttribute('aria-label','Select photo '+(i+1));input.onchange=()=>toggleSelected(p.id);check.append(input,el('span','Select'));heading.append(check);
     const controls=el('div',null,'fans-admin-actions');
-    const up=button('↑',()=>move(i,-1));up.setAttribute('aria-label','Move photo '+(i+1)+' earlier');up.disabled=i===0;
-    const down=button('↓',()=>move(i,1));down.setAttribute('aria-label','Move photo '+(i+1)+' later');down.disabled=i===photos.length-1;
+    const up=button('↑',()=>move(+box.dataset.number-1,+box.dataset.number-2));up.setAttribute('aria-label','Move photo '+(i+1)+' earlier');up.disabled=i===0;
+    const down=button('↓',()=>move(+box.dataset.number-1,+box.dataset.number));down.setAttribute('aria-label','Move photo '+(i+1)+' later');down.disabled=i===photos.length-1;
     const del=button('Delete',()=>removePhoto(p));del.classList.add('fans-danger');controls.append(up,down,del);
-    box.append(frame,heading,controls);cards.append(box);
+    box.append(frame,heading,dragHandle(box,list,move),controls);cards.append(box);
   });
   list.append(cards);renderSelection();
   list.querySelectorAll('.fans-photo-preview').forEach(frame=>thumbnailObserver?thumbnailObserver.observe(frame):queueThumbnail(frame,g));
@@ -201,12 +201,100 @@ async function issue(p,n,action,ref,memberId=null,requestId=null){
   finally{busy=false;submit.disabled=false;}
 }
 function clearCode(){$('fansCodeBox').hidden=true;$('fansCode').textContent='';$('fansSendCode').removeAttribute('href');$('fansCodeExpiry').textContent='';}
-async function move(i,direction){
-  const target=i+direction;if(target<0||target>=photos.length||busy)return;busy=true;
-  try{await admin();const reordered=photos.slice();[reordered[i],reordered[target]]=[reordered[target],reordered[i]];
-    // Persist sequential ordering. Upsert updates the existing metadata in one request.
-    const rows=reordered.map((p,n)=>({id:p.id,sort_order:n,created_at:p.created_at}));const {error}=await db.from('mba_fans_photos').upsert(rows);if(error)throw error;await refresh();
-  }catch(e){photoStatus('Could not reorder: '+err(e));msg('Could not reorder: '+err(e));}finally{busy=false;}
+// Use the same pointer interaction for queued files and saved photos.
+function dragHandle(card, list, commit) {
+  const grip=button('⠿ Drag',()=>{});
+  grip.className='orderGrip';
+  grip.title='Drag to move, or use the arrow keys';
+  const index=node=>Array.prototype.indexOf.call(list.children,node);
+  grip.onkeydown=e=>{
+    const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+    if(!step||busy)return;
+    e.preventDefault();
+    const i=index(card);
+    if(list.children[i+step])commit(i,i+step);
+  };
+  grip.onpointerdown=e=>{
+    if(busy||!e.isPrimary||e.button!==0||list.children.length<2)return;
+    grip.setPointerCapture(e.pointerId);
+    let target,raf,x=e.clientX,y=e.clientY;
+    const scroll=$('adminModal').querySelector('.admin-card');
+    function highlight(){
+      target?.classList.remove('dropHere');
+      target=document.elementFromPoint(x,y)?.closest('.fans-admin-photo,.fans-upload-tile');
+      if(target===card||target?.parentNode!==list)target=null;
+      target?.classList.add('dropHere');
+    }
+    function tick(){
+      if(!card.isConnected)return stop();
+      const bounds=scroll.getBoundingClientRect();
+      const delta=y<bounds.top+65?-9:y>Math.min(innerHeight,bounds.bottom)-90?9:0;
+      if(delta){scroll.scrollTop+=delta;highlight();}
+      raf=requestAnimationFrame(tick);
+    }
+    function stop(){
+      cancelAnimationFrame(raf);
+      target?.classList.remove('dropHere');
+      card.classList.remove('movingPhoto');
+      grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null;
+    }
+    grip.onpointermove=ev=>{
+      x=ev.clientX;y=ev.clientY;
+      if(!raf&&Math.hypot(x-e.clientX,y-e.clientY)<5)return;
+      if(!raf){card.classList.add('movingPhoto');tick();}
+      highlight();
+    };
+    grip.onpointerup=ev=>{
+      if(raf){x=ev.clientX;y=ev.clientY;highlight();}
+      stop();
+      if(target&&!busy&&card.isConnected)commit(index(card),index(target));
+    };
+    grip.onpointercancel=grip.onlostpointercapture=stop;
+  };
+  return grip;
+}
+async function move(i,target){
+  if(!photos[i]||!photos[target]||busy||target===i)return;
+  const original=photos, reordered=photos.slice(), generation=photoGeneration;
+  reordered.splice(target,0,reordered.splice(i,1)[0]);
+  busy=true;
+  const list=$('fansPhotoList');
+  list.setAttribute('aria-busy','true');
+  photoStatus('Saving photo order…');
+  try{
+    await admin();
+    if(generation!==photoGeneration)return;
+    const rows=reordered.map((p,n)=>({id:p.id,sort_order:n,created_at:p.created_at}));
+    const {error}=await db.from('mba_fans_photos').upsert(rows);
+    if(error)throw error;
+    if(generation!==photoGeneration||original!==photos){if(galleryActive())await refresh();return;}
+    photos=rows;
+    const card=list.children[i],dest=list.children[target];
+    dest[i<target?'after':'before'](card);
+    Array.from(list.children).forEach((node,n)=>{
+      const number=n+1;
+      node.dataset.number=number;
+      node.querySelector('strong').textContent='Photo '+number;
+      node.querySelector('input').setAttribute('aria-label','Select photo '+number);
+      node.querySelector('img').alt='Private watermarked photograph '+number;
+      const [up,down]=node.querySelectorAll('.fans-admin-actions button');
+      up.disabled=n===0;down.disabled=n===photos.length-1;
+      up.setAttribute('aria-label','Move photo '+number+' earlier');
+      down.setAttribute('aria-label','Move photo '+number+' later');
+    });
+    card.querySelector('.orderGrip').focus({preventScroll:true});
+    photoStatus('Saved · Photo '+(i+1)+' moved to position '+(target+1));
+    orderNotice('Saved at position '+(target+1));
+  }catch(e){
+    if(generation===photoGeneration){
+      photoStatus('Could not save order. '+err(e));
+      orderNotice('Order not confirmed. Refresh photos to check.');
+    }
+  }finally{busy=false;list.removeAttribute('aria-busy');renderSelection();}
+}
+function orderNotice(text){
+  const note=el('div',text,'ashNotice');
+  photoPanel().append(note);setTimeout(()=>note.remove(),3000);
 }
 async function removePhoto(p){return deletePhotos([p.id]);}
 async function deletePhotos(ids){
@@ -326,7 +414,14 @@ function renderUploadQueue(){
     const tile=el('article',null,'fans-upload-tile');const img=el('img');img.src=item.url;img.alt=item.file.name;img.loading='lazy';img.draggable=false;
     const name=el('span',item.file.name);name.title=item.file.name;
     const remove=button('Remove',()=>{if(busy)return;URL.revokeObjectURL(item.url);pendingUploads=pendingUploads.filter(i=>i!==item);renderUploadQueue();});remove.disabled=busy;
-    tile.append(img,name,remove);list.append(tile);
+    const grip=dragHandle(tile,list,(from,to)=>{
+      pendingUploads.splice(to,0,pendingUploads.splice(from,1)[0]);
+      renderUploadQueue();
+      list.children[to].querySelector('.orderGrip').focus();
+      uploadStatus('Photo moved to position '+(to+1)+'. Upload to publish.');
+    });
+    grip.disabled=busy;
+    tile.append(img,name,grip,remove);list.append(tile);
   }
 }
 function clearUploadQueue(){for(const item of pendingUploads)URL.revokeObjectURL(item.url);pendingUploads=[];$('fansFiles').value='';renderUploadQueue();}
