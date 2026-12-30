@@ -53,19 +53,20 @@ window.WheelAdmin=(()=>{
  <p class="sum"></p><label>Voucher validity in days<input type="number" name="days" min="1" max="365" required></label>
  <label><input type="checkbox" name="paused"> Pause promotion</label><br>
  <button class="admin-primary">Save settings</button></form>
- <p>Starting a new promotion closes unused invitations, resets prize counts and allows a new spin per number. Earlier vouchers stay valid until expiry. Saved odds and limits carry over.</p>
- <button type="button" class="admin-outline" id="newWheel">Start new promotion</button></details>
+ <p>On the 1st at midnight South African time, unused links close and prize counts reset. Odds and limits carry over. Manual pauses stay in place. Vouchers keep their original expiry. Use All history to re-invite a client.</p>
+ </details>
  <form id="inviteWheel"><strong>Private invitation</strong>
  <input required maxlength="90" name="client" placeholder="Client name" aria-label="Client name">
  <input required type="tel" name="phone" placeholder="WhatsApp number" aria-label="WhatsApp number">
  <button class="admin-primary">Create invitation</button></form>
- <p>Send the link and PIN separately to the client's verified WhatsApp number. Check the sender and voucher before redeeming. Arrange OnlyFans access manually before marking it redeemed.</p>
+ <p>After confirming the booking and deposit, send each link and PIN separately to the client's verified WhatsApp number. Check the sender and voucher before redeeming. Arrange OnlyFans access manually before marking it redeemed.</p>
  <input type="search" placeholder="Search name, number or voucher" aria-label="Search invitations">
- <select aria-label="Filter invitations"><option>Current promotion</option><option>Unclaimed prizes · all promotions</option><option>All history</option></select>
+ <select aria-label="Filter invitations"><option>This month</option><option>Unclaimed prizes · all promotions</option><option>All history</option></select>
  <div class="people"></div>`;
  if(gift?.code&&oldGift)find('.gift').replaceWith(oldGift);
  const live=entries.filter(x=>x.campaign===round.id);
- find('.stats').textContent=(round.paused?'Paused':'Active')+' · '+live.length+' invited · '+live.filter(x=>x.prize).length+' played · '+live.filter(x=>x.voucher).length+' won · '+live.filter(x=>x.redeemed).length+' claimed';
+ const month=new Date(round.started).toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg',month:'long',year:'numeric'});
+ find('.stats').textContent=month+' · '+(round.paused?'Paused':'Active')+' · '+new Set(live.map(x=>x.phone)).size+' clients · '+live.length+' spins issued · '+live.filter(x=>x.prize).length+' played · '+live.filter(x=>x.voucher).length+' won · '+live.filter(x=>x.redeemed).length+' claimed';
  find('#wheelRefresh').onclick=()=>load();
  const form=find('#configure');
  labels.forEach((name,i)=>{
@@ -79,25 +80,41 @@ window.WheelAdmin=(()=>{
  form.days.value=round.days;form.paused.checked=round.paused;
  form.oninput=()=>{const sum=values('odds').reduce((a,b)=>a+b,0);find('.sum').textContent='Total '+sum+'%';form.querySelector('button').disabled=sum!==100;};form.oninput();
  form.onsubmit=e=>{e.preventDefault();load('settings',{odds:values('odds'),caps:values('caps'),days:+form.days.value,paused:form.paused.checked});};
- find('#newWheel').onclick=()=>{if(confirm('Close unused invitations and start a fresh promotion with saved settings?'))load('new');};
  find('#inviteWheel').onsubmit=e=>{e.preventDefault();load('invite',Object.fromEntries(new FormData(e.target)));};
  find('select').onchange=list;find('[type=search]').oninput=list;list();
- if(op==='invite')find('.people').scrollIntoView({block:'start'});
+ if(op==='invite'||op==='extra')find('.people').scrollIntoView({block:'start'});
  if(op==='redeem'||op==='settings'||op==='new')root.scrollIntoView({block:'start'});
  }
  function list(){
  const box=find('.people'),q=find('[type=search]').value.toLowerCase(),mode=find('select').selectedIndex;
  box.replaceChildren();
+ const latest=new Map(),shown=new Set();
+ for(const row of entries)if(row.campaign===round.id)latest.set(row.phone,Math.max(latest.get(row.phone)||0,row.attempt));
  for(const e of entries){
  const current=e.campaign===round.id,valid=e.voucher&&!e.redeemed&&Date.parse(e.expires)>Date.now();
  if((mode===0&&!current)||(mode===1&&!valid)||![e.client,e.phone,e.voucher||''].join(' ').toLowerCase().includes(q))continue;
  const card=make('article','',box);
  make('strong',e.client+' · +'+e.phone,card);
- make('p',date(e.invited)+' · '+(e.prize?labels[e.prize-1]:current?'Invited':'Closed'),card);
+ make('p',(e.attempt===1?'Monthly spin':'Extra spin '+(e.attempt-1))+' · '+date(e.invited)+' · '+(e.prize?labels[e.prize-1]:current?'Invited':'Closed'),card);
+ if(current&&e.attempt===latest.get(e.phone)){
+ const grant=make('div','',card);
+ const label=make('label','Number of extra spins',grant);
+ const qty=make('input','',label);qty.type='number';qty.min=1;qty.max=100;qty.step=1;qty.value='1';qty.required=true;
+ btn('Grant Extra Spins',grant,()=>{
+ if(!qty.reportValidity())return;
+ const count=Number(qty.value);
+ if(confirm('Grant '+count+' extra spin(s) to '+e.client+' on +'+e.phone+' for this month? Each gets a separate link and PIN.'))
+ load('extra',{ticket:e.ticket,quantity:count,previous:e.attempt});
+ });
+ }
+ if(!current&&!latest.has(e.phone)&&!shown.has(e.phone)){
+ shown.add(e.phone);
+ btn('Invite this month',card,()=>{if(confirm('Create a new invitation for '+e.client+' on +'+e.phone+'?'))load('invite',{client:e.client,phone:e.phone});});
+ }
  if(!e.prize&&current){
  const url='https://massagebyash.co.za/spin/#'+e.ticket;
- wa('1 · Send link',card,e.phone,'A little treat from Massage by Ash 💚 Spin once for a chance to win. 18+ only. Your private link is '+url+'\nYour PIN will follow separately.');
- wa('2 · Send PIN',card,e.phone,'Your private Spin & Win PIN is '+e.pin+'. Please keep it private.');
+ wa('1 · Send link',card,e.phone,'Massage by Ash 💚 '+(e.attempt===1?'Monthly spin':'Extra spin '+(e.attempt-1))+' for '+new Date(e.invited).toLocaleDateString('en-ZA',{timeZone:'Africa/Johannesburg',month:'long',year:'numeric'})+'. Spin once before month-end (SAST). 18+ only. Your private link is '+url+'\nYour PIN will follow separately.');
+ wa('2 · Send PIN',card,e.phone,'Your '+(e.attempt===1?'monthly spin':'extra spin '+(e.attempt-1))+' PIN is '+e.pin+'. Please keep it private.');
  btn('Copy link',card,async()=>{try{await navigator.clipboard.writeText(url);alert('Link copied');}catch{prompt('Copy your link',url);}});
  make('p','PIN '+e.pin,card);
  }
