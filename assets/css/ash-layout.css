@@ -316,7 +316,7 @@
 }
 .modal-box::before { content: none }
 .verification-art {
-  --verification-photo: url("../../hero-desktop.webp");
+  --verification-photo: url("../../hero-desktop.webp?v=matte1");
   position: relative;
   display: grid;
   place-items: center;
@@ -334,7 +334,7 @@
     var(--verification-photo) center 51% / cover no-repeat;
 }
 @media (max-width: 768px) {
-  .verification-art { --verification-photo: url("../../hero-mobile.webp") }
+  .verification-art { --verification-photo: url("../../hero-mobile.webp?v=matte1") }
 }
 .verification-art img {
   position: relative;
