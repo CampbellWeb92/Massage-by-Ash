@@ -288,7 +288,7 @@ $('loginForm')?.addEventListener('submit',async e=>{
   if(pendingAlertOpenRequested){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
   else openAdmin();
 });
-$('logoutBtn')?.addEventListener('click',async()=>{Studio.clear();resetClients();$('bookingSearch').value='';$('bookingStatusFilter').value='all';bookingListLimit=20;await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
+$('logoutBtn')?.addEventListener('click',async()=>{window.WheelAdmin?.clear();Studio.clear();resetClients();$('bookingSearch').value='';$('bookingStatusFilter').value='all';bookingListLimit=20;await db.auth.signOut();appointmentsLoadGeneration++;appointments=[];appointmentsLoadState='loading';renderBookingsPanels();closeModal('adminModal');});
 
 async function loadAppointments() {
   const generation=++appointmentsLoadGeneration;
@@ -1179,7 +1179,7 @@ qsa('.sticker-choice').forEach(btn=>btn.addEventListener('click',()=>{
 $('viewHistoryBtn')?.addEventListener('click',()=>activateAdminTab('history'));
 $('backToSettingsBtn')?.addEventListener('click',()=>activateAdminTab('settings'));
 function activateAdminTab(tabName,{scroll=true}={}){
-  const subpage=['location','notifications','history','bookings','totals','fans'].includes(tabName);
+  const subpage=['location','notifications','history','bookings','totals','fans','spin'].includes(tabName);
   const activeTab=subpage?'settings':tabName;
   qsa('[data-admin-tab]').forEach(button=>{
     const active=button.dataset.adminTab===activeTab;
@@ -1203,6 +1203,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
   if(tabName==='location')renderAdmin();
   if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
   if(tabName==='fans')window.FansAdmin?.refresh();else window.FansAdmin?.deactivateGallery();
+  if(tabName==='spin')window.WheelAdmin?.load();else window.WheelAdmin?.clear();
   Studio.tab(tabName);
   if(scroll)window.requestAnimationFrame(()=>{
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');

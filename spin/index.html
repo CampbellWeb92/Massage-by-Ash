@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-ZA">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Spin &amp; Win | Massage by Ash</title>
+<style>
+@font-face{font-family:Ash;src:url(../assets/fonts/CormorantGaramond_700Bold.woff)}
+*{box-sizing:border-box}body{margin:0;background:#031c17;color:#fff9eb;text-align:center;font:15px/1.5 system-ui}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(110deg,#01120ff5,#02221bbb),url(../hero-desktop.webp) center/cover;z-index:-2}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#dfc6919e 1px,transparent 1.6px) 0 0/89px 113px,radial-gradient(#dfc69188 1px,transparent 1.5px) 19px 35px/127px 151px;z-index:-1;animation:glint 3s infinite alternate}
+@keyframes glint{to{opacity:.2}}
+main{max-width:1000px;margin:auto;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:32px 20px;gap:36px}
+header{display:contents}h1,h2{font:clamp(48px,6vw,74px)/1 Ash,serif;margin:12px 0}h2{font-size:34px}em,summary,small,strong{color:#dec291}
+small{letter-spacing:.25em;font-weight:bold}section{padding:28px;background:#042820ed;border:1px solid #b49b6880;border-radius:26px}
+figure{margin:0 auto;position:relative;width:100%;max-width:480px;filter:drop-shadow(0 14px 16px #0006)}
+figure:after{content:"";position:absolute;top:-2%;left:46%;width:8%;height:10%;background:#f6dfae;clip-path:polygon(0 0,100% 0,50% 100%)}
+svg{width:100%;display:block}button,a,input[type=text]{display:block;width:100%;border:0;border-radius:30px;padding:14px;font:600 16px system-ui;margin:14px 0 0;color:#061e17;background:#d3b67f;text-decoration:none;cursor:pointer}
+input[type=text]{color:white;cursor:text;background:#011a15;border:1px solid #b49b68;text-align:center;letter-spacing:.16em;margin:12px 0}
+button:disabled{opacity:.55}summary{cursor:pointer}details{font-size:14px;text-align:left;margin-top:20px;border-top:1px solid #b49b6855;padding-top:16px}
+#status{color:#ffe0bb}#voucher{letter-spacing:.09em;overflow-wrap:anywhere} [hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:16px;max-width:480px;padding:18px 14px}figure{max-width:min(80vw,40svh)}section{padding:18px}h1{font-size:42px;margin:5px 0}body:before{background-image:linear-gradient(#01120fe6,#02221beb),url(../hero-mobile.webp)}}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
+</style>
+<main>
+<figure><svg viewBox="-250 -250 500 500" role="img" aria-label="Six possible outcomes. See the prize odds below."></svg></figure>
+<section><small>MASSAGE BY ASH</small><h1>Spin <em>&amp;</em> Win</h1>
+<form><p id="hint">Enter the private PIN sent to you on WhatsApp.</p>
+<input type="text" maxlength="10" required placeholder="Your PIN" aria-label="Private PIN" autocomplete="off" autocapitalize="characters">
+<label><input type="checkbox" required> I am 18 or older and accept the rules below.</label>
+<button>Unlock my invitation</button></form>
+<div id="ready" hidden><p id="summary"></p><button id="play">Spin the wheel</button></div>
+<div id="result" hidden><h2></h2><strong id="voucher"></strong><p id="message"></p><a id="claim" hidden>Claim via WhatsApp</a></div>
+<p role="status" id="status"></p>
+<details><summary>How it works &amp; prize odds</summary>
+<p>Free entry by invitation for adults only. One spin per invited WhatsApp number per promotion. Keep your link and PIN private. We store your name, number and result to manage prizes. Reopening your invitation shows the same result.</p>
+<p id="odds">Unlock your invitation to see the exact chances before you spin.</p>
+<p>Sections show the possible outcomes. Their sizes do not indicate the odds. Each spin is independent. The promotion may pause when a prize limit is reached.</p>
+<p>Claim from your invited number before your voucher expires. Session discounts apply once. Gallery access lasts 30 days. OnlyFans access is arranged manually for one month and requires an eligible adult account.</p></details>
+</section></main>
+<script src="../schedule/supabase-config.js"></script><script src="wheel.js"></script></html>
