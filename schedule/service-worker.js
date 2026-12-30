@@ -1,9 +1,9 @@
-const CACHE_NAME = "massage-by-ash-schedule-spin-v11";
+const CACHE_NAME = "massage-by-ash-schedule-spin-v12";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./studio.js?v=20261229short",
-  "./spin-admin.js?v=monthly2",
+  "./spin-admin.js?v=prizes8",
   "./fans-admin.js?v=20261229sort1",
   "./fans-admin.css?v=20261229sort1",
   "./styles.css?v=20261229sort1",

@@ -1,5 +1,5 @@
 window.WheelAdmin=(()=>{
- const root=document.getElementById('wheelAdmin'), labels=['R500 off 60 min','R200 off any','OnlyFans · 1 month','Gallery · 30 days','Better luck A','Better luck B'];
+ const root=document.getElementById('wheelAdmin'), labels=['R500 off 60 min','R200 off any','OnlyFans · 1 month','Gallery · 30 days','Better luck A','Better luck B','R100 off any session','R250 off 60 min'];
  let version=0,round,entries=[],busy=false;
  const find=s=>root.querySelector(s);
  function clear(){version++;root.replaceChildren();round=null;entries=[];busy=false;}
@@ -48,7 +48,7 @@ window.WheelAdmin=(()=>{
  </style><h2>Spin &amp; Win</h2><div class="gift"></div>
  <p class="stats"></p><button class="admin-outline" type="button" id="wheelRefresh">Refresh</button>
  <details><summary>Odds, prize limits &amp; promotions</summary>
- <p>Use whole percentages totalling 100. A limit of 0 means unlimited. Reaching a limit pauses all new spins. Raise the limit or redistribute the odds before resuming.</p>
+ <p>Set percentages in 0.5% steps totalling 100%. A limit of 0 means unlimited. Reaching a limit pauses all new spins. Raise the limit or redistribute the odds before resuming.</p>
  <form id="configure"><div class="line"><b>Prize · won</b><b>Odds %</b><b>Limit</b></div><div class="lines"></div>
  <p class="sum"></p><label>Voucher validity in days<input type="number" name="days" min="1" max="365" required></label>
  <label><input type="checkbox" name="paused"> Pause promotion</label><br>
@@ -72,14 +72,14 @@ window.WheelAdmin=(()=>{
  labels.forEach((name,i)=>{
  const row=make('div','',find('.lines'));row.className='line';
  make('span',name+' · '+live.filter(e=>e.prize===i+1).length,row);
- for(const prop of i<4?['odds','caps']:['odds']){
- const input=make('input','',row);input.type='number';input.min=0;input.max=prop==='odds'?100:999999;input.required=true;input.value=round[prop][i];input.className=prop;input.setAttribute('aria-label',name+' '+prop);
+ for(const prop of i!==4&&i!==5?['odds','caps']:['odds']){
+ const input=make('input','',row);input.type='number';input.min=0;input.step=prop==='odds'?0.5:1;input.max=prop==='odds'?100:999999;input.required=true;input.value=round[prop][i];input.className=prop;input.setAttribute('aria-label',name+' '+prop);
  }
  });
  const values=cls=>Array.from(form.querySelectorAll('.'+cls),i=>Number(i.value));
  form.days.value=round.days;form.paused.checked=round.paused;
  form.oninput=()=>{const sum=values('odds').reduce((a,b)=>a+b,0);find('.sum').textContent='Total '+sum+'%';form.querySelector('button').disabled=sum!==100;};form.oninput();
- form.onsubmit=e=>{e.preventDefault();load('settings',{odds:values('odds'),caps:values('caps'),days:+form.days.value,paused:form.paused.checked});};
+ form.onsubmit=e=>{e.preventDefault();load('settings',{odds:values('odds'),caps:[...values('caps').slice(0,4),0,0,...values('caps').slice(4)],days:+form.days.value,paused:form.paused.checked});};
  find('#inviteWheel').onsubmit=e=>{e.preventDefault();load('invite',Object.fromEntries(new FormData(e.target)));};
  find('select').onchange=list;find('[type=search]').oninput=list;list();
  if(op==='invite'||op==='extra')find('.people').scrollIntoView({block:'start'});
