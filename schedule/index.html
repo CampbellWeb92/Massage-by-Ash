@@ -403,7 +403,7 @@
               <button class="admin-primary" type="button" data-admin-link="notifications">🔔 Notifications</button>
               <button class="admin-outline" type="button" data-admin-link="location">📍 Daily Location</button>
               <button class="admin-outline" type="button" data-admin-link="history">Activity History</button>
-              <button class="admin-outline" type="button" data-admin-link="spin">Spin &amp; Win</button>
+              <button class="admin-outline" type="button" data-admin-link="spin">Spin &amp; Win <span id="spinBadge" class="fans-request-badge hidden">0</span></button>
               <button class="admin-outline" type="button" data-admin-link="fans">Fans Gallery <span id="fansBadge" class="fans-request-badge hidden">0</span></button>
             </div>
             <div class="admin-divider"></div>
@@ -422,7 +422,7 @@
             <button id="viewHistoryBtn" class="admin-outline full-button" type="button">View Activity History</button>
           </div>
 
-          <div class="admin-tab-panel hidden" data-admin-panel="spin"><button type="button" class="admin-outline" data-admin-link="settings">← More</button><div id="wheelAdmin"></div></div>
+          <div class="admin-tab-panel hidden" data-admin-panel="spin"><button type="button" class="admin-outline" data-admin-link="settings">← More</button><div id="spinInbox" class="fans-admin-panel"></div><div id="wheelAdmin"></div></div>
           <div class="admin-tab-panel hidden fans-admin-panel" data-admin-panel="fans">
   <button class="admin-outline" type="button" data-admin-link="settings">← More</button>
   <div class="manage-heading"><strong>Exclusive Fans Gallery</strong><small>R100 · 30-day access · WhatsApp only</small></div>
@@ -479,7 +479,7 @@
 </div>
 
           <div class="admin-tab-panel hidden" data-admin-panel="notifications"><div id="alertPrefs" class="studioBox"></div><div id="inbox"></div>
-            <div class="manage-heading"><strong>Notifications</strong><small>Background Web Push can notify this registered device when the app is closed or signed out.</small></div>
+            <div class="manage-heading"><strong>Notifications</strong><small>Receive booking requests, gallery payment and code requests, Spin &amp; Win enquiries and spin results, even when the app is closed or signed out.</small></div>
             <button class="admin-outline full-button" type="button" data-admin-link="settings">← Back to More</button>
             <div class="notification-card">
               <strong id="backgroundPushTitle">Background push</strong>
@@ -561,6 +561,11 @@
     </div>
   </dialog>
 
+  <div id="spinAlertPopup" class="fans-alert-popup hidden" role="status" style="bottom:calc(94px + env(safe-area-inset-bottom,0px))">
+    <strong>Spin &amp; Win</strong>
+    <p id="spinAlertDetails"></p>
+    <div class="fans-admin-actions"><button type="button" class="admin-primary" id="openWheelAlert">View Spin &amp; Win</button><button type="button" class="admin-outline" id="closeWheelAlert">Dismiss</button></div>
+  </div>
   <div id="fansAlertPopup" class="fans-alert-popup hidden" role="status">
     <strong>New Fans Gallery request</strong>
     <p id="fansAlertDetails">A customer has submitted a request.</p>
@@ -568,7 +573,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261223pushnav"></script>
-  <script src="app.js?v=spin1"></script><script src="studio.js?v=20261229short"></script><script src="fans-admin.js?v=20261229sort1"></script>
-  <script src="spin-admin.js?v=prizes8"></script>
+  <script src="app.js?v=alerts13"></script><script src="studio.js?v=alerts13"></script><script src="fans-admin.js?v=20261229sort1"></script>
+  <script src="spin-admin.js?v=alerts13"></script><script src="spin-alerts.js?v=13"></script>
 </body>
 </html>

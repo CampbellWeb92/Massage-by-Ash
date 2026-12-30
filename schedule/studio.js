@@ -52,7 +52,7 @@ const Studio = (() => {
       }
       const { data, error } = await db
         .from("ash_alerts")
-        .select("*").in("category",["visit","daily"])
+        .select("*").in("category",["visit","daily","fans","spin"])
         .order("created_at", { ascending: false })
         .limit(60);
       if (error) throw error;
@@ -1094,6 +1094,11 @@ const Studio = (() => {
         calendar();
       }),
   );
+  window.StudioAlerts=async()=>{
+    const gen=appointmentsLoadGeneration;
+    const {data,error}=await db.from('ash_alerts').select('event,category,body,created_at').in('category',['visit','daily','fans','spin']).order('created_at',{ascending:false}).limit(60);
+    if(!error&&gen===appointmentsLoadGeneration&&!$('adminModal').classList.contains('hidden')){alerts=data;inbox();}
+  };
   function inbox() {
     const items = alerts
       .map((a) => [a.created_at, a.body])
@@ -1216,7 +1221,7 @@ const Studio = (() => {
       setupMenu();
       preview();
     }
-    if (name === "notifications") preferences();
+    if (name === "notifications") {preferences();window.StudioAlerts();}
     if (name === "home") home();
     if (name === "day" || name === "manual-booking") calendar();
   }

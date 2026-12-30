@@ -391,12 +391,12 @@ function updateAlertSettingsUI() {
   updateToneSettingsUI();
   if (!title || !text) return;
   if (bookingAlertsEnabled) {
-    title.textContent='Booking alerts are enabled';
-    text.textContent=`In-app pending-booking popups are on. ${bookingAlertSoundEnabled?BOOKING_ALERT_TONES[bookingAlertTone].label+' is on.':'Alert sound is muted.'} ${notificationPermissionText()}`;
+    title.textContent='In-app alerts are enabled';
+    text.textContent=`Booking, gallery and Spin & Win alerts are on. ${bookingAlertSoundEnabled?BOOKING_ALERT_TONES[bookingAlertTone].label+' is on.':'Alert sound is muted.'} ${notificationPermissionText()}`;
     if(enable) enable.textContent='In-app Alerts Enabled';
   } else {
-    title.textContent='Booking alerts are off';
-    text.textContent=`Enable alerts on this device to receive pending-booking popups. ${notificationPermissionText()}`;
+    title.textContent='In-app alerts are off';
+    text.textContent=`Enable alerts on this device to receive booking, gallery and Spin & Win alerts. ${notificationPermissionText()}`;
     if(enable) enable.textContent='Enable In-app Alerts';
   }
   if(sound) sound.textContent=bookingAlertSoundEnabled?'Mute Sound':'Unmute Sound';
@@ -640,6 +640,12 @@ $('viewBookingAlertBtn')?.addEventListener('click',()=>openPendingBookings(curre
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',event=>{
   if(event.data?.type==='OPEN_PENDING_BOOKINGS') openPendingBookings(event.data.appointmentId||null);
   if(event.data?.type==='OPEN_FANS_REQUESTS') openFansRequests();
+  if(event.data?.type==='OPEN_SPIN') openFansRequests('spin');
+  if(event.data?.type==='MBA_ACTIVITY'&&!$('adminModal').classList.contains('hidden')){
+    if(event.data.category==='fans')window.FansAdmin?.loadRequests(true);
+    if(event.data.category==='spin')window.SpinAlerts?.refresh();
+    window.StudioAlerts?.();
+  }
 });
 
 document.addEventListener('pointerdown',async function primeBookingAudio(){
@@ -676,19 +682,20 @@ function subscribeAdminRealtime() {
   const historyChannel=db.channel('admin-history-live').on('postgres_changes',{event:'*',schema:'public',table:'schedule_audit'},async()=>{await loadHistory();renderHistory();}).subscribe();
   realtimeChannels.push(appointmentsChannel,historyChannel);
 }
-async function openFansRequests(){
+async function openFansRequests(section='fans'){
   const user=await currentUser();if(!user||!await isAuthorizedAdmin(user)){
-    const url=new URL(location.href);url.searchParams.set('fans','1');history.replaceState({},'',url);openModal('loginModal');return;
+    const url=new URL(location.href);url.searchParams.set(section,'1');window.history.replaceState({},'',url);openModal('loginModal');return;
   }
   if($('adminModal')?.classList.contains('hidden'))await openAdmin();
-  activateAdminTab('fans');
+  activateAdminTab(section);
 }
 async function openAdmin() {
   adminViewDate=startOfMonth(parseISODate(adminSelectedDate));
   subscribeAdminRealtime();
-  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); activateAdminTab(new URLSearchParams(location.search).has('fans')?'fans':new URLSearchParams(location.search).has('alerts')?'notifications':'home');
+  await refreshAdminData(false); await loadAdminDraft(); renderAdmin(); renderBookingsPanels(); renderSettings(); renderHistory(); updateAlertSettingsUI(); openModal('adminModal'); activateAdminTab(new URLSearchParams(location.search).has('spin')?'spin':new URLSearchParams(location.search).has('fans')?'fans':new URLSearchParams(location.search).has('alerts')?'notifications':'home');
+  window.SpinAlerts?.start();
   window.FansAdmin?.startAlerts().catch(console.error);
-  if(new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans'))window.history.replaceState({},'',location.pathname); refreshBackgroundPushStatus();
+  if(new URLSearchParams(location.search).has('spin')||new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans'))window.history.replaceState({},'',location.pathname); refreshBackgroundPushStatus();
 }
 async function loadAdminDraft() {
   const src=getDayData(adminSelectedDate);
@@ -1203,7 +1210,7 @@ function activateAdminTab(tabName,{scroll=true}={}){
   if(tabName==='location')renderAdmin();
   if(tabName==='notifications'){updateAlertSettingsUI();refreshBackgroundPushStatus();}
   if(tabName==='fans')window.FansAdmin?.refresh();else window.FansAdmin?.deactivateGallery();
-  if(tabName==='spin')window.WheelAdmin?.load();else window.WheelAdmin?.clear();
+  if(tabName==='spin'){window.SpinAlerts?.refresh();window.WheelAdmin?.load();}else window.WheelAdmin?.clear();
   Studio.tab(tabName);
   if(scroll)window.requestAnimationFrame(()=>{
     const panel=document.querySelector('[data-admin-panel="'+tabName+'"]');
@@ -1250,7 +1257,7 @@ async function init(){
     if(existingAdmin){
       if(!pendingAlertOpenRequested)await openAdmin();
     }
-    if(!existingAdmin&&(new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans')))openModal('loginModal');
+    if(!existingAdmin&&(new URLSearchParams(location.search).has('spin')||new URLSearchParams(location.search).has('alerts')||new URLSearchParams(location.search).has('fans')))openModal('loginModal');
     if(pendingAlertOpenRequested){
       if(existingAdmin){pendingAlertOpenRequested=false;await openAdmin();await openPendingBookings(pendingAlertAppointmentId);pendingAlertAppointmentId=null;}
       else openModal('loginModal');

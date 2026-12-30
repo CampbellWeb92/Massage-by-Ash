@@ -30,6 +30,7 @@ window.WheelAdmin=(()=>{
  const data=await call('list');if(key!==version)return;
  round=data.round;entries=data.entries;
  render(gift,op);
+ if(op==='invite'||op==='extra')window.SpinAlerts?.refresh();
  }catch(e){if(key!==version)return;
  if(!round)root.textContent='Spin & Win unavailable. '+e.message;
  else alert(e.message+' Refresh to check the latest status.');}
