@@ -186,13 +186,23 @@
   <link rel="stylesheet" href="assets/css/hero-and-gallery.css">
   <style>
     #spinRequest {
-      width:min(420px,92vw); max-height:90dvh; margin:auto; padding:0;
+      width:min(460px,94vw); max-height:90vh; max-height:90dvh; margin:auto; padding:0;
       background:#06291f; color:#fff9ee; border:1px solid #c2a77c; border-radius:22px;
       box-shadow:0 20px 80px #0008; overflow:auto; overscroll-behavior:contain;
     }
     #spinRequest::backdrop {background:#00120ed9}
     body:has(#spinRequest[open]) {overflow:hidden}
-    #spinEnquiry {padding:32px 24px 20px; text-align:left; position:relative}
+    #spinPreview {margin:0 auto; width:100%; max-width:365px; text-align:center}
+    #spinPreview svg {width:100%;height:auto;letter-spacing:normal; text-transform:none}
+    #spinPreview figcaption {color:#e3c698;font-size:13px;line-height:1.45;margin:9px 0 14px}
+    #spinHead {text-align:center}
+    #spinFields {min-width:0}
+    @media(min-width:800px) {
+      #spinRequest {width:min(850px,94vw)}
+      #spinRequest #spinEnquiry {display:grid;grid-template-columns:1.1fr 1fr;column-gap:32px;align-items:center;padding:26px 36px}
+      #spinHead {grid-column:1/-1}
+    }
+    #spinEnquiry {padding:24px clamp(14px,4vw,24px) 18px; text-align:left; position:relative}
     #spinEnquiry small {color:#c2a77c; letter-spacing:.2em; font-size:11px}
     #spinEnquiry h2 {font:700 42px/1.1 var(--heading); margin:10px 0; color:#fff9ee}
     #spinEnquiry p {font-size:14px; line-height:1.55; margin:10px 0; color:#e2e9df}
@@ -885,16 +895,47 @@
   </footer>
   <dialog id="spinRequest" aria-labelledby="spinTitle">
     <form id="spinEnquiry">
-      <button type="button" aria-label="Close" id="spinClose">×</button>
-      <small>MASSAGE BY ASH</small>
-      <h2 id="spinTitle">Spin &amp; Win</h2>
+      <button type="button" aria-label="Close" id="spinClose" autofocus>×</button>
+      <div id="spinHead"><small>MASSAGE BY ASH</small>
+      <h2 id="spinTitle">Spin &amp; Win</h2></div>
+      <figure id="spinPreview">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="spinPreviewTitle spinPreviewDesc">
+        <title id="spinPreviewTitle">Spin &amp; Win prize preview</title>
+        <desc id="spinPreviewDesc">R500 or R250 off a 60-minute session, R100 or R200 off any session, one free month of OnlyFans, 30 days of free exclusive gallery access, and two Better luck next time sections.</desc>
+        <circle cx="300" cy="300" r="294" fill="#021f19" stroke="#c2a77c" stroke-width="4"/>
+        <path transform="rotate(0 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#074136" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(45 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#d0b482" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(90 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#074136" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(135 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#d0b482" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(180 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#074136" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(225 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#d0b482" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(270 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#074136" stroke="#e8d1a9" stroke-width="2"/>
+        <path transform="rotate(315 300 300)" d="M300 300 L191.32 37.62 A284 284 0 0 1 408.68 37.62 Z" fill="#d0b482" stroke="#e8d1a9" stroke-width="2"/>
+        <g text-anchor="middle" font-family="Georgia,serif" font-weight="bold">
+        <g fill="#fff7e5"><text x="300" y="98" font-size="31">R500 off</text><text x="300" y="124" font-size="21">60 min</text></g>
+        <g fill="#06291f"><text x="448" y="151" font-size="24">Better luck</text><text x="448" y="177" font-size="21">next time</text></g>
+        <g fill="#fff7e5"><text x="495" y="298" font-size="27">OnlyFans</text><text x="495" y="324" font-size="21">1 month free</text></g>
+        <g fill="#06291f"><text x="449" y="438" font-size="28">R100 off</text><text x="449" y="464" font-size="21">any session</text></g>
+        <g fill="#fff7e5"><text x="300" y="504" font-size="31">R250 off</text><text x="300" y="530" font-size="21">60 min</text></g>
+        <g fill="#06291f"><text x="151" y="438" font-size="24">Better luck</text><text x="151" y="464" font-size="21">next time</text></g>
+        <g fill="#fff7e5"><text x="105" y="286" font-size="26">Exclusive</text><text x="105" y="312" font-size="26">gallery</text><text x="105" y="338" font-size="21">30 days free</text></g>
+        <g fill="#06291f"><text x="151" y="151" font-size="28">R200 off</text><text x="151" y="177" font-size="21">any session</text></g>
+        <circle cx="300" cy="300" r="60" stroke="#dec28f" stroke-width="5" fill="#04271f"/>
+        <text x="300" y="314" fill="#f0dcaf" font-size="42" font-style="italic">Ash</text>
+        </g>
+        <path d="M277 2h46l-23 42z" fill="#e7cca0" stroke="#785c36" stroke-width="2"/>
+      </svg>
+      <figcaption>Prize preview · Your private link and PIN unlock the wheel. Prize odds vary.</figcaption>
+      </figure>
+      <div id="spinFields">
       <p>Book in advance with a deposit to play. Claim your prize before your session.</p>
       <label for="spinName">Your name</label>
-      <input id="spinName" autocomplete="name" required maxlength="90" autofocus>
+      <input id="spinName" autocomplete="name" required maxlength="90">
       <label for="spinNumber">WhatsApp number</label>
       <input id="spinNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567" required maxlength="26">
       <button type="submit" class="btn btn-gold">Continue to WhatsApp</button>
       <p>Tap Send in WhatsApp to request your private link and PIN.</p>
+      </div>
     </form>
   </dialog>
   <script id="spinEnquiryScript">
@@ -904,6 +945,7 @@
       el('spinOpen').addEventListener('click', event => {
         event.preventDefault();
         dialog.showModal();
+        dialog.scrollTop = 0;
       });
       el('spinClose').onclick = () => dialog.close();
       dialog.addEventListener('close', () => {
