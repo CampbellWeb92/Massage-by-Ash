@@ -1,4 +1,4 @@
-const CACHE_NAME = "massage-by-ash-schedule-spin-v13";
+const CACHE_NAME = "massage-by-ash-schedule-spin-v14";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,7 @@ const STATIC_ASSETS = [
   "./spin-alerts.js?v=13",
   "./fans-admin.js?v=20261229sort1",
   "./fans-admin.css?v=20261229sort1",
-  "./styles.css?v=20261229sort1",
+  "./styles.css?v=lotus2",
   "./app.js?v=alerts13",
   "./supabase-config.js?v=20261223pushnav",
   "./manifest.webmanifest?v=20261228fansv4",
@@ -24,7 +24,7 @@ const STATIC_ASSETS = [
   "./images/logo-transparent.png?v=20261223brand",
   "./images/app-icon.png",
   "./images/app-icon.png?v=20261223brand",
-  "./images/background-lotus.webp"
+  "./images/background-lotus.webp?v=lotus2"
 ];
 
 self.addEventListener("install", event => {

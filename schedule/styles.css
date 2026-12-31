@@ -25,7 +25,7 @@ body{
   color:var(--ink);
   background:
     linear-gradient(rgba(1,18,13,.18),rgba(1,12,9,.34)),
-    url("images/background-lotus.webp") center top/cover fixed no-repeat;
+    url("images/background-lotus.webp?v=lotus2") center top/cover fixed no-repeat;
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer}
@@ -1366,3 +1366,25 @@ dialog.shield::backdrop{background:#062c24}
 .countTile strong{font:600 32px/1.1 Georgia,serif;color:inherit;font-variant-numeric:tabular-nums}
 .countTile:last-child{background:#093d31;color:#fff}
 .countTile:last-child strong{color:#ebd19c}
+
+
+/* Anchor the flowers to opposite edges without stretching the wide artwork. */
+@media (orientation:portrait) {
+  body { background:#010604; isolation:isolate }
+  body::before, body::after {
+    content:""; position:fixed; left:0; right:0; height:min(90vw,86vh); z-index:-1; pointer-events:none;
+    background-image:url("images/background-lotus.webp?v=lotus2");
+    background-size: auto 100%; background-repeat:no-repeat;
+    opacity:.78;
+  }
+  body::before {
+    top:0; background-position:right top;
+    -webkit-mask-image:linear-gradient(black 42%,transparent 51%);
+    mask-image:linear-gradient(black 42%,transparent 51%);
+  }
+  body::after {
+    bottom:0; background-position:left bottom;
+    -webkit-mask-image:linear-gradient(transparent 49%,black 58%);
+    mask-image:linear-gradient(transparent 49%,black 58%);
+  }
+}
